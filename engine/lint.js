@@ -10,10 +10,14 @@ export { RULES } from './rules.js';
 /**
  * @param {{files:{path:string,text:string}[], chip:'esp32'|'esp32s3'|'esp32c3', psramBoard?:boolean}} input
  */
+export const MAX_FILE = 256 * 1024;
+
 export function lint({ files, chip: chipId, psramBoard = false }) {
   const chip = CHIPS[chipId];
   if (!chip) throw new Error(`unknown chip ${chipId}`);
-  const { uses, features, constants } = extract(files, chip);
+  // some scans are quadratic in the worst case; a file this big is generated data, not firmware logic
+  const tooBig = files.filter(f => f.text.length > MAX_FILE).map(f => f.path);
+  const { uses, features, constants } = extract(files.filter(f => f.text.length <= MAX_FILE), chip);
   const findings = applyRules(uses, features, chip, { psramBoard });
   const resolvedCount = uses.filter(u => Number.isInteger(u.resolved)).length;
   return {
@@ -21,7 +25,7 @@ export function lint({ files, chip: chipId, psramBoard = false }) {
     findings,
     uses,
     features,
-    stats: { pinUses: uses.length, resolved: resolvedCount, constants, critical: findings.filter(f => f.severity === 'critical').length, warning: findings.filter(f => f.severity === 'warning').length },
+    stats: { pinUses: uses.length, resolved: resolvedCount, constants, critical: findings.filter(f => f.severity === 'critical').length, warning: findings.filter(f => f.severity === 'warning').length, skippedFiles: tooBig },
   };
 }
 

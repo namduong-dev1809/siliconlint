@@ -25,6 +25,8 @@ export function sanitize(text) {
       const close = text.indexOf(')' + delim + '"', open);
       const j = close < 0 ? n : close + delim.length + 2;
       blank(i + 1, j); i = j;
+    } else if (c === "'" && /[0-9a-fA-F]/.test(d || '') && /(^|[^\w])\d\w*$/.test(text.slice(Math.max(0, i - 40), i))) {
+      i++; // C++14 digit separator 1'000
     } else if (c === '"' || c === "'") {
       let j = i + 1;
       while (j < n && text[j] !== c && text[j] !== '\n') j += text[j] === '\\' ? 2 : 1;

@@ -114,3 +114,28 @@ test('SPI chip-select toggled by digitalWrite is not a conflict', () => {
   const r = run('void s(){ pinMode(27, OUTPUT); digitalWrite(27, HIGH); SPI.begin(18, 19, 23, 27); }');
   assert.deepEqual(rules(r), []);
 });
+
+// regressions from the code review
+const bad = t => run(t).findings.filter(f => f.severity !== 'info').map(f => `${f.rule}:${f.pin}`);
+test('autofix rewrites each use site and never strings or comments', () => {
+  const a = autofix({ files: [{ path: 'a.ino', text: 'void setup(){ Serial.println("pin 6"); pinMode(6,OUTPUT); digitalWrite(6,HIGH); } // 6' }], chip: 'esp32' });
+  assert.equal(a.verified, true);
+  assert.match(a.files[0].text, /"pin 6".*pinMode\((\d+),OUTPUT\); digitalWrite\(\1,HIGH\); } \/\/ 6$/);
+});
+test('parameter shadows a global of the same name', () => {
+  assert.deepEqual(bad('int pin = 6; void blink(int pin){ digitalWrite(pin,HIGH);} void setup(){blink(4);}'), []);
+});
+test('loop variables and incremented variables are not constants', () => {
+  assert.deepEqual(bad('void setup(){ for (int i = 6; i < 12; i++) pinMode(i, OUTPUT); }'), []);
+  assert.deepEqual(bad('int pin = 6; void setup(){ pin++; pinMode(pin,OUTPUT);}'), []);
+});
+test('digit separator does not hide the rest of the line', () => {
+  assert.deepEqual(bad("int x = 1'000; const int LED=12; void setup(){pinMode(LED,OUTPUT);}"), ['STRAP_PIN:12']);
+});
+test('literal array index picks one element', () => {
+  assert.deepEqual(bad('const int p[]={2,4,34}; void setup(){pinMode(p[1],OUTPUT);}'), []);
+  assert.deepEqual(bad('const int p[]={2,4,34}; void setup(){pinMode(p[2],OUTPUT);}'), ['INPUT_ONLY_DRIVEN:34']);
+});
+test('SPI CS struct field is not a bus line', () => {
+  assert.deepEqual(bad('void f(){ spi_device_interface_config_t d; d.spics_io_num = 5; pinMode(5,OUTPUT);}'), []);
+});

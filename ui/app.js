@@ -138,7 +138,7 @@ function check() {
   v.innerHTML = crit ? `<div class="verdict bad">${crit} critical, ${warn} warning · this sketch will misbehave on ${CHIPS[current.chip].name}</div>`
     : warn ? `<div class="verdict meh">No critical issue · ${warn} warning${warn > 1 ? 's' : ''} that depend on your circuit</div>`
     : `<div class="verdict good">No pin issue found · ${r.stats.resolved} of ${r.stats.pinUses} pin uses resolved</div>`;
-  v.innerHTML += `<p class="small muted">${r.stats.pinUses} pin uses found, ${r.stats.resolved} resolved to a GPIO number. Unresolved uses (function parameters, runtime values) are skipped, never guessed.</p>`;
+  v.innerHTML += `<p class="small muted">${r.stats.pinUses} pin uses found, ${r.stats.resolved} resolved to a GPIO number. Unresolved uses (runtime values, class-method parameters) are skipped, never guessed.</p>${r.stats.skippedFiles.length ? `<p class="small muted">File over 256 KB skipped.</p>` : ''}`;
   document.getElementById('map').innerHTML = chipMap(CHIPS[current.chip], r);
   document.getElementById('findings').innerHTML = r.findings.map(renderFinding).join('') || '';
   document.getElementById('fixout').innerHTML = '';
@@ -149,6 +149,7 @@ function check() {
 function jump(line) {
   const ta = document.getElementById('code');
   const lines = ta.value.split('\n');
+  if (line > lines.length) return; // code edited since the last check
   const start = lines.slice(0, line - 1).join('\n').length + (line > 1 ? 1 : 0);
   ta.focus();
   ta.setSelectionRange(start, start + lines[line - 1].length);

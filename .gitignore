@@ -2,3 +2,5 @@ corpus/repos/
 .env
 *.log
 node_modules/
+submission/video/out/
+submission/video/voice/

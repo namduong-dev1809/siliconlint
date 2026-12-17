@@ -30,3 +30,7 @@
 ## LLM benchmark
 - Write-from-scratch prompts (bench/prompts.json, 40 tasks): Gemini 4 Neon medium had 0 critical findings in its first 29 sketches. Models choose ADC1 pins and avoid straps when asked to pick pins.
 - Added edit tasks (bench/edit-tasks.json, 12): add Wi-Fi to a working analog sketch (pins valid without Wi-Fi), and port a classic ESP32 sketch to S3/C3 ("I will rewire to whatever pins you choose"). Base sketches lint clean on their original chip.
+
+## Code review fixes (after the held-out review)
+- code-reviewer found: autofix rewrote the first match on a line (could hit a string or another call), conflict-only moves, default bus pins in the remap pool, parameter shadowed by a global of the same name, loop/incremented variables treated as constants, C++14 digit separator, `p[0]` expanding to the whole array, spics as an i2s bus, range-for alias span, quadratic scans (240 KB file: 9.4 s → 0.24 s), missing facts-file entries for DAC/touch/UART0/aliases (now verified from datasheets and arduino-esp32 3.3.12 variants; S3/C3 SPI aliases added).
+- Effect on audits: no critical finding changed in either sample; one held-out PIN_CONFLICT warning (spics) gone.

@@ -65,7 +65,7 @@ export const CHIPS = {
       46: { pull: 'down', risk: 'info', what: 'Boot mode / ROM message printing strap; sampled at reset.' },
     },
     src: { gpio: 'GPIO-S3', strap: 'DS-S3', alias: 'VAR-S3' },
-    aliases: { TX: 43, RX: 44, SDA: 8, SCL: 9,
+    aliases: { TX: 43, RX: 44, SDA: 8, SCL: 9, SS: 10, MOSI: 11, MISO: 13, SCK: 12,
       ...Object.fromEntries(range(0, 19).map(i => [`A${i}`, i + 1])),
       ...Object.fromEntries(range(1, 14).map(i => [`T${i}`, i])) },
   },
@@ -89,7 +89,7 @@ export const CHIPS = {
       9: { pull: 'up', risk: 'info', what: 'Boot mode: held LOW at reset enters the serial bootloader.' },
     },
     src: { gpio: 'GPIO-C3', strap: 'DS-C3', alias: 'VAR-C3' },
-    aliases: { TX: 21, RX: 20, SDA: 8, SCL: 9, A0: 0, A1: 1, A2: 2, A3: 3, A4: 4, A5: 5 },
+    aliases: { TX: 21, RX: 20, SDA: 8, SCL: 9, SS: 7, MOSI: 6, MISO: 5, SCK: 4, A0: 0, A1: 1, A2: 2, A3: 3, A4: 4, A5: 5 },
   },
 };
 

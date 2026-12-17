@@ -93,8 +93,9 @@ function collectConstants(files) {
       add(m[1], m[2].replace(/\\\n/g, ' '), f.path, ln(m.index));
     }
     // const / constexpr / static declarations: `const int A = 4, B = 5;`
-    const declRe = new RegExp(`(?:\\b(?:static|const|constexpr|volatile|inline)\\s+)*\\b${INT_TYPE}\\s+(?:const\\s+)?([A-Za-z_]\\w*\\s*=[^;{}]+);`, 'g');
+    const declRe = new RegExp(`(?:\\b(?:static|const|constexpr|volatile|inline)\\s+)*\\b${INT_TYPE}\\s+(?:const\\s+)?([A-Za-z_]\\w*\\s*=[^;{}]{1,2000});`, 'g');
     for (const m of s.matchAll(declRe)) {
+      if (/\bfor\s*\(\s*$/.test(s.slice(Math.max(0, m.index - 30), m.index))) continue; // loop variable
       for (const part of m[1].split(/,(?![^(]*\))/)) {
         const pm = part.match(/^\s*([A-Za-z_]\w*)\s*=\s*(.+)$/s);
         if (pm) add(pm[1], pm[2], f.path, ln(m.index));
@@ -114,9 +115,10 @@ function collectConstants(files) {
       }
     }
     // count plain assignments `NAME = ...` (not ==, <=, >=, !=) to reject reassigned variables
-    for (const m of s.matchAll(/(^|[^\w.>])([A-Za-z_]\w*)\s*(?:[-+*/|&^]?=)(?!=)/g)) {
+    for (const m of s.matchAll(/(^|[^\w.>])([A-Za-z_]\w*)\s*(?:(?:<<|>>|[-+*/%|&^])?=(?!=)|\+\+|--)/g)) {
       assignCounts.set(m[2], (assignCounts.get(m[2]) || 0) + 1);
     }
+    for (const m of s.matchAll(/(?:\+\+|--)\s*([A-Za-z_]\w*)/g)) assignCounts.set(m[1], (assignCounts.get(m[1]) || 0) + 1);
   }
   return { defs, assignCounts };
 }
@@ -175,13 +177,14 @@ function findCalls(f, ctx) {
     if (!expr) return;
     expr = expr.trim();
     // array element NAME[i], or the variable of a range-for over a const array
-    const am = expr.match(/^([A-Za-z_]\w*)\s*\[[^\]]*\]$/);
+    const am = expr.match(/^([A-Za-z_]\w*)\s*\[([^\]]*)\]$/);
     const arr = ctx.arrays.get(am ? am[1] : forAlias(f, off, expr));
     if (arr) {
-      for (const el of arr.items) pushResolved(el, role, `${how} (${arr.name}[])`, off, extra, [{ name: `${arr.name}[]`, expr: `{${arr.items.join(', ')}}`, file: arr.file, line: arr.line }]);
+      const idx = am && /^\s*\d+\s*$/.test(am[2]) ? +am[2] : null;
+      for (const el of idx === null ? arr.items : arr.items.slice(idx, idx + 1)) pushResolved(el, role, `${how} (${arr.name}[])`, off, extra, [{ name: `${arr.name}[]`, expr: `{${arr.items.join(', ')}}`, file: arr.file, line: arr.line }]);
       return;
     }
-    if (/^[A-Za-z_]\w*$/.test(expr) && !resolveExpr(expr)) {
+    if (/^[A-Za-z_]\w*$/.test(expr)) { // a parameter shadows a constant of the same name
       const fn = enclosingFn(f, off);
       const k = fn ? fn.params.indexOf(expr) : -1;
       if (k >= 0 && depth < 3) { ctx.paramUses.push({ fn: fn.name, def: `${f.path}:${fn.start}`, index: k, role, how, extra, depth }); return; }
@@ -192,7 +195,7 @@ function findCalls(f, ctx) {
     const r = resolveExpr(expr);
     // no ESP32-family part has a GPIO above 48; a bigger number is a frequency or index, not a pin
     const ok = r && r.value >= 0 && r.value <= 63;
-    uses.push({ expr, role, how, file: f.path, line: f.line(off), resolved: ok ? r.value : null, trace: ok ? [...r.trace, ...pre] : [], ...extra });
+    uses.push({ expr, role, how, file: f.path, line: f.line(off), at: off, resolved: ok ? r.value : null, trace: ok ? [...r.trace, ...pre] : [], ...extra });
   };
   f.push = push;
   // free functions
@@ -263,7 +266,7 @@ function findCalls(f, ctx) {
     const before = s.slice(Math.max(0, m.index - 1), m.index + m[0].indexOf(m[1]));
     if (!/\.\s*$/.test(before)) continue; // only member fields
     if (/^(-1|GPIO_NUM_NC|I2S_PIN_NO_CHANGE|UART_PIN_NO_CHANGE)$/.test(m[2].trim())) continue;
-    const bus = /^(sda|scl)_/.test(m[1]) ? 'i2c' : /^(mosi|miso|sclk|quadwp|quadhd)_/.test(m[1]) ? 'spi' : /^(tx|rx)_/.test(m[1]) ? 'uart' : m[1] === 'gpio_num' ? undefined : 'i2s';
+    const bus = /^(sda|scl)_/.test(m[1]) ? 'i2c' : /^(mosi|miso|sclk|quadwp|quadhd)_/.test(m[1]) ? 'spi' : /^(tx|rx)_/.test(m[1]) ? 'uart' : m[1] === 'gpio_num' || /^spics_/.test(m[1]) ? undefined : 'i2s';
     push(m[2].trim(), PIN_FIELDS[m[1]], `.${m[1]}`, m.index, bus ? { bus } : {});
   }
   // gpio_config_t: .pin_bit_mask = (1ULL << A) | (1ULL << B), with .mode / .pull_up_en in the same initializer
@@ -304,7 +307,9 @@ const enclosingFn = (f, off) => f.fns.filter(fn => off > fn.open && off < fn.end
 function collectForAliases(f) {
   const out = [];
   for (const m of f.clean.matchAll(/\bfor\s*\(\s*(?:const\s+)?[\w:]+\s*&?\s*([A-Za-z_]\w*)\s*:\s*([A-Za-z_]\w*)\s*\)/g)) {
-    out.push({ v: m[1], arr: m[2], start: m.index, end: m.index + 2000 });
+    const after = m.index + m[0].length, brace = /^\s*\{/.exec(f.clean.slice(after));
+    const end = brace ? splitArgs(f.clean, after + brace[0].length, '}')[1] : f.clean.indexOf(';', after);
+    out.push({ v: m[1], arr: m[2], start: m.index, end: end < 0 ? f.clean.length : end });
   }
   return out;
 }
