@@ -60,6 +60,6 @@ JavaScript (ES modules), Node.js, HTML/CSS, GitHub code search API, Espressif da
 
 ## Links (fill in)
 
-- Demo: (GitHub Pages URL, after approval)
-- Repo: (public GitHub URL, after approval)
-- Video: (YouTube URL, after approval)
+- Demo: https://namduong-dev1809.github.io/siliconlint/
+- Repo: https://github.com/namduong-dev1809/siliconlint
+- Video: https://youtu.be/HNyC0Ya7UtQ (uploaded; must be set to Public in YouTube Studio)
