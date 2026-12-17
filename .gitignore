@@ -4,3 +4,11 @@ corpus/repos/
 node_modules/
 submission/video/out/
 submission/video/voice/
+PLAN.md
+CLAUDE.md
+LEARNED-FROM-MAKEFUN.md
+research/agy-round*.txt
+research/ideation.md
+research/rules.md
+research/winners.md
+.claude/

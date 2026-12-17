@@ -124,7 +124,7 @@ def main() -> None:
     run("-f", "concat", "-safe", "0", "-i", str(OUT / "list.txt"), "-c", "copy", str(OUT / "video.mp4"))
     run("-f", "concat", "-safe", "0", "-i", str(OUT / "alist.txt"), "-c:a", "pcm_s16le", str(OUT / "voice.wav"))
     (OUT / "subs.srt").write_text("".join(f"{i}\n{srt_time(a)} --> {srt_time(b)}\n{s}\n\n" for i, (a, b, s) in enumerate(cues, 1)))
-    style = "FontName=DejaVu Sans,FontSize=20,PrimaryColour=&H00FFFFFF,BackColour=&H99000000,BorderStyle=4,Outline=0,MarginV=28"
+    style = "FontName=DejaVu Sans,FontSize=12,PrimaryColour=&H00FFFFFF,BackColour=&H99000000,BorderStyle=4,Outline=0,MarginV=28"
     run("-i", str(OUT / "video.mp4"), "-i", str(OUT / "voice.wav"), "-vf", f"subtitles=subs.srt:force_style='{style}'",
         "-c:v", "libx264", "-crf", "20", "-preset", "medium", "-c:a", "aac", "-b:a", "160k", "-shortest", str(OUT / "siliconlint.mp4"))
     total = duration(OUT / "siliconlint.mp4")

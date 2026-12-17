@@ -28,7 +28,7 @@ Everything runs in the browser; code never leaves the page. The same engine is a
 
 - Held-out GitHub sample: 387 projects audited, 24 critical findings, 16 real on hand review. 10 of the 11 flagged projects had at least one real pin bug: flash pins driven as LEDs, I2C on a GPIO the S3 does not have, outputs on input-only pins. Across both samples, 771 projects were audited.
 - The 8 held-out false alarms had two causes: pins defined only under an `#ifdef` for a different board (5), and stale copies of `main.cpp` left in `src/` (3). I left both unfixed, because fixing them after looking at the held-out set would turn it into a second dev set. They are listed on the site as known limits.
-- LLM benchmark: written from scratch, 0 of 93 sketches had a critical pin bug, so the models choose safe pins when they choose. Asked to add Wi-Fi to a working sketch that reads an ADC2 pin, they kept the pin in 12 of 41 answers, and SiliconLint's findings got 11 of 11 repaired answers clean in one round. Those tasks were built to contain that trap, so the rate measures how often a model notices it.
+- LLM benchmark: written from scratch, 0 of 112 sketches had a critical pin bug, so the models choose safe pins when they choose. Asked to add Wi-Fi to a working sketch that reads an ADC2 pin, they kept the pin in 12 of 41 answers, and SiliconLint's findings got all 11 repaired answers clean in one round (the twelfth got no repair round: Claude Sonnet hit its API quota, which also left it at 32 of 40 from-scratch tasks and 19 of 20 edit tasks). Those tasks were built to contain that trap, so the rate measures how often a model notices it.
 
 ## Challenges
 

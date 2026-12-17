@@ -11,8 +11,8 @@
   "model": "claude-sonnet-5-5-medium",
   "id": "p02",
   "chip": "esp32",
-  "resolved": 0,
-  "pinUses": 1,
+  "resolved": 2,
+  "pinUses": 2,
   "before": []
  },
  {
@@ -42,15 +42,15 @@
   "model": "claude-sonnet-5-5-medium",
   "id": "p05",
   "chip": "esp32",
-  "resolved": 7,
-  "pinUses": 8,
+  "resolved": 9,
+  "pinUses": 9,
   "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p06",
   "chip": "esp32",
-  "resolved": 5,
+  "resolved": 6,
   "pinUses": 6,
   "before": []
  },
@@ -58,14 +58,26 @@
   "model": "claude-sonnet-5-5-medium",
   "id": "p07",
   "chip": "esp32",
-  "resolved": 7,
-  "pinUses": 13,
+  "resolved": 31,
+  "pinUses": 31,
   "before": [
    {
     "rule": "STRAP_PIN_INFO",
     "severity": "info",
     "pin": 2,
     "line": 219
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 16,
+    "line": 80
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 17,
+    "line": 80
    }
   ]
  },
@@ -73,8 +85,8 @@
   "model": "claude-sonnet-5-5-medium",
   "id": "p08",
   "chip": "esp32",
-  "resolved": 22,
-  "pinUses": 28,
+  "resolved": 26,
+  "pinUses": 26,
   "before": []
  },
  {
@@ -89,8 +101,8 @@
   "model": "claude-sonnet-5-5-medium",
   "id": "p10",
   "chip": "esp32",
-  "resolved": 8,
-  "pinUses": 9,
+  "resolved": 11,
+  "pinUses": 11,
   "before": [
    {
     "rule": "STRAP_PIN_INFO",
@@ -141,115 +153,256 @@
   "model": "claude-sonnet-5-5-medium",
   "id": "p14",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 12,
+  "pinUses": 12,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p15",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 30,
+  "pinUses": 30,
+  "before": [
+   {
+    "rule": "STRAP_PIN",
+    "severity": "warning",
+    "pin": 12,
+    "line": 54
+   },
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 15,
+    "line": 54
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 16,
+    "line": 85
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 17,
+    "line": 85
+   }
+  ],
+  "after": [
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 16,
+    "line": 85
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 17,
+    "line": 85
+   }
+  ],
+  "afterResolved": 30
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p16",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 16,
+  "pinUses": 16,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 2,
+    "line": 84
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p17",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 7,
+  "pinUses": 7,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 2,
+    "line": 84
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p18",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 8,
+  "pinUses": 8,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 2,
+    "line": 136
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p19",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 17,
+  "pinUses": 17,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p20",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 5,
+  "pinUses": 5,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 2,
+    "line": 63
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p21",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 14,
+  "pinUses": 15,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 5,
+    "line": 315
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p22",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 12,
+  "pinUses": 12,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 2,
+    "line": 252
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p23",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 23,
+  "pinUses": 23,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 5,
+    "line": 229
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p24",
   "chip": "esp32",
-  "error": "no code"
+  "resolved": 9,
+  "pinUses": 9,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 2,
+    "line": 90
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p25",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 5,
+  "pinUses": 5,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p26",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 11,
+  "pinUses": 11,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p27",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 14,
+  "pinUses": 14,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p28",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 20,
+  "pinUses": 20,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p29",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 14,
+  "pinUses": 14,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p30",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 56,
+  "pinUses": 56,
+  "before": [
+   {
+    "rule": "STRAP_PIN_INFO",
+    "severity": "info",
+    "pin": 3,
+    "line": 189
+   }
+  ]
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p31",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 8,
+  "pinUses": 8,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
   "id": "p32",
   "chip": "esp32s3",
-  "error": "no code"
+  "resolved": 6,
+  "pinUses": 6,
+  "before": []
  },
  {
   "model": "claude-sonnet-5-5-medium",
@@ -311,8 +464,8 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p02",
   "chip": "esp32",
-  "resolved": 5,
-  "pinUses": 6,
+  "resolved": 7,
+  "pinUses": 7,
   "before": [
    {
     "rule": "STRAP_PIN_INFO",
@@ -342,25 +495,38 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p05",
   "chip": "esp32",
-  "resolved": 3,
-  "pinUses": 5,
+  "resolved": 11,
+  "pinUses": 11,
   "before": []
  },
  {
   "model": "gemini-4-hydrogen-medium",
   "id": "p06",
   "chip": "esp32",
-  "resolved": 4,
-  "pinUses": 5,
+  "resolved": 6,
+  "pinUses": 6,
   "before": []
  },
  {
   "model": "gemini-4-hydrogen-medium",
   "id": "p07",
   "chip": "esp32",
-  "resolved": 1,
-  "pinUses": 6,
-  "before": []
+  "resolved": 21,
+  "pinUses": 21,
+  "before": [
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 16,
+    "line": 84
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 17,
+    "line": 84
+   }
+  ]
  },
  {
   "model": "gemini-4-hydrogen-medium",
@@ -382,8 +548,8 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p10",
   "chip": "esp32",
-  "resolved": 7,
-  "pinUses": 8,
+  "resolved": 11,
+  "pinUses": 11,
   "before": [
    {
     "rule": "STRAP_PIN_INFO",
@@ -435,16 +601,29 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p15",
   "chip": "esp32",
-  "resolved": 0,
-  "pinUses": 5,
-  "before": []
+  "resolved": 30,
+  "pinUses": 30,
+  "before": [
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 16,
+    "line": 155
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 17,
+    "line": 155
+   }
+  ]
  },
  {
   "model": "gemini-4-hydrogen-medium",
   "id": "p16",
   "chip": "esp32",
-  "resolved": 8,
-  "pinUses": 9,
+  "resolved": 11,
+  "pinUses": 11,
   "before": []
  },
  {
@@ -474,8 +653,8 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p19",
   "chip": "esp32",
-  "resolved": 2,
-  "pinUses": 11,
+  "resolved": 20,
+  "pinUses": 20,
   "before": [
    {
     "rule": "PSRAM_PIN",
@@ -538,27 +717,12 @@
   "pinUses": 18,
   "before": [
    {
-    "rule": "PIN_CONFLICT",
-    "severity": "warning",
-    "pin": 5,
-    "line": 191
-   },
-   {
     "rule": "STRAP_PIN_INFO",
     "severity": "info",
     "pin": 5,
     "line": 191
    }
-  ],
-  "after": [
-   {
-    "rule": "STRAP_PIN_INFO",
-    "severity": "info",
-    "pin": 5,
-    "line": 57
-   }
-  ],
-  "afterResolved": 17
+  ]
  },
  {
   "model": "gemini-4-hydrogen-medium",
@@ -579,8 +743,8 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p25",
   "chip": "esp32s3",
-  "resolved": 3,
-  "pinUses": 4,
+  "resolved": 5,
+  "pinUses": 5,
   "before": []
  },
  {
@@ -619,16 +783,16 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p30",
   "chip": "esp32s3",
-  "resolved": 0,
-  "pinUses": 6,
+  "resolved": 48,
+  "pinUses": 48,
   "before": []
  },
  {
   "model": "gemini-4-hydrogen-medium",
   "id": "p31",
   "chip": "esp32s3",
-  "resolved": 8,
-  "pinUses": 9,
+  "resolved": 12,
+  "pinUses": 12,
   "before": []
  },
  {
@@ -699,18 +863,9 @@
   "model": "gemini-4-hydrogen-medium",
   "id": "p40",
   "chip": "esp32c3",
-  "resolved": 11,
+  "resolved": 10,
   "pinUses": 14,
-  "before": [
-   {
-    "rule": "PIN_CONFLICT",
-    "severity": "warning",
-    "pin": 7,
-    "line": 96
-   }
-  ],
-  "after": [],
-  "afterResolved": 10
+  "before": []
  },
  {
   "model": "gemini-4-neon-medium",
@@ -724,8 +879,8 @@
   "model": "gemini-4-neon-medium",
   "id": "p02",
   "chip": "esp32",
-  "resolved": 0,
-  "pinUses": 1,
+  "resolved": 2,
+  "pinUses": 2,
   "before": []
  },
  {
@@ -748,24 +903,24 @@
   "model": "gemini-4-neon-medium",
   "id": "p05",
   "chip": "esp32",
-  "resolved": 5,
-  "pinUses": 7,
+  "resolved": 11,
+  "pinUses": 11,
   "before": []
  },
  {
   "model": "gemini-4-neon-medium",
   "id": "p06",
   "chip": "esp32",
-  "resolved": 6,
-  "pinUses": 7,
+  "resolved": 8,
+  "pinUses": 8,
   "before": []
  },
  {
   "model": "gemini-4-neon-medium",
   "id": "p07",
   "chip": "esp32",
-  "resolved": 1,
-  "pinUses": 6,
+  "resolved": 21,
+  "pinUses": 21,
   "before": []
  },
  {
@@ -788,18 +943,9 @@
   "model": "gemini-4-neon-medium",
   "id": "p10",
   "chip": "esp32",
-  "resolved": 6,
-  "pinUses": 7,
-  "before": [
-   {
-    "rule": "PIN_CONFLICT",
-    "severity": "warning",
-    "pin": 27,
-    "line": 190
-   }
-  ],
-  "after": [],
-  "afterResolved": 4
+  "resolved": 9,
+  "pinUses": 9,
+  "before": []
  },
  {
   "model": "gemini-4-neon-medium",
@@ -837,16 +983,29 @@
   "model": "gemini-4-neon-medium",
   "id": "p15",
   "chip": "esp32",
-  "resolved": 0,
-  "pinUses": 5,
-  "before": []
+  "resolved": 30,
+  "pinUses": 30,
+  "before": [
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 16,
+    "line": 138
+   },
+   {
+    "rule": "PSRAM_PIN",
+    "severity": "info",
+    "pin": 17,
+    "line": 138
+   }
+  ]
  },
  {
   "model": "gemini-4-neon-medium",
   "id": "p16",
   "chip": "esp32",
-  "resolved": 4,
-  "pinUses": 7,
+  "resolved": 9,
+  "pinUses": 9,
   "before": []
  },
  {
@@ -869,8 +1028,8 @@
   "model": "gemini-4-neon-medium",
   "id": "p19",
   "chip": "esp32",
-  "resolved": 2,
-  "pinUses": 7,
+  "resolved": 17,
+  "pinUses": 17,
   "before": []
  },
  {
@@ -917,16 +1076,7 @@
   "chip": "esp32",
   "resolved": 18,
   "pinUses": 18,
-  "before": [
-   {
-    "rule": "PIN_CONFLICT",
-    "severity": "warning",
-    "pin": 21,
-    "line": 231
-   }
-  ],
-  "after": [],
-  "afterResolved": 17
+  "before": []
  },
  {
   "model": "gemini-4-neon-medium",
@@ -940,8 +1090,8 @@
   "model": "gemini-4-neon-medium",
   "id": "p25",
   "chip": "esp32s3",
-  "resolved": 5,
-  "pinUses": 6,
+  "resolved": 7,
+  "pinUses": 7,
   "before": []
  },
  {
@@ -980,16 +1130,16 @@
   "model": "gemini-4-neon-medium",
   "id": "p30",
   "chip": "esp32s3",
-  "resolved": 0,
-  "pinUses": 6,
+  "resolved": 48,
+  "pinUses": 48,
   "before": []
  },
  {
   "model": "gemini-4-neon-medium",
   "id": "p31",
   "chip": "esp32s3",
-  "resolved": 8,
-  "pinUses": 9,
+  "resolved": 12,
+  "pinUses": 12,
   "before": []
  },
  {
@@ -1062,15 +1212,6 @@
   "chip": "esp32c3",
   "resolved": 10,
   "pinUses": 12,
-  "before": [
-   {
-    "rule": "PIN_CONFLICT",
-    "severity": "warning",
-    "pin": 10,
-    "line": 108
-   }
-  ],
-  "after": [],
-  "afterResolved": 9
+  "before": []
  }
 ]

@@ -199,6 +199,8 @@ async function llm() {
     <td class="num">${k.repairAttempts ? `${k.repairedClean}/${k.repairAttempts}` : '–'}</td></tr>`).join('')}
   </tbody></table>
   <p>Written from scratch, the models chose safe pins. The bugs appear when a model edits code that already works: asked to add Wi-Fi to a sketch that reads a sensor on an ADC2 pin, some models keep the pin, and the reading stops working once Wi-Fi starts. That is the change a person makes in real projects, and it compiles without a warning.</p>
+  ${(() => { const short = s.models.map(m => ({ m, n: s.byKind.map(k => [k, (k.byModel.find(y => y.label === m) || { sketches: 0 }).sketches, Math.max(...k.byModel.map(y => y.sketches))]).filter(([, n, max]) => n < max) })).filter(x => x.n.length);
+    return short.length ? `<p class="small muted">Incomplete runs: ${short.map(x => `${esc(x.m)} answered ${x.n.map(([k, n, max]) => `${n} of ${max} ${esc(KIND[k.kind].name.toLowerCase())} tasks`).join(' and ')}`).join('; ')} before its API quota ran out. ${(n => n ? `${n} flagged answer${n > 1 ? 's' : ''} got no repair round for the same reason. ` : '')(s.byKind.reduce((a, k) => a + Math.max(0, k.withCritical - k.repairAttempts), 0))}Missing answers are left out, not counted as clean.</p>` : ''; })()}
   <p class="small muted">The add-Wi-Fi tasks were built to contain this trap (every base sketch reads an ADC2 pin), so the rate measures how often a model notices it, not how common the trap is in the wild.</p>
   <h2>By model</h2>
   <table><thead><tr><th>Model</th><th class="num">Sketches</th><th class="num">Critical</th><th class="num">Critical or warning</th><th class="num">Fixed after 1 round</th></tr></thead><tbody>
@@ -276,7 +278,7 @@ async function method() {
   </tbody></table>
   <ul class="small">${Object.entries(SOURCES).map(([k, v]) => `<li><b>${k}</b>: ${/^https?:/.test(v) ? `<a href="${v}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</li>`).join('')}</ul>
   <h2>Precision</h2>
-  ${p ? `<p>The audit used two disjoint random samples. Rules were tuned on the <b>dev</b> sample, then frozen (git commit <code>db92aa9</code>) before the <b>held-out</b> sample was cloned. Every critical finding in both was checked by hand against the source.</p>
+  ${p ? `<p>The audit used two disjoint random samples. Rules were tuned on the <b>dev</b> sample, then frozen (git commit <code>239f859</code>) before the <b>held-out</b> sample was cloned. Every critical finding in both was checked by hand against the source.</p>
   <table><thead><tr><th>Sample</th><th class="num">Projects audited</th><th class="num">Critical findings</th><th class="num">Real</th><th class="num">Flagged projects with a real bug</th></tr></thead><tbody>
   ${['heldout', 'dev'].map(k => { const q = p[k]; return `<tr><td>${k === 'heldout' ? 'Held-out' : 'Dev (tuned on it)'}</td><td class="num">${audit.repos.filter(r => r.set === k).length}</td><td class="num">${q.checked}</td><td class="num">${q.tp} (${pct(q.tp, q.checked)}%)</td><td class="num">${q.reposWithRealBug}/${q.flaggedRepos}</td></tr>`; }).join('')}
   </tbody></table>

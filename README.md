@@ -24,7 +24,7 @@ The CLI reads the board from `platformio.ini`; `--chip` overrides it. Exit code 
 
 ## Evidence
 
-**GitHub audit.** Two disjoint seeded random samples of public PlatformIO projects whose `platformio.ini` names one ESP32/S3/C3 board. Rules were tuned on the dev sample and frozen (commit `db92aa9`) before the held-out sample was cloned. Every critical finding was checked by hand against the source (`corpus/labels.json`).
+**GitHub audit.** Two disjoint seeded random samples of public PlatformIO projects whose `platformio.ini` names one ESP32/S3/C3 board. Rules were tuned on the dev sample and frozen (commit `239f859`) before the held-out sample was cloned. Every critical finding was checked by hand against the source (`corpus/labels.json`).
 
 | Sample | Projects audited | Critical findings | Real | Flagged projects with a real bug |
 |---|---|---|---|---|
