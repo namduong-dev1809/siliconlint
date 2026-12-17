@@ -1,0 +1,93 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { lint, autofix, chipFromBoard } from '../lint.js';
+import { evaluate, sanitize } from '../source.js';
+
+const run = (text, chip = 'esp32') => lint({ files: [{ path: 'main.cpp', text }], chip });
+const rules = r => r.findings.map(f => `${f.rule}:${f.pin}`).sort();
+
+test('evaluate handles casts, shifts and names', () => {
+  assert.equal(evaluate('(gpio_num_t)12', () => null), 12);
+  assert.equal(evaluate('1ULL << 40', () => null), 2 ** 40);
+  assert.equal(evaluate('BASE + 2', n => (n === 'BASE' ? 30 : null)), 32);
+  assert.equal(evaluate('foo(3)', () => null), null);
+});
+
+test('sanitize hides comments and strings but keeps lines', () => {
+  const s = sanitize('a // pinMode(6, OUTPUT)\n"pinMode(7)" /* x\n y */ b');
+  assert.ok(!s.includes('pinMode'));
+  assert.equal(s.split('\n').length, 3);
+});
+
+test('constant propagation through #define, const and enum', () => {
+  const r = run(`
+    #define RELAY_BASE 30
+    #define RELAY_PIN (RELAY_BASE + 4)
+    const int LED = GPIO_NUM_35;
+    enum { A_PIN = 36, B_PIN };
+    void setup(){ pinMode(RELAY_PIN, OUTPUT); digitalWrite(LED, 1); pinMode(B_PIN, INPUT_PULLUP); }`);
+  assert.deepEqual(rules(r), ['INPUT_ONLY_DRIVEN:34', 'INPUT_ONLY_DRIVEN:35', 'INPUT_ONLY_PULL:37']);
+  const f = r.findings.find(x => x.pin === 34);
+  assert.deepEqual(f.occurrences[0].trace.map(t => t.name), ['RELAY_PIN', 'RELAY_BASE']);
+});
+
+test('ADC2 only flagged when Wi-Fi starts', () => {
+  const code = w => `#include <WiFi.h>\nvoid setup(){ ${w} }\nvoid loop(){ int v = analogRead(26); }`;
+  assert.deepEqual(rules(run(code('WiFi.begin(ssid, pass);'))), ['ADC2_WITH_WIFI:26']);
+  assert.deepEqual(rules(run(code('WiFi.mode(WIFI_OFF);'))), []);
+});
+
+test('flash pins, nonexistent pins, non-ADC pins', () => {
+  assert.deepEqual(rules(run('void s(){ pinMode(7, OUTPUT); pinMode(20, OUTPUT); analogRead(23); }')),
+    ['FLASH_PIN:7', 'NOT_ADC_PIN:23', 'NO_SUCH_GPIO:20']);
+});
+
+test('reassigned variables and ambiguous #ifdef defines are not guessed', () => {
+  const r = run(`
+    int pin = 34; void a(){ pin = 4; pinMode(pin, OUTPUT); }
+    #ifdef BOARD_A
+    #define LED 35
+    #else
+    #define LED 4
+    #endif
+    void b(){ pinMode(LED, OUTPUT); }`);
+  assert.deepEqual(rules(r), []);
+});
+
+test('buses: Wire.begin, Serial2.begin, SPI.begin, struct fields', () => {
+  const r = run(`void s(){ Wire.begin(34, 22); Serial2.begin(9600, SERIAL_8N1, 16, 39); SPI.begin(18, 19, 23, 5);
+    i2c_config_t c = { .mode = I2C_MODE_MASTER, .sda_io_num = 36, .scl_io_num = 22 }; }`);
+  assert.deepEqual(rules(r), ['INPUT_ONLY_DRIVEN:34', 'INPUT_ONLY_DRIVEN:36', 'INPUT_ONLY_DRIVEN:39', 'STRAP_PIN_INFO:5']);
+});
+
+test('GPIO2 LED is info only, GPIO12 is a warning', () => {
+  const r = run('void s(){ pinMode(2, OUTPUT); pinMode(12, INPUT_PULLUP); }');
+  assert.deepEqual(r.findings.map(f => `${f.rule}:${f.severity}`).sort(), ['STRAP_PIN:warning', 'STRAP_PIN_INFO:info']);
+});
+
+test('chip tables differ: S3 ADC2 and USB pins', () => {
+  const r = run('#include <WiFi.h>\nvoid s(){ WiFi.begin(a,b); analogRead(15); pinMode(20, OUTPUT); pinMode(23, OUTPUT); }', 'esp32s3');
+  assert.deepEqual(rules(r), ['ADC2_WITH_WIFI:15', 'NO_SUCH_GPIO:23', 'USB_JTAG_PIN:20']);
+});
+
+test('pin conflict between I2C bus and LED', () => {
+  const r = run('void s(){ Wire.begin(21, 22); pinMode(21, OUTPUT); digitalWrite(21, HIGH); }');
+  assert.deepEqual(rules(r), ['PIN_CONFLICT:21']);
+});
+
+test('autofix moves pins and the re-lint is clean', () => {
+  const input = { chip: 'esp32', files: [{ path: 'main.cpp', text: '#include <WiFi.h>\n#define SOIL 26\n#define LED 34\nvoid s(){ WiFi.begin(a,b); analogRead(SOIL); pinMode(LED, OUTPUT); }' }] };
+  const r = autofix(input);
+  assert.equal(r.verified, true);
+  assert.equal(r.changes.length, 2);
+  const soil = r.moves.find(m => m.from === 26);
+  assert.ok([32, 33, 34, 35, 36, 37, 38, 39].includes(soil.to), 'soil sensor moves to ADC1');
+});
+
+test('board → chip mapping', () => {
+  assert.equal(chipFromBoard('esp32dev'), 'esp32');
+  assert.equal(chipFromBoard('esp32-s3-devkitc-1'), 'esp32s3');
+  assert.equal(chipFromBoard('esp32-c3-devkitm-1'), 'esp32c3');
+  assert.equal(chipFromBoard('esp32-s2-saola-1'), null);
+  assert.equal(chipFromBoard('uno'), null);
+});
