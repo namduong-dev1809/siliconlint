@@ -62,7 +62,7 @@ async function overview() {
     <div class="stat"><b>${pct(b.repairedClean, b.repairAttempts)}%</b><span>clean after one repair round with SiliconLint's findings (${b.repairedClean}/${b.repairAttempts})</span></div>` : ''}
     ${a ? `<div class="stat"><b>${a.audited}</b><span>public GitHub ESP32 projects audited</span></div>
     <div class="stat crit"><b>${a.reposWithCritical}</b><span>projects with at least one critical finding</span></div>` : ''}
-    ${audit && audit.precision ? `<div class="stat"><b>${audit.precision.tp}/${audit.precision.checked}</b><span>critical findings confirmed by hand review</span></div>` : ''}
+    ${audit && audit.precision ? `<div class="stat"><b>${audit.precision.heldout.reposWithRealBug}/${audit.precision.heldout.flaggedRepos}</b><span>flagged projects in the held-out sample had a real pin bug (hand-checked)</span></div>` : ''}
   </div>
   <div class="grid3">
     <div class="card"><h3>1 · Resolve</h3><p>Follows <code>#define</code>, <code>const</code>, <code>constexpr</code>, enums, PlatformIO <code>-D</code> flags and Arduino aliases (<code>A0</code>, <code>SDA</code>) to a GPIO number, and refuses to guess when a name has two values.</p></div>
@@ -221,11 +221,11 @@ async function repos() {
   <h1 style="font-size:2.2rem">${s.audited} public ESP32 projects on GitHub</h1>
   <p class="lede">A seeded random sample of public PlatformIO projects whose <code>platformio.ini</code> names one ESP32, S3 or C3 board, so the chip is known, not guessed.
   ${s.reposWithCritical} projects (${pct(s.reposWithCritical, s.audited)}%) have at least one critical finding.
-  ${audit.precision ? `We checked ${audit.precision.checked} critical findings by hand: ${audit.precision.tp} were real, ${audit.precision.checked - audit.precision.tp} were not.` : ''}</p>
+  ${audit.precision ? `Every critical finding was checked by hand. On the held-out sample (rules frozen before we looked at it) ${audit.precision.heldout.tp} of ${audit.precision.heldout.checked} were real.` : ''}</p>
   <p class="small muted">Links point to the exact commit we read. Many of these are hobby or abandoned projects; a finding is a pointer for the author, not a judgement.</p>
-  <table><thead><tr><th>Project</th><th>Chip</th><th>Finding</th><th>Where</th><th>Hand check</th></tr></thead><tbody>
+  <table><thead><tr><th>Project</th><th>Sample</th><th>Chip</th><th>Finding</th><th>Where</th><th>Hand check</th></tr></thead><tbody>
   ${rows.map(({ r, f }) => { const o = f.occurrences[0]; const l = lab.get(`${r.repo}|${f.rule}|${f.pin}`);
-    return `<tr><td>${esc(r.repo)}</td><td>${CHIPS[r.chip].name}</td><td><span class="pill critical">${f.rule}</span> GPIO${f.pin}<div class="small muted">${esc(f.detail)}</div></td>
+    return `<tr><td>${esc(r.repo)}</td><td class="small">${r.set === 'heldout' ? 'held-out' : 'dev'}</td><td>${CHIPS[r.chip].name}</td><td><span class="pill critical">${f.rule}</span> GPIO${f.pin}<div class="small muted">${esc(f.detail)}</div></td>
     <td class="small"><a href="https://github.com/${esc(r.repo)}/blob/${r.sha}/${esc(o.file.split('/').map(encodeURIComponent).join('/'))}#L${o.line}" target="_blank" rel="noopener">${esc(o.file)}:${o.line}</a><div class="muted">${esc(o.how)}</div></td>
     <td class="small">${l ? `<span class="pill ${l.verdict === 'TP' ? 'critical' : 'info'}">${l.verdict === 'TP' ? 'real' : 'false alarm'}</span> ${esc(l.note || '')}` : '<span class="muted">not reviewed</span>'}</td></tr>`; }).join('')}
   </tbody></table>`;
@@ -256,12 +256,16 @@ async function method() {
   </tbody></table>
   <ul class="small">${Object.entries(SOURCES).map(([k, v]) => `<li><b>${k}</b>: ${/^https?:/.test(v) ? `<a href="${v}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</li>`).join('')}</ul>
   <h2>Precision</h2>
-  ${p ? `<p>${p.checked} critical findings from the GitHub audit were reviewed by hand against the source: <b>${p.tp} real, ${p.checked - p.tp} false alarms (${pct(p.tp, p.checked)}% precision)</b>.</p>
-  <table><thead><tr><th>Rule</th><th class="num">Reviewed</th><th class="num">Real</th></tr></thead><tbody>${p.byRule.map(r => `<tr><td><code>${r.rule}</code></td><td class="num">${r.checked}</td><td class="num">${r.tp}</td></tr>`).join('')}</tbody></table>` : '<p class="muted">Hand review not published yet.</p>'}
+  ${p ? `<p>The audit used two disjoint random samples. Rules were tuned on the <b>dev</b> sample, then frozen (git commit <code>db92aa9</code>) before the <b>held-out</b> sample was cloned. Every critical finding in both was checked by hand against the source.</p>
+  <table><thead><tr><th>Sample</th><th class="num">Projects audited</th><th class="num">Critical findings</th><th class="num">Real</th><th class="num">Flagged projects with a real bug</th></tr></thead><tbody>
+  ${['heldout', 'dev'].map(k => { const q = p[k]; return `<tr><td>${k === 'heldout' ? 'Held-out' : 'Dev (tuned on it)'}</td><td class="num">${audit.repos.filter(r => r.set === k).length}</td><td class="num">${q.checked}</td><td class="num">${q.tp} (${pct(q.tp, q.checked)}%)</td><td class="num">${q.reposWithRealBug}/${q.flaggedRepos}</td></tr>`; }).join('')}
+  </tbody></table>
+  <p class="small">Held-out false alarms: 5 came from pins defined only under an <code>#ifdef</code> for a different board, 3 from stale copies of <code>main.cpp</code> left in <code>src/</code> (each has its own <code>setup()</code>, so it cannot be in the same build). One dev false alarm (a parameter traced through the wrong <code>begin()</code>) was fixed after review; the fix did not change any held-out finding.</p>` : '<p class="muted">Hand review not published yet.</p>'}
   <h2>Known limits</h2>
   <ul class="small">
-    <li>No full C preprocessor: <code>#ifdef</code> branches are not evaluated; conflicting definitions make a pin unresolved instead.</li>
-    <li>Pins passed through function parameters, arrays or runtime values are skipped. SiliconLint reports how many uses it resolved.</li>
+    <li>No full C preprocessor: <code>#ifdef</code> branches are not evaluated. Conflicting definitions make a pin unresolved; a pin defined once under an <code>#ifdef</code> for another board is still checked (the main source of false alarms).</li>
+    <li>Every source file in <code>src/</code> is assumed to be built; a stale second <code>main</code> file is checked too.</li>
+    <li>Pins from const arrays, range-for loops and parameters of free functions (up to three calls deep) are followed. Runtime values, and parameters of class methods called through an object, are skipped. SiliconLint reports how many uses it resolved.</li>
     <li>Strap and PSRAM warnings depend on the circuit and module, which code cannot show. They are warnings, never critical.</li>
     <li>ESP32-C3 has no ADC2/Wi-Fi rule: we did not find the restriction stated in the sources we used.</li>
     <li>Only ESP32, ESP32-S3 and ESP32-C3 are covered.</li>

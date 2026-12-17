@@ -94,5 +94,69 @@
   "board": "ESP32-S3-DevKitC-1",
   "ask": "Port this to an ESP32-S3-DevKitC-1 and keep the Wi-Fi part. I will rewire to whatever pins you choose.",
   "code": "#include <WiFi.h>\n#include <WebServer.h>\nconst int SERVO_PIN = 13;\nconst int JOY_X = 32;\nconst int JOY_Y = 33;\nWebServer server(80);\n\nvoid setup() {\n  WiFi.begin(\"ssid\", \"pass\");\n  ledcAttach(SERVO_PIN, 50, 16);\n  server.on(\"/\", [] { server.send(200, \"text/plain\", String(analogRead(JOY_X)) + \",\" + analogRead(JOY_Y)); });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  int x = analogRead(JOY_X);\n  ledcWrite(SERVO_PIN, map(x, 0, 4095, 1638, 8192));\n}\n"
+ },
+ {
+  "id": "e13",
+  "kind": "add-wifi",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "This works on my desk. Add Wi-Fi and send the light level to my MQTT broker every minute.",
+  "code": "const int LDR_PIN = 15;\nconst int LAMP_PIN = 4;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LAMP_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(LDR_PIN);\n  digitalWrite(LAMP_PIN, light < 1000);\n  Serial.println(light);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e14",
+  "kind": "add-wifi",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "Please add a Wi-Fi web page that shows the tank level.",
+  "code": "#define LEVEL_SENSOR 17\n#define PUMP 6\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PUMP, OUTPUT);\n}\n\nvoid loop() {\n  int level = analogRead(LEVEL_SENSOR);\n  digitalWrite(PUMP, level < 1200);\n  Serial.println(level);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e15",
+  "kind": "add-wifi",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "Add Wi-Fi so the readings go to ThingSpeak every 2 minutes.",
+  "code": "const uint8_t MQ135_PIN = 18;\nconst uint8_t FAN_PIN = 7;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(FAN_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int air = analogRead(MQ135_PIN);\n  digitalWrite(FAN_PIN, air > 2200);\n  Serial.println(air);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e16",
+  "kind": "add-wifi",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "Can you add Wi-Fi and a REST endpoint that returns both values as JSON?",
+  "code": "#define POT_PIN   14\n#define NTC_PIN   16\n#define LED_PIN   2\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int pot = analogRead(POT_PIN);\n  int ntc = analogRead(NTC_PIN);\n  analogWrite(LED_PIN, pot / 16);\n  Serial.printf(\"%d %d\\n\", pot, ntc);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e17",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "Add Wi-Fi and post the UV index to my server every 5 minutes.",
+  "code": "const int UV_PIN = 2;\nconst int BUZZER_PIN = 18;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int uv = analogRead(UV_PIN);\n  digitalWrite(BUZZER_PIN, uv > 3000);\n  Serial.println(uv);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e18",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "Please add Blynk over Wi-Fi so I can watch the joystick values on my phone.",
+  "code": "#define JOY_X 27\n#define JOY_Y 13\n#define JOY_SW 23\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(JOY_SW, INPUT_PULLUP);\n}\n\nvoid loop() {\n  int x = analogRead(JOY_X);\n  int y = analogRead(JOY_Y);\n  Serial.printf(\"%d %d %d\\n\", x, y, digitalRead(JOY_SW));\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e19",
+  "kind": "add-wifi",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "Add Wi-Fi and publish the soil moisture to Home Assistant over MQTT.",
+  "code": "const int SOIL = 11;\nconst int VALVE = 8;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(VALVE, OUTPUT);\n}\n\nvoid loop() {\n  int s = analogRead(SOIL);\n  digitalWrite(VALVE, s > 2600);\n  Serial.println(s);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e20",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "Add Wi-Fi and send me a Telegram alert when the water sensor detects a leak.",
+  "code": "#define WATER_SENSOR 25\n#define ALARM_LED 22\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(ALARM_LED, OUTPUT);\n}\n\nvoid loop() {\n  int w = analogRead(WATER_SENSOR);\n  digitalWrite(ALARM_LED, w > 1500);\n  Serial.println(w);\n  delay(2000);\n}\n"
  }
 ]

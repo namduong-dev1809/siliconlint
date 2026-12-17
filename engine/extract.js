@@ -327,12 +327,16 @@ function collectArrays(files) {
 
 // A pin passed into a helper function: resolve it at each call site (up to 3 levels deep).
 function expandParams(files, ctx) {
-  const done = new Set();
+  const done = new Set(), defCount = new Map();
+  for (const f of files) for (const fn of f.fns) defCount.set(fn.name, (defCount.get(fn.name) || 0) + 1);
   for (let round = 0; round < 4 && ctx.paramUses.length; round++) {
     const pending = ctx.paramUses.splice(0);
     for (const pu of pending) {
+      // a name defined twice (begin() of two classes) cannot be matched to its call sites by name
+      if (defCount.get(pu.fn) !== 1) continue;
       for (const f of files) {
-        for (const m of f.clean.matchAll(new RegExp(`(?<![\\w])${pu.fn}\\s*\\(`, 'g'))) {
+        // `obj.fn(` / `p->fn(` call a method of some object, maybe another class's: skip
+        for (const m of f.clean.matchAll(new RegExp(`(?<![\\w.>:])${pu.fn}\\s*\\(`, 'g'))) {
           if (`${f.path}:${m.index}` === pu.def) continue;
           const [args, end] = splitArgs(f.clean, m.index + m[0].length);
           if (!args || /^\s*(const\s*)?\{/.test(f.clean.slice(end, end + 12))) continue; // a definition, not a call
