@@ -6,7 +6,7 @@ Numbers below match data/*.json at commit time. Re-check them against the live s
 
 ## Inspiration
 
-I study embedded systems and IoT. The bugs that cost me the most hours on ESP32 boards were never compile errors. A relay that never switched because GPIO 34 has no output driver. A soil sensor that read fine on the bench and returned nothing once Wi-Fi came up, because GPIO 26 is on ADC2 and the Wi-Fi driver takes ADC2. A board that would not boot because an LED held GPIO 12 high at reset. Every one of those rules is in Espressif's datasheet. None of them is checked by the compiler, and AI coding assistants now write a lot of this code.
+I study embedded systems and IoT. On ESP32 boards, the bugs that eat whole afternoons are often not compile errors at all. A relay that never switched because GPIO 34 has no output driver. A soil sensor that read fine on the bench and returned nothing once Wi-Fi came up, because GPIO 26 is on ADC2 and the Wi-Fi driver takes ADC2. A board that would not boot because an LED held GPIO 12 high at reset. Every one of those rules is in Espressif's datasheet. None of them is checked by the compiler, and AI coding assistants now write a lot of this code.
 
 ## What it does
 
