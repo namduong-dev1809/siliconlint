@@ -62,4 +62,4 @@ JavaScript (ES modules), Node.js, HTML/CSS, GitHub code search API, Espressif da
 
 - Demo: https://namduong-dev1809.github.io/siliconlint/
 - Repo: https://github.com/namduong-dev1809/siliconlint
-- Video: https://youtu.be/HNyC0Ya7UtQ (uploaded; must be set to Public in YouTube Studio)
+- Video: https://youtu.be/HNyC0Ya7UtQ
