@@ -1,4 +1,4 @@
-node_modules/
 corpus/repos/
-*.log
 .env
+*.log
+node_modules/

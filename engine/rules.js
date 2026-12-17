@@ -58,14 +58,18 @@ export function applyRules(uses, features, chip, opts = {}) {
   for (const u of resolved) {
     const p = u.resolved;
     if (!chip.gpios.includes(p)) { add('NO_SUCH_GPIO', u, `${chip.name} has no GPIO${p}.`); continue; }
-    if (chip.flash.includes(p)) add('FLASH_PIN', u, `GPIO${p} is reserved for SPI flash on ${chip.name}.`);
+    if (chip.flash.includes(p)) {
+      // code that names the pin as a flash signal (GPIO_SPIWP, FLASH_CS…) is handling flash on purpose, e.g. before deep sleep
+      const deliberate = [u.expr, ...u.trace.map(t => t.name)].some(n => /SPI_?(WP|HD|CS0?|CLK|D|Q)\b|FLASH/i.test(n));
+      add('FLASH_PIN', u, deliberate ? `GPIO${p} is a flash line; the name suggests this is deliberate flash handling.` : `GPIO${p} is reserved for SPI flash on ${chip.name}.`, deliberate ? 'info' : undefined);
+    }
     if (chip.psram.includes(p) && u.bus !== 'uart') add('PSRAM_PIN', u, `GPIO${p} is a PSRAM line on PSRAM modules.`, opts.psramBoard ? 'warning' : 'info');
     if (chip.inputOnly.includes(p) && DRIVES.has(u.role)) add('INPUT_ONLY_DRIVEN', u, `GPIO${p} is input-only (${u.how}).`);
     if (chip.inputOnly.includes(p) && PULLS.has(u.role)) add('INPUT_ONLY_PULL', u, `GPIO${p} has no internal ${u.role === 'in_pullup' ? 'pull-up' : 'pull-down'}.`);
-    if (u.role === 'adc' && !adcPins.has(p)) add('NOT_ADC_PIN', u, `GPIO${p} has no ADC channel on ${chip.name}.`);
+    if (u.role === 'adc' && !adcPins.has(p)) add('NOT_ADC_PIN', u, u.seed ? `GPIO${p} has no ADC channel; it only feeds randomSeed(), so the seed gets no noise.` : `GPIO${p} has no ADC channel on ${chip.name}.`, u.seed ? 'info' : undefined);
     if (u.role === 'adc' && chip.adc2WifiConflict && chip.adc2.includes(p) && features.wifi.length) {
       const w = features.wifi[0];
-      add('ADC2_WITH_WIFI', u, `GPIO${p} is on ADC2; Wi-Fi is started at ${w.file}:${w.line}.`);
+      add('ADC2_WITH_WIFI', u, `GPIO${p} is on ADC2; Wi-Fi is started at ${w.file}:${w.line}.`, u.seed ? 'info' : undefined);
     }
     if (u.role === 'dac' && chip.dac.length && !chip.dac.includes(p)) add('NOT_DAC_PIN', u, `DAC pins on ${chip.name}: GPIO${chip.dac.join(', GPIO')}.`);
     if (u.role === 'touch' && chip.touch.length && !chip.touch.includes(p)) add('NOT_TOUCH_PIN', u, `GPIO${p} has no touch channel.`);

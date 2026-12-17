@@ -1,0 +1,3602 @@
+[
+ {
+  "repo": "16Inchesz/FHICT",
+  "ini": "SEM4/orientation/IOT/Climate MWTT/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "52f8489f5d41d4293b4e13bf35fe8ad370319861"
+ },
+ {
+  "repo": "1dle/esp32-ble-guitar",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "190d2da9742eab70701874ba8f70888747029f75"
+ },
+ {
+  "repo": "2075342431/MicroTwin-Arm",
+  "ini": "arm/platformio.ini",
+  "board": "esp32dev",
+  "sha": "a1ee160ba48304cbe2092ed2c500c66e4b857479"
+ },
+ {
+  "repo": "AbdullahbinTahir42/Labs_IOT",
+  "ini": "dht blynk/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "fe3de299bbfd488c5adbc9d5fa22e4d388ecb510"
+ },
+ {
+  "repo": "adbatista/esp32trml",
+  "ini": "trmnl-firmware-pwr-3v3/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "c1081853651f044101fe008747a2131390a19600"
+ },
+ {
+  "repo": "adhamnaeim/pervasive_computing",
+  "ini": "firmware/LoRaWAN-HelloWorld-radiolib/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "91f62faca2e61a35bf1fb3800b2886b29aadfe69"
+ },
+ {
+  "repo": "adi2355/Sensor-Firmware-Platform",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "8df225821c0ad16087c995e9fa9c424869c2fce0"
+ },
+ {
+  "repo": "adur1990/HomeAtmo",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "ec874abefdd79d23c76fb71ad2aa42f205dbca2d"
+ },
+ {
+  "repo": "AEManov20/WeatherStationManagement",
+  "ini": "WeatherStationManagement.ESPFirmware/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "962e3bb1282cc87bc0c826db88c975f84c10315d"
+ },
+ {
+  "repo": "AerospaceMage3/PS70",
+  "ini": "Week6/CapacitiveTouch/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "e661e97f16a47b555e6769f556228803c5fa0a39"
+ },
+ {
+  "repo": "AgoraIO-Community/agent-with-cardputer-adv",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "bc722b5ba2b9de3ad2f041e8b2095540cef4f47c"
+ },
+ {
+  "repo": "aguerrieri82/OpenXrSDK",
+  "ini": "src/Hardware/Pedal.Firmware/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "91fdf3c5bd760faa9676916612e97cdcccfd3673"
+ },
+ {
+  "repo": "agussolari/itba_iot_particle_project",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "14b4baa4b4a8ff7b5ae488e5183f3f6a24069bf8"
+ },
+ {
+  "repo": "ahsan-kaukab/esphome_compoennt_new",
+  "ini": ".esphome/build/bthome-1/platformio.ini",
+  "board": "esp32dev",
+  "sha": "4e1a7b54287465c33e183b2d35ec6c4017fec764"
+ },
+ {
+  "repo": "airqua/airqua-terminal",
+  "ini": "libraries/DoubleResetDetector_Generic/platformio/platformio.ini",
+  "board": "lolin32",
+  "sha": "991353d0ff60da9707eb480e8ed33265c65acbaa"
+ },
+ {
+  "repo": "AlexanderBiba/esp32-dotmatrix-wifi-clock",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "1d6b884fb3c43f8f65eed93fce922fd3f12f5786"
+ },
+ {
+  "repo": "alexanderkoller/remko-mqtt-bridge",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "b666505defeb1610b1b775e967c747c634df501c"
+ },
+ {
+  "repo": "AlexandrePasDe/P8_AlexandrePascual_MartiVila",
+  "ini": "Practica8-main/P8/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "19a0e8f366d5f1a979c693222d94e763dee931aa"
+ },
+ {
+  "repo": "alexdmejias/eink-SAT-words",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "4965fd76a776323b2b3a67053495b858113d202d"
+ },
+ {
+  "repo": "alexex1993/SimpleESP32Dictaphone",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "e22e491700f95cd91e8ae37b994893efcb6c8619"
+ },
+ {
+  "repo": "alexspurling/washingmachine",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "b62eebeb480eac61826b7173a1f36d5099d8647e"
+ },
+ {
+  "repo": "alkonosst/SettingsManagerESP32",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "b84b2bedd888907850ba87094edef8319b6fc814"
+ },
+ {
+  "repo": "AllanBinder/ereader",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "4e733459739e19df23b4f5f1b5cb2b80228c22cd"
+ },
+ {
+  "repo": "alvarowolfx/bad-smell-detector-gcloud-iot-flutter",
+  "ini": "firmware/platformio.ini",
+  "board": "lolin32",
+  "sha": "d3d054abe7f9193b3ccb0d3cea3f869817cf2a78"
+ },
+ {
+  "repo": "alxv2016/Byte90-alxvlabs",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "02717701e9bb87e599f882bc3200189e76120ee8"
+ },
+ {
+  "repo": "amcampbell1975/roost",
+  "ini": "adc_test/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "8d1c0adf42b740ec54b4159c14208112744d2c74"
+ },
+ {
+  "repo": "AmitojsinghArora/Basic-industrial-communication-with-esp32",
+  "ini": ".pio/libdeps/esp32dev/AsyncTCP_RP2040W/platformio/platformio.ini",
+  "board": "lolin32",
+  "sha": "7e3c72159ab3d223e01bf586384c86dd0d0a2038"
+ },
+ {
+  "repo": "amoer03/chroma29-ap",
+  "ini": "ESP32_AP-Flasher/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "43cd3be8c6f14cc7e62794b0ad3f49f1a1bed796"
+ },
+ {
+  "repo": "amoshydra/esp32-ble-hid-websocket-server",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "675c257e6f3f27c7b4def02a331fc352ca5578b8"
+ },
+ {
+  "repo": "Anaga/embedded-course-2026",
+  "ini": "module1/lesson3-home-task-16x16/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "66d07230d230e4273ba0fe1f90fce16f216cbcfa"
+ },
+ {
+  "repo": "andreasbehnke/smart-home-light",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "13014bae4ee1796343d6b9475c08cc1da316d7c9"
+ },
+ {
+  "repo": "andsol/esp32-creality-chamber-heater",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "c230facdc34d1fab6823fd67773a5a8c692b1fa0"
+ },
+ {
+  "repo": "anklimov/lighthub",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "49ed6edfc0d85e0d8e26a4d22eb3dd37c6d335ff"
+ },
+ {
+  "repo": "anteiku-org/vega",
+  "ini": "esp-fc-test-master/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "59b5646ff9e19cec4fb37b1c8f1f34ef403231a7"
+ },
+ {
+  "repo": "antgroup/BlueHIDFlow",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "65d30593f979ecdc6ac8c1f327d1b71d86747e30"
+ },
+ {
+  "repo": "anthonyjclarke/ESP32-S3-LCD-Demo",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "31cb90afd9234633e779bffb99928f741c41571a"
+ },
+ {
+  "repo": "Aosy0/ESP32S3-Decamera",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "0511b83a9de8d398c33393f36e922ba6d7664f46"
+ },
+ {
+  "repo": "appositeit/obi-esp32",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "40c18d79a380f746a0584df7caff254663013ecc"
+ },
+ {
+  "repo": "ArchitAnant/esp-sign-detection",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "46190aa53c2c9e45a09db96e054f810e01f9008b"
+ },
+ {
+  "repo": "aresta/ESP32_GPS",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "104c70c85919d17a60d6915b7748c183f6cdb1e5"
+ },
+ {
+  "repo": "ashllll/klipper_pid_esp32s3",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "3e1f1d7c5148aefbaa59e51259ac3ddae106b045"
+ },
+ {
+  "repo": "aster94/GoProControl",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "02dbc382bdab2099f2558ed3d7b6c372d18dfdfb"
+ },
+ {
+  "repo": "atc1441/ZBS_Flasher",
+  "ini": "ESP32_Flasher/platformio.ini",
+  "board": "lolin32",
+  "sha": "6fe7bbbaaaa43d78b448f92e153ab4d1c6766c42"
+ },
+ {
+  "repo": "AtlasVLabs/Suzie--The-Exersise-Monitor",
+  "ini": "em_firmware/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "15db10adcdf1cba1f42ddae17b33fb5a471642f4"
+ },
+ {
+  "repo": "atoxicarrow/MotoGuard-Sensores",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "3cef09d10989e51f49055fce5671dbecfe325454"
+ },
+ {
+  "repo": "avivhu/botabotabot",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "3289bb773d5f7a42e67c0f7f9bae842ea7541754"
+ },
+ {
+  "repo": "ayappy-mugicha/washing-machine-sensor-for-ESP",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "697f85df348e9f511e63c4c2ed920aa4cb6266bb"
+ },
+ {
+  "repo": "AYUSH-pro-grammer/RC-car",
+  "ini": "lib/TB6612_ESP32/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "c23caba84308ac1ed910affe1b81a037b1be7281"
+ },
+ {
+  "repo": "azazo1/WritingArm",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "29dbf29a4a9f70c35197f18942d0cffee04c09a1"
+ },
+ {
+  "repo": "barkinsarikartal/XIAO-ESP32S3-Sense_Retro_Camera",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "442a6971622a406cc5cbd323276f74cfe4c5fe2a"
+ },
+ {
+  "repo": "bayeggex/MicroCraft-ESP32",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "b9d2428d11d72fd28c2a9f4b59d68a3ee54dfa8b"
+ },
+ {
+  "repo": "bcbielecki/pots-phone-to-bluetooth",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "7a1a62b3bda09f0bdb22b82b7202007e3bfc84eb"
+ },
+ {
+  "repo": "benda95280/TamaBouchi",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "ebe30c42c4432837bd4dff700cc2ae8a0183b718"
+ },
+ {
+  "repo": "berickson/white-crash",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "a225eb1ce30908555e69f41c191a231925cb43af"
+ },
+ {
+  "repo": "bertmelis/USBHostSerial",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "3608e9a9e2680a2001f82b91421c8830399ebf43"
+ },
+ {
+  "repo": "bewiss/osmo",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "1ef582d647acf0613ce7437de4b7ee5faef5f34f"
+ },
+ {
+  "repo": "bigtreetech/PandaTouch_PlatformIO",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "003d35844240603878331544d6adb00449a4562b"
+ },
+ {
+  "repo": "bin101/vaura",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "65315d5484011e0d7e18d5bbec29ce83aa1b3c05"
+ },
+ {
+  "repo": "BitMaker-hub/NerdMiner_v2",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "2175ca638af77311bf6db6d81c21b5a6284209d0"
+ },
+ {
+  "repo": "bjoerge/epd_example",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "4555f75b7124835a694edaf734a04440d09324c5"
+ },
+ {
+  "repo": "bklang/Blit_Sheep",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "b5619111fd58db3570846a6f89e49b6503ea7507"
+ },
+ {
+  "repo": "blackketter/LuaArduino",
+  "ini": "examples/REPL/platformio.ini",
+  "board": "lolin32",
+  "sha": "d9b4f961399ff38759689fdd40b10260f578f1b7"
+ },
+ {
+  "repo": "blacknull/EspNetwork",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "dfab87b9cfe42ac827cc176bcf04df7a3f494fd6"
+ },
+ {
+  "repo": "blinken/nixie-clock",
+  "ini": "examples/esp32/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "69624e1338540697bba2c7bed5a2c2a3cce0bc98"
+ },
+ {
+  "repo": "Blueforcer/awtrix3",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "28ebc4be9cf1b81abfeef734379c3fc98804dfa6"
+ },
+ {
+  "repo": "bluemaex/Quntis-LED-Controller",
+  "ini": "arduino/Quntis ESP32_MQTT/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "7a4bdb980d36e288c3e9cb3e3991ab060c525b1d"
+ },
+ {
+  "repo": "BorisBrock/HeidelBridge",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "22c30c76b8cb793651fc8bb9b72bfcab521d0808"
+ },
+ {
+  "repo": "brvdboss/3D-touchprobe-controller",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "5ccec2106a015cc55871d1c6e9225640a3bf35ec"
+ },
+ {
+  "repo": "bschapendonk/arduino-esp32-bme680-ttn-example",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "02dacb8cb9d4033d9aa0fcaac777978ecefcaac9"
+ },
+ {
+  "repo": "Bugrabugra/Arduino",
+  "ini": "Platform.io/ESP/ESP32/C3/e-paper-pulu/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "394737fa4a6f15346121e3e15d3e1cd00d381066"
+ },
+ {
+  "repo": "burakcan/MeshCore-mishmesh",
+  "ini": "variants/xiao_s3_wio/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "1809e67429e2facb68155fb6c23ee9f127e7b6c6"
+ },
+ {
+  "repo": "BurnettZone/composeio",
+  "ini": "firmware/esp32_mqtt_client/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "16e8a449c3572b3b159a3b8fbae9a543e6766703"
+ },
+ {
+  "repo": "BusyNate/IRIS-ESP32-C3",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "5efba6429bbe1fbc0367d0616459e6ba5aa53ca9"
+ },
+ {
+  "repo": "canusorn/IotWebConf-iotbundle",
+  "ini": "examples/IotWebConf17JsonConfig/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "a4b2b0b8163aa9f5e0b5c4e27864330282fb8cc6"
+ },
+ {
+  "repo": "Carloscodix/qapla",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "b18cf739c8cf73cda139a29b6f1f67b9d4c1ec29"
+ },
+ {
+  "repo": "CatDevCode/CatOs-Watch",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "af0d9b813a74e91a3edb999608c81c0b47a29393"
+ },
+ {
+  "repo": "CatHouseStudio/EquatorialMDIY",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "02e9738973416b937da034432df46740ed82363d"
+ },
+ {
+  "repo": "CedricHirschi/esp32-spotify-buddy",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "e1e08ecac9dc7b9ca376045587bed5c3e0bfbdbb"
+ },
+ {
+  "repo": "CelliesProjects/osap",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "4cc1684a7106c1463633c148a17318ec46dd94a0"
+ },
+ {
+  "repo": "cgro00/desk-robot",
+  "ini": "firmware/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "7856b55e08e58a1dd959e05ed77231810ff04669"
+ },
+ {
+  "repo": "ch4ngingstar/nms",
+  "ini": "firmware/platformio.ini",
+  "board": "esp32dev",
+  "sha": "fe2498264f8787ced6d7e211062aeb87dc45fe5a"
+ },
+ {
+  "repo": "ChangYanChu/ESPNOW-PNP",
+  "ini": "Firmware/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "314120f55814b72b11b6264a703fa676148a3081"
+ },
+ {
+  "repo": "CharanTharakVarmaKola/IoT-Flood-Detection",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "b6f877791322feff878bd9ff7f24f7d94774f9cb"
+ },
+ {
+  "repo": "chizuchizu/techjam2026",
+  "ini": "benchmarks/case-07/optimisation/esp32-baseline/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "03704d45136e10443d14263990f891ba96dd53a5"
+ },
+ {
+  "repo": "chl33/og3x-bme280",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "46aeaea106d3aaf4e15f4274f2643fe796a06217"
+ },
+ {
+  "repo": "CircuitSetup/Time-Circuits-Display",
+  "ini": "Software/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "535c419e7275ee43b9d5d6c099de4df156a7444a"
+ },
+ {
+  "repo": "CivicTechTO/tRacket-sensor",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "b8134799c9fe07888e2a7df3450ece021554fcf1"
+ },
+ {
+  "repo": "CJ5518/ShearStressBioreactor",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "bc76d583f6a7f0f892480b5f86597cd9b7add028"
+ },
+ {
+  "repo": "clydebarrow/pingback",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "4a21cd9d4781b6a2959242e28d9b252c50c972b5"
+ },
+ {
+  "repo": "Cod-kd/esp32wroom_test",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "2c33cf30e0c65f7ac5bfcc8c300435a75ab282a9"
+ },
+ {
+  "repo": "codebysnorlax/iot-projects",
+  "ini": "ESP-32/SOS-Signal/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "0018793c6c1c18b798be8b93b74cd588c31a2b9b"
+ },
+ {
+  "repo": "codewitch-honey-crisis/EspMon_TDisplayS3",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "603be457b58f28143b991c7ac3eac12f16473551"
+ },
+ {
+  "repo": "coding-lemur/wateringsystem2-controller-esp32",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "461a3ad31461d12ca43e28e381d56c906242dd2a"
+ },
+ {
+  "repo": "colonelpanichacks/axeoff",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "e25d3ac8c8f164addb638e751d36317e5281d4e1"
+ },
+ {
+  "repo": "colonelpanichacks/ouispy-detector",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "9e259847c7380b680746e57c6a5cebf405f8759a"
+ },
+ {
+  "repo": "colonelpanichacks/Sky-Spy",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "3e092cb0e30e2d243f9bff7fd3181178ed5f0fd6"
+ },
+ {
+  "repo": "cpslab/tsukechi-kushihara-waterlevel",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "a46d19ef2af73a2721b3813980ccd0e4ad7c97b2"
+ },
+ {
+  "repo": "crazyhoesl/ESPKeylessCar",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "6a6c089d7124b5fa438536b77cbe50db1220e9cf"
+ },
+ {
+  "repo": "Creativekatty/Bike-Project",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "515f9e1f85460f90ec015efe8814d996e7af48eb"
+ },
+ {
+  "repo": "CryoRig/Teams-Presence-LED",
+  "ini": "firmware/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "4aa7ad69cc3eb761e78489dd922637dc642cea5b"
+ },
+ {
+  "repo": "csvke/XY-SK120-Modbus-RTU-TTL",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "53cdfafa6cb38539919c59eb4c5cde66a0e7ad7f"
+ },
+ {
+  "repo": "CurtisIreland/electronics",
+  "ini": "Tools-VSCode/ESP32S3-NeoPixel/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "d5efc7814090354d5ab8075bddbd6d0bd26a6944"
+ },
+ {
+  "repo": "cwi-dis/iotsaOLEDServer",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "e65324546d5f04eec3f0560bbbe8d0520948b595"
+ },
+ {
+  "repo": "CyberSaiyanIT/why2025-badge",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "861cebc039e3e15dd685c030dcd92f18d786e17b"
+ },
+ {
+  "repo": "cyphergurke/meshbody",
+  "ini": "variants/esp32/radiomaster_900_bandit_nano/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "19c1e686e814fe5d639d544f13f7c6e569d8b59d"
+ },
+ {
+  "repo": "czopik/GateOS",
+  "ini": "esp32/platformio.ini",
+  "board": "esp32dev",
+  "sha": "a807a49d44582d9468f3ab8157139faeb699c2e8"
+ },
+ {
+  "repo": "D1m0k/rad_bridge",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "65b39b702a37477feb793b55e8a66b94bbc5b370"
+ },
+ {
+  "repo": "d3mocide/OpenMANET-XIAO-Gateway",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "c58845e160e7ed3aabbc1beab23b4395455873ba"
+ },
+ {
+  "repo": "DaDoctorProctor/Magic-Wand-Hardware-Demo",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "323c4c710fe6f463aea8ec77df7355b61e89805b"
+ },
+ {
+  "repo": "dankni/multi-pitch",
+  "ini": "hardware/clicker/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "d0e1c6b89b12dae13eb9f4078fad2d8b081a2610"
+ },
+ {
+  "repo": "danxdz/simpleTx_esp32",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "266770ae3a605d51ec2ca39c96d1ffa949602bfa"
+ },
+ {
+  "repo": "DarioCasciato/led-cube",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "9d4625b2bd9d2f0c6b00ab092c40a5d4f0588b1f"
+ },
+ {
+  "repo": "DarkButterfly85/LoRagotchi-DX",
+  "ini": "variants/xiao_s3_wio/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "4dbc01ff7997d329a622bc221a303974c3637bb0"
+ },
+ {
+  "repo": "dasLicht26/CO2-Sensor",
+  "ini": "CO2_ESP32/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "93c3a80db9a202626b6f7cc6471165195862bbed"
+ },
+ {
+  "repo": "Datorsmurf/liang",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "b2c3317c864403892995178b6e81db4788fe7334"
+ },
+ {
+  "repo": "DavidKarnik/MQTTandESP32",
+  "ini": "ESP32_LED_Button/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "fc3bab7e18380adb94fb3734d6fdbf20a99a2e0a"
+ },
+ {
+  "repo": "davipereirahilal/CANOpen_Master",
+  "ini": "Slave/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "a3142f295f9e6ebb1a6cf7323cdbe975196a7788"
+ },
+ {
+  "repo": "dcherrera/CrossLuaReader",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "dd9c0b2d8421301119b450f037c7aa3502a9d84b"
+ },
+ {
+  "repo": "ddaeschler/message_in_a_bottle",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "77bfa600a6f80cbc4c9e4e1d9c7a38b4796abf2a"
+ },
+ {
+  "repo": "deimosvn/ESP32-wifi-conection",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "71cb26c01df87fab3315846710a9b23caef20152"
+ },
+ {
+  "repo": "dejwk/roo_windows",
+  "ini": "benchmarks/shadow_esp32s3/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "a5fb05e877e6914c18b7191982988981701a1788"
+ },
+ {
+  "repo": "Deliciozy/HWSW1",
+  "ini": "Final Project code/final heart rate display part/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "60c36e3e92df6a5942d2b9ef45348651c202e183"
+ },
+ {
+  "repo": "derinak21/FYP_Wearable_Garment",
+  "ini": "arduinoprojects/libraries/ESPAsync_WiFiManager/platformio/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "020d916df5ed4b8d199196bb7d43d19a75bf2131"
+ },
+ {
+  "repo": "dewenni/EspStrUtil",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "6e18110524c0ebd48b99e860bddad12fecbf17d8"
+ },
+ {
+  "repo": "dewenni/EspSysUtil",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "38011bd9cf6f57388f0c89be3556b5944b905936"
+ },
+ {
+  "repo": "dianventer/OpenAmpMeter",
+  "ini": "Firmware/OpenAmpMeter-v0.01/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "b4998b80082bd3544534f810eabcb8eb4b15e605"
+ },
+ {
+  "repo": "DillonSimeone/Website",
+  "ini": "public/ESP32Codes/PlatformIO/HaxelMisc/HaxelCYDController/platformio.ini",
+  "board": "esp32dev",
+  "sha": "a9d3f0de1645d972ce6d847add60bc7b853efed5"
+ },
+ {
+  "repo": "DimitriOnLSD/imu-rc",
+  "ini": "imu_rc_car/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "4f2da469bd8483b0d393cd7b54de2e67191450d9"
+ },
+ {
+  "repo": "DiyYari/Atlas_Node",
+  "ini": "ESP32S3/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "51e593fe906ee2868bde3e8e018f961df7b4261f"
+ },
+ {
+  "repo": "dkaukov/esp32-roaster-firmware",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "fcab2136e00bf371210c0376ea10bc8b704e6360"
+ },
+ {
+  "repo": "DLaxV-Community-Projects-Hub/Open-Shot-Clock",
+  "ini": "code/display/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "d7e59861b755e58d7b836ee5d20fd27fce15293b"
+ },
+ {
+  "repo": "dlmertz-star/Dlmertz_PlatformIO_VsCode",
+  "ini": "ESP32_Fan_Tachometer/platformio.ini",
+  "board": "esp32dev",
+  "sha": "5ad1b310e7f99818d5e3a641c1f653137f95ed18"
+ },
+ {
+  "repo": "dmtrKovalenko/workspace-climate-control",
+  "ini": "core/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "4cf509ec9c6e35891ff21a1460155df325a73502"
+ },
+ {
+  "repo": "DominikN/ESP32_ledstrip_webserver",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "fb3cd9945ce8574fd4c324d4f603613b53e8267b"
+ },
+ {
+  "repo": "don41382/esp32-adf-max98357-with-platformio",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "3a8be8f90d935ccd27571f539a2050aacb8b4b0d"
+ },
+ {
+  "repo": "dosipod/Nov_29_2024_MM_Max_fps",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "9eb465b757020a08d1d7d037c55a7f448d532270"
+ },
+ {
+  "repo": "DrGlaucous/UFBTM",
+  "ini": "Firmware/Unused/InterfaceTest/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "d402ad4dac8c969348cf74ab64fdce0d0600f266"
+ },
+ {
+  "repo": "dronecomnet-fyp/drone-network-system",
+  "ini": "firmware/aux1/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "7b3c8279bdaf7229fdec2e45bf4afe0da4d247c9"
+ },
+ {
+  "repo": "drorgl/esp32-tinyemu",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "6d132297d581f2f0056ed4703ca1465acb260b2f"
+ },
+ {
+  "repo": "drvolcano/Volumio-ESP32",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "55610a37c7165a05dcbb4dba2c76d5d43163be88"
+ },
+ {
+  "repo": "dschulte/bewaesserungsanlage",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "43f2b4252c8fc33a7e60428dd15db2fb18b21a28"
+ },
+ {
+  "repo": "dumpfheimer/olimpia_splendid_bi2_modbus_controller",
+  "ini": "fancoil_ctrl/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "a6739f8fe48f1000254b655562d517c5340a09fe"
+ },
+ {
+  "repo": "dumpfheimer/OptoProxy",
+  "ini": "software/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "29c2c1b9e8c7eeceff35a2cb365373bfc17e5168"
+ },
+ {
+  "repo": "e3kef/tourobo2026-Grobo",
+  "ini": "main/xiao_drive_3/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "e6f438e0d451580689704ebee5ce446ad349bc9f"
+ },
+ {
+  "repo": "ehorvat1/NES-MEP-Reader",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "d6abe22ca50aeff2f9421b66968e19caa5cddfa1"
+ },
+ {
+  "repo": "Eisbaeeer/MQTT.PressureProbe.ESP32.Cistern",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "838010f64d672a8bc4aa28b8a548f43f55cb5abb"
+ },
+ {
+  "repo": "ElectroBoy404NotFound/ESP32-rv32-emu",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "929e73abc205dee8312e246ca24c36f00b46c8fb"
+ },
+ {
+  "repo": "ElfDeMaison/InerCal",
+  "ini": "FirmWare/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "88d6a76dbdec6a75050cfa47177f109ff2014116"
+ },
+ {
+  "repo": "emackinnon1/adafruit-matrixportal-s3-hdk",
+  "ini": "lib/HUB75/ESP32-HUB75-MatrixPanel-DMA-master/examples/PIO_TestPatterns/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "443669131753ecdb6f2c3415610f4405fd06a7fb"
+ },
+ {
+  "repo": "EmileSpecialProducts/Turtle-ESP-mouse-jiggler-NimBLE",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "372e3a0743858154335dc6d6a2318aa39c02264b"
+ },
+ {
+  "repo": "ene9ba/IoT-ETA-Gateway",
+  "ini": "Software/.pio/libdeps/nodemcu/ESP_WifiManager/platformio/platformio.ini",
+  "board": "lolin32",
+  "sha": "a83d3c941d2713ac9f784a66e3be738e6ab0952b"
+ },
+ {
+  "repo": "eni23/micronova-controller",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "f5ecf44f2327185c4b41bfb92825389cedaccf53"
+ },
+ {
+  "repo": "enoch-git/Energy-Meter",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "b94d7be16ab1c95b3bc1eddbcf85c9cd7691d102"
+ },
+ {
+  "repo": "eunikefeb/IOT_TIVOKASI_EUNIKEFEBIANTI",
+  "ini": "IOT_MINGGU 4/iot_bab13/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "bb05465dd996f67c19aafc444de25117bb560cf5"
+ },
+ {
+  "repo": "europer/Logitech-G29-Load-Cell",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "2d9b5dd274d4ae89e076475b3414b0690c1397c1"
+ },
+ {
+  "repo": "evgenykzz2/NerdMiner_Slave",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "f5977a4bd66384f66b03c85d81a0eb2f01300a11"
+ },
+ {
+  "repo": "evilgenius79/Telescope-Stepper",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "e3ff4fc05c43ca48692ee4494da04b218d88585a"
+ },
+ {
+  "repo": "FabioRoss/cyd-sx",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "69c3e2696602a572758b0ad50218a023bb345eda"
+ },
+ {
+  "repo": "fablab-imperia/orto-idroponico",
+  "ini": "orto-controller-web/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "762805ad63b5b2982eeb1f3e4905b7d8f53820a1"
+ },
+ {
+  "repo": "fanfan142/aero-hand-open_websockets",
+  "ini": "esp32_wifi/firmware/aero_hand_wifi/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "6da44cff201513bb5864b1c888453bc37e2ef75d"
+ },
+ {
+  "repo": "fbiego/chronos-navio",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "252ca82732456c96f4fc97437b1e41758d192e37"
+ },
+ {
+  "repo": "fbiego/github-repo-stats-ui",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "b97da66b1dd8653f42ec39a97c15a2bfb59d80fe"
+ },
+ {
+  "repo": "fbiego/knob-lock",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "82bdf5ad830f12af0bba58ddd65b970a8be32bcb"
+ },
+ {
+  "repo": "FBSeletronica/Exemplos-FreeRTOS",
+  "ini": "14_Exemplo/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "e342e2d2f969169430db046223e04eff11116e05"
+ },
+ {
+  "repo": "fedorenchik/PlanetVim",
+  "ini": ".vim/pack/planet/start/planet.vim/templates/pio_idf_fw/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "bd70651f15fbcc012929a8088cc11da38feddf71"
+ },
+ {
+  "repo": "felipengeletrica/EdgeGateway",
+  "ini": "examples/esp32-BLE/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "ec8d798923711830a8919310cd3995cae2be7c73"
+ },
+ {
+  "repo": "FelixMau/smart_espresso_machine",
+  "ini": "firmware/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "8cbc08ac9d30c40ffe42e8704343955c3bafdf6e"
+ },
+ {
+  "repo": "ferbar/btcontrol",
+  "ini": "control-esp32/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "532bedc65de7ac5e079d38de81c040fbe6a00ac0"
+ },
+ {
+  "repo": "Finch-Ing/Glance-DailyAgenda",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "75f701f027178ea2192ff01b6fd548882d638914"
+ },
+ {
+  "repo": "Fizan-Feroz/ESP-FC-custom",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "eb96391a6224829bbc80c019234ebca4e474d43a"
+ },
+ {
+  "repo": "flash62au/WiTcontroller",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "fef06b383bb9b248402d64a723e73b5dc60737fc"
+ },
+ {
+  "repo": "florianL21/LED-ClockShelf",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "43c8d611d23236f62f209434b07bb6e972287368"
+ },
+ {
+  "repo": "FlorianWilk/XKN",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "6bf9a7b1ab2743cef4816a760d155211597b3002"
+ },
+ {
+  "repo": "folkertvanheusden/Dog",
+  "ini": "disp/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "55aefddecea89cb9ec0d2aef582892848868e1ba"
+ },
+ {
+  "repo": "folkertvanheusden/M.A.X.X",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "e42eaf0157ce87e9eed987721c775a58e62aab2b"
+ },
+ {
+  "repo": "Forrest404/unidex",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "87719c7d8f105d01e9584f6969470e1eb724a982"
+ },
+ {
+  "repo": "fourwheel/SMGW.Lite",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "b8381e49b17b9dd69bb641d2bcc155a609d9cb20"
+ },
+ {
+  "repo": "Francois-Breedt/esp32-smart-home",
+  "ini": "firmware/esp32-c3/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "5ead70ea66b8697cce05dd737e6e203ee05a0696"
+ },
+ {
+  "repo": "fredriknk/BTHomeDecoder",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "fb530aac43d1835be9a692b274a24297e4c63331"
+ },
+ {
+  "repo": "FrizBok/tally-lights",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "f2e37a0a2d2754215aed8930a254eff38052089d"
+ },
+ {
+  "repo": "furballroller/super_cat_game",
+  "ini": "software/template+OTA/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "f2d2b5c6fb3a205a247763ae7045974613fcf883"
+ },
+ {
+  "repo": "fvln/az-touch-templates",
+  "ini": "d1mini-TFT_eSPI/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "8b37660f7ef0676f15d52405410b9b1852dbe736"
+ },
+ {
+  "repo": "Fwoopr/esp32-activity-monitor",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "5f25af8c2011866d4e83d23f6dd6823c634c45c0"
+ },
+ {
+  "repo": "fyved24/esp32s3_pio_lvgl_demo",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "633511eb7f78db7e7a229dafa47c6de43dee83f1"
+ },
+ {
+  "repo": "g3gg0/ESP32-PD",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "ac712b3efc9fac4fb536bf2a693059d47eafbf7e"
+ },
+ {
+  "repo": "g3rb3n/SSD1306",
+  "ini": "examples/SSD1306I2CNoBufferCommand/platformio.ini",
+  "board": "lolin32",
+  "sha": "bb016eb006f1a18030a99c7e2420a7af29e61861"
+ },
+ {
+  "repo": "g8kig/DX-FT8-TimeSync_PSKReporter",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "8553de7f3352d500a1bcaf164295ccc9722caf28"
+ },
+ {
+  "repo": "gavalierm/btbm-tally",
+  "ini": "old_stuff/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "3ded6ac31a07ddd2e9615377dd0b6a3f1bea2ed1"
+ },
+ {
+  "repo": "gbusch/bme680_home_monitor",
+  "ini": "esp32_bme680/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "e9c8222e64f5a82db56f10baa7878bf75d7eed7e"
+ },
+ {
+  "repo": "gdiaz-guevara/ros_comunications",
+  "ini": "ras_firmware/wifi_counter/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "fc9838ec2c4dd99ba55da65594b657610faa593d"
+ },
+ {
+  "repo": "GeekMagicClock/NerdMinerV2-GeekMagic-S3",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "bf82d9d261272a0a3d4961bc87d8c694ae9c6acc"
+ },
+ {
+  "repo": "GeoffWebster/ESP32_Arduino_WiFi",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "d9caadd9893f5fcd79a7437bd690ecd12d059329"
+ },
+ {
+  "repo": "Gerry-Mie/arduino_coinslot",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "7d52409db39eab4d0fb8702720a198f6afa34652"
+ },
+ {
+  "repo": "ggkk0818/epdf-viewer",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "63defc7bf3a6047d829b2756d60bfcb3bc136ab7"
+ },
+ {
+  "repo": "ghosteater1311/CoreIT-ICT_Program-SOICT-HUST",
+  "ini": "Computer Architecture/ESP32-C3 Project/Lab13-Ass3/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "8fb31125f4209be913e569739a8ea4cc79e8d296"
+ },
+ {
+  "repo": "Giovannicampo/RobotController",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "07b82a6fe3c696a0cb455152be0dab07ce4f6eab"
+ },
+ {
+  "repo": "gizmo87898/BMW_6WA_Controller_ESP32",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "ff34495ad7b407fd0c0f92a1387ff89ed1a6a571"
+ },
+ {
+  "repo": "gmag11/WifiLocation",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "21c4ce7b38727d34cbe4db7d42bf8129cc1ffb4e"
+ },
+ {
+  "repo": "gopro2027/ESP32-Lightweight-Github-Releases-CICD-OTA",
+  "ini": "Example-Github-CICD/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "18ffa3450912a940f8d88b698bcbaad126dfa1bf"
+ },
+ {
+  "repo": "grafana/M5StampFly-GrafanaCon",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "ed92d01032fae4aeb58f2d1fca6f9b5a61be6f2f"
+ },
+ {
+  "repo": "grillbaer/esp32-geiger-counter",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "92b42556f84049272eff9ab4e9a114a58a60763b"
+ },
+ {
+  "repo": "grillbaer/esp32-power-consumption-test",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "7101d9e6e5eab9e9deb3ee466b00961098a1df8c"
+ },
+ {
+  "repo": "Grittie/ESP32-CAR",
+  "ini": "LaboratoryProject/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "ce65065b084fae7f89bb914b96371ebd7fdc7aa5"
+ },
+ {
+  "repo": "grossamos/cooler-cooler",
+  "ini": "microcontroller/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "46190ee8e431e0c93e8cf6e135ca3bd680654109"
+ },
+ {
+  "repo": "grossiter04/Heart_Monitor_ESP32",
+  "ini": "Projetos embarcados/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "5fb5f56be0f25419a4b99f1e77d5c65398691157"
+ },
+ {
+  "repo": "Grupo-SEMEAR-USP/Work_2024",
+  "ini": "ESP32_slave1/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "6e0278de8b346736221c5e71706a0b79e1ce4793"
+ },
+ {
+  "repo": "Gunapathi/guna-lab",
+  "ini": "rover/rover-v1/firmware/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "0bdbe5b2ace72acc416019a096b56c48772d82b3"
+ },
+ {
+  "repo": "Gustavo-de-paula-figueiredo/-projetos-c-digos-feitos-durante-o-ano-CAI-2025",
+  "ini": "Projects/Testar Carrinho Motor/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "079fa043927cb842621768792e27790c3f0fd636"
+ },
+ {
+  "repo": "gyiptgyipt/gyro_micro_ros",
+  "ini": "src/firmware/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "94afb68bb79a06ec203be333a13c7ea24dce234a"
+ },
+ {
+  "repo": "hachiojipm/aimai",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "cb1578e6a7d243ec62df634c790f19dd4cfb5941"
+ },
+ {
+  "repo": "Hackuarium/ion-mobility",
+  "ini": "Code/ControlBoard/platformio.ini",
+  "board": "lolin32",
+  "sha": "700872b50a00013ae3b5131686f014674411c7c5"
+ },
+ {
+  "repo": "HafizhHabiibi/learn-esp32-platformio",
+  "ini": "esp32-ledblink/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "006cf0b2e20f4d1ca18892bfb7abf488e5e8ed17"
+ },
+ {
+  "repo": "hagre/RVMT_RTCM-VIA-MQTT-TRANSMITTER",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "4b60312921d63c78006a14773a9c2dba25106b85"
+ },
+ {
+  "repo": "hak5peaks/Hackers-Nightlight",
+  "ini": "WYZE/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "0bac88ffeb195f7378a7c06843b2fff34e7f05a3"
+ },
+ {
+  "repo": "haklein/flashbee",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "65ff705c61a91db43dcb3d9158d850d3c313ea0a"
+ },
+ {
+  "repo": "HareshPrajapati/esp32_ota_mqtt",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "3e83d1ea27df1c13b172de03c8412e50df881e20"
+ },
+ {
+  "repo": "harrislab-brown/DropGen",
+  "ini": "CODE/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "5b93c62e754a9f332df40e6f2065e7dfacbae46d"
+ },
+ {
+  "repo": "Hassan1068/24-NTU-CS-FL-1068",
+  "ini": "IOT_Week_12.1_Mosquitto_1068/platformio.ini",
+  "board": "esp32dev",
+  "sha": "68218e143d9df9672b52202319132d84708840fa"
+ },
+ {
+  "repo": "hpsaturn/esp32-tracker",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "26f79a4a3babe15d614bed028d6059c55cd523e0"
+ },
+ {
+  "repo": "hpsaturn/esp32-wifi-cli",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "ea96106756580c173bacf9a2faf5f7e5cc8b8816"
+ },
+ {
+  "repo": "hpsaturn/ESPNowCam",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "a94dddc76af88e4ec823e686e6bea782c9801fe7"
+ },
+ {
+  "repo": "htx-studio/PhoneBed",
+  "ini": "Code/PhoneBed_code/components/SensorLib/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "7ba4b45b5c64ce00f853d2fdd75e302116d8b0d9"
+ },
+ {
+  "repo": "hugfeijooUPC/Practicas-2025-Procesadors-Digitals-Hug-Feijoo",
+  "ini": "Practica 2/Practica 2.1/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "b415cb37bdefd7d68a024a91b1f65bb346ccf55f"
+ },
+ {
+  "repo": "HykalZlkifly/HeartRate",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "849db25dda61b9d561097d483dd2a249768396b7"
+ },
+ {
+  "repo": "i12bp8/tagtinker-adv",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "fb8a0669bbdfe77c51bdbd5adbb8cb2ab00f2db2"
+ },
+ {
+  "repo": "iamjackg/esp32-phomemo-gameboy-printer",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "acfd698706fe750c6c1046197b5d7f4bde1a3927"
+ },
+ {
+  "repo": "icannotttt/crosspoint-chinesetype",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "c8e4100ed7fe59c4586cd1752f8c39544e493b81"
+ },
+ {
+  "repo": "ihavn1/boat.helm-ecu",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "bd7eb40841b689b7bdcf2ecbe98c7f9dc928cbd2"
+ },
+ {
+  "repo": "illmedicine/ET-PHONE-HOME",
+  "ini": "firmware/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "5dd261e6a49abba4447cdece86be45745a9a94fd"
+ },
+ {
+  "repo": "Inclusive-Bytes/CrowdClock",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "36036cf77ae56f7be23f01bc8b68e3d7c52223b6"
+ },
+ {
+  "repo": "inf-pranjal-01/HELL-TO-SKY",
+  "ini": "EDGE/esp32/platformio.ini",
+  "board": "esp32dev",
+  "sha": "d3765f1026ca92bd23c22fe9744c2e7e02189f25"
+ },
+ {
+  "repo": "iordic/ratpenat-rxa-firmware",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "10f60048ea633f84ec3745e03a08f9ece9cf18ef"
+ },
+ {
+  "repo": "IsaacFmorais/Projeto-Avicultura",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "cbd6580162007c514150010ed41678a0e0532adf"
+ },
+ {
+  "repo": "israeljaimeshernandez/NUUP",
+  "ini": "Monitor01/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "5c37be12e9d7a6c62ab32149945cb9820bd097a6"
+ },
+ {
+  "repo": "itCarl/ReflowPlate",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "2f72aa6d6dc13f4c97b222d0f88c0ec6ee40cbcb"
+ },
+ {
+  "repo": "itsfaraazak/OxHacks26",
+  "ini": "esp_firmware/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "3a8cd281afc55f55b531180f0d6414b8fb6b101f"
+ },
+ {
+  "repo": "ItsNotDaan/LiberBoard",
+  "ini": "Software/ESP32C3_MINI/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "ef3e50aff7d2a93b3dae91b956837d7f22fb6ab4"
+ },
+ {
+  "repo": "Ivan7123/TestATE",
+  "ini": "I2CSOFTWARE/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "2800d15b3c4c2d46b3efe2fef09e135995f55366"
+ },
+ {
+  "repo": "iverona/parking",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "67b928adf77cdaec1fabe0d597255f7437724df1"
+ },
+ {
+  "repo": "IxiAngel/TempTamer",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "3391dcfd9556664fa274bd67c6a4bb373a575f79"
+ },
+ {
+  "repo": "J-Rod-Ay/eink-quad",
+  "ini": "firmware/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "885c3446f5b417e22e34577d7a6f1f612cb7c345"
+ },
+ {
+  "repo": "j2huu/ESP32_CAM_Test",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "31a246087a754b329d41f2852e51ec2157e805e5"
+ },
+ {
+  "repo": "jadikan-lab/ESP32-led-lightpainting-Tool-C3",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "0774c06e15ac216270112385ee7e2c1b232ceffc"
+ },
+ {
+  "repo": "Jaggamasta/IoT-Project",
+  "ini": "code/RFID-write/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "e4a9ed1bc7ea6928ba7d64eb5d9b1ad75ef1b419"
+ },
+ {
+  "repo": "jaisor/SmartPoolThermometer",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "8673b28f6ef0b6c37e72549d741de87c438ea1f5"
+ },
+ {
+  "repo": "jake-is-ESD-protected/ESP32debugging_guide",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "03866713cf3cf25ee4118d81389590ce2ad2c4cc"
+ },
+ {
+  "repo": "Jakeler/ESP32-Bitcoin",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "37d30d144ad08e16add6849296ffc325ba801014"
+ },
+ {
+  "repo": "JakubAndrysek/BasicOTA-ESP32-library",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "fac456f89cddeba02c28586d6e728278a144be77"
+ },
+ {
+  "repo": "jasoncoon/esp32-fastled-webserver",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "3013f869071ad0b38c722e430cd4766a050000e8"
+ },
+ {
+  "repo": "JasonYANG170/IOT-Router",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "5fb10dfea8c2c6b60bb6a0d1a5c3829fddfb8228"
+ },
+ {
+  "repo": "jaycollett/meshcore-testbot",
+  "ini": "variants/xiao_s3_wio/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "d8588d22d57139e0c3fe73a1a6ac8a31371bc210"
+ },
+ {
+  "repo": "jeremyeder/awtrix3",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "825d2a43f2d58045f78a18f5b78b8cf9964a22ae"
+ },
+ {
+  "repo": "jiink/hub75-mega-malachite",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "0cf055f60e12fa2693ec42f115e1a65261789d57"
+ },
+ {
+  "repo": "JJJS777/Hello_World_RadioLib_Heltec-V3_SX1262",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "6048874d8c6b355c37091f1dac7786def9233ad6"
+ },
+ {
+  "repo": "jLynx/FunkeyShifter",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "a48b8acefdc541bf58ff428a3e05196794cac824"
+ },
+ {
+  "repo": "jmbarrios-ar/IoT-training",
+  "ini": "Mi_Casa_Inteligente/PlatformIO_IDE/Test_20261118_ESP32C3_Control_Luz_Inteligente/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "a7f0549ddf463fa2bddfc880493571f4dae696da"
+ },
+ {
+  "repo": "jmitz/tagger",
+  "ini": "tools/system_check/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "9e8e5375c40f14ac2a2f0417b69df7254648e2bf"
+ },
+ {
+  "repo": "jmkaz16/Pioneer",
+  "ini": "projects/encoderCount/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "28583006485a5bd950293fd7ebb0a0d9a6ee8899"
+ },
+ {
+  "repo": "jniebuhr/gaggimate",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "5d3ea768b30910160d19c3dd048891c1705dac53"
+ },
+ {
+  "repo": "JoanDumarchat/Projet-makers-robot-guitare",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "e26c97ea91a8f4f797558f95c7162cc86904cc12"
+ },
+ {
+  "repo": "JoanGallardo99/JoanGallardo_PD",
+  "ini": "Practica_1/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "c6d652627bd8eb4c5b50c00eb02d3d2409bb149e"
+ },
+ {
+  "repo": "joaoaugustocz/Esp32S3-BLE-to-Serial-Terminal",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "07e219e7ef872da425dfb389053453ffe3524c52"
+ },
+ {
+  "repo": "joaokost/PlatformIO-ESP32C3",
+  "ini": "TI_BLDC_Test/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "91e78127db907ee06baff7c9d8368da430e3efcd"
+ },
+ {
+  "repo": "joeycastillo/libros",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "3be5d8476d2563dfe11920784e98b35e4728a910"
+ },
+ {
+  "repo": "John-Varghese-EH/ESP32CAM-ONVIF",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "5af40165b748570d3f080253aac10c63180e4816"
+ },
+ {
+  "repo": "jonamat/sat-modules",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "471637270d7ba8ee8ae00562e9cf3fd388325bfb"
+ },
+ {
+  "repo": "jonathanrandall/video_walkie_talkie_esp32",
+  "ini": "camera_side/platformio.ini",
+  "board": "lolin32",
+  "sha": "d6e0b739373cccafecb74d56e0bd6d18a2709587"
+ },
+ {
+  "repo": "jonnybergdahl/PlatformIo_Moon_Light",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "f153f7c07a87bc70ebe5006d329b6b3369c11ab6"
+ },
+ {
+  "repo": "jordaeday/minutemesh",
+  "ini": "variants/generic_espnow/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "53cd615ebdd66d77d1ddbe7c619d86f2c97a6db0"
+ },
+ {
+  "repo": "jordi-murgo/Sneak32",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "e0e5196abe80ee0517e1e6397d0e1f0e3fddf0d8"
+ },
+ {
+  "repo": "JoTid/PVZero",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "5f6915400febcbf20dc05e4e66deeaaf9787b1b6"
+ },
+ {
+  "repo": "jozala/ESP32_W5500_TCP",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "f2d103875f75d4fcfae1415feec8c56feb3815e1"
+ },
+ {
+  "repo": "jpetkauskas/JPL.mp3",
+  "ini": "src/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "af7db2623e4ee8c3901700a6ac8c9e8edfce3c18"
+ },
+ {
+  "repo": "jrl290/RTNode-HeltecV4",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "84df464bd7a5f29e0a253e0bf60932fe0dd0e788"
+ },
+ {
+  "repo": "jrowny/cc_sfs",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "bbe670f6c26928ae49092388c73c1fc779ba90a9"
+ },
+ {
+  "repo": "jsoeterbroek/epoch",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "401d67946dd7c305bc9967816ada5d5caa18b857"
+ },
+ {
+  "repo": "judge2005/FauxmoESP",
+  "ini": "examples/platformio.ini",
+  "board": "lolin32",
+  "sha": "6c39e21a76cb628b379c4300d60da4db7275b4ca"
+ },
+ {
+  "repo": "julianstoerig/commscube",
+  "ini": "firmware/variants/esp32s3/link32_s3_v1/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "1a6cd1b4bc1365cd09f489e780a06d5816da6611"
+ },
+ {
+  "repo": "Jzjerry/ESP32-Multimeter",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "d78e3dd710a062862feb25fd4c46fe48173c6cd1"
+ },
+ {
+  "repo": "jzolee/HAL2UDP",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "e264ab27e97d54d9eecb3357a8b8ee1c389a0dcf"
+ },
+ {
+  "repo": "Kafkar/ESP32_2432S028R-LVGL-tutorial",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "7264f672287329a6a9f50d8cdf6237027e2146bd"
+ },
+ {
+  "repo": "Kamil47/TimeDate7segmentsLargeDisplay",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "f244f54b1e89b4f8820cc0a56146b836af47852f"
+ },
+ {
+  "repo": "kc3hack/2026_team16",
+  "ini": "hardware/AnalogClock/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "ef166d4261e77f56c083f995c60454a666dda402"
+ },
+ {
+  "repo": "kennedyHenrique/iot-race-timing-system",
+  "ini": "firmware/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "0351f0b9ed0eb5ddf802e6b0768ce3ab7e137354"
+ },
+ {
+  "repo": "KenRouKoro/RTThreadForESP32C3",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "e7d1c83c3c175ee756f00421e04fa47f3db2df0e"
+ },
+ {
+  "repo": "khander/TETRIS",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "7259027317ac3b0f16f5dbed051e9007bdf33e8f"
+ },
+ {
+  "repo": "khartinger/RCC5V",
+  "ini": "software/rcc_module12_V1/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "684096e779aaf8ea94bb910b793266763fb2351a"
+ },
+ {
+  "repo": "kindaw/LockNLoan",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "fb7d26d79baf1c20e77a403a65b173da4ca2bf2c"
+ },
+ {
+  "repo": "KjeldSchmidt/mc-collection",
+  "ini": "esp32_wifi_speaker/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "7409290a4b24cc3738fb3768b4117fdab6f3a08d"
+ },
+ {
+  "repo": "koosoli/AirCom",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "12e7f89d915b03a44eb026942366832f20bd6aa2"
+ },
+ {
+  "repo": "kouhei1970/StampFly2024June",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "c53da24c6b57816ea46156f55ff05e43556f1629"
+ },
+ {
+  "repo": "KubaMiszcz/ForeTrexx2144-BLE-Firmware",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "429a17c2042ce0fee077a766b4b93ed4be0ae874"
+ },
+ {
+  "repo": "KumbuT/Schedule-Keeper",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "76ade9645c00d2ee09e2344cafe1b8d803dcb994"
+ },
+ {
+  "repo": "kusch3l/keychainserver",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "ec2c175d735b03ff8a2f50173dc93383120adde0"
+ },
+ {
+  "repo": "kutlusoy/elektron-net-NerdMinerv2",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "4a2696e6053e7d85c5e97ae1e74e80c1c3dcdeec"
+ },
+ {
+  "repo": "KznnOK/ok_imu_test",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "d345eaac15d5b2e999d080b286d0c928d83ff811"
+ },
+ {
+  "repo": "lahirunirmalx/esp-obd-ii",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "cb3da16ae960ad9bf0d1c8f7ce2044105906165a"
+ },
+ {
+  "repo": "lbehrler/EANx-Upcycler",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "0b8409bf7ef5af42279b64a79ff0e7b61396c641"
+ },
+ {
+  "repo": "lcooldong/ESP_Study",
+  "ini": "VScode/ESP32C3_XIAO/XIAO_AS7262_ColorSensor/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "c4d89ac18b72fe99f455f14b94da2415c185f634"
+ },
+ {
+  "repo": "Lee-Stone/esp32s3-lvgl-terminal",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "a2e59f643e1fdac3716cd99aa80b39a09bfe5fa6"
+ },
+ {
+  "repo": "leerikss/esp32-scroller-foot-pedal",
+  "ini": "esp32-app/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "f2e7d3a54ff4bffb94591b8b7f561f0ca1c3adc5"
+ },
+ {
+  "repo": "leifj/esp32swr",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "c5ab5caa8c7338a049881d87b825d9ccd4ec05b3"
+ },
+ {
+  "repo": "Lelk0e/DA_Sensorbox",
+  "ini": "Code/ESP32_Client_PIO/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "ee68212e12166e4d4179bdf744aeb70de8c7f0f3"
+ },
+ {
+  "repo": "leybme/waveshare_esp32_touch_1.69inch_lvgl_template",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "4a3f32087144df3bba8d32461a9935aae5b95403"
+ },
+ {
+  "repo": "lian/esp32-casambi",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "2903401ee7bd61ec4c3c697e29178c5d4b1683a2"
+ },
+ {
+  "repo": "likeablob/slow-movie-player-7c",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "2035753694703946fb785cb00832117055652b49"
+ },
+ {
+  "repo": "lileetung/SparrowFlight",
+  "ini": "firmware/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "cf2ccd0670f4630827e3ad017ca45280a8501a91"
+ },
+ {
+  "repo": "liuxcfreddy/XATU-Tracking-car-2022",
+  "ini": "比赛工具/裁判系统软件源码/Referee_system_lower_computer/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "90d79793ea6d1abdfe995a5df468d1bc1a1dd96b"
+ },
+ {
+  "repo": "lmtreser/intro-rtos",
+  "ini": "FreeRTOS Course/Modulo 1/01_Semaforo_binario/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "a575e6712b36335568bb7bd607e03a0771902f2f"
+ },
+ {
+  "repo": "lnbits/gerty-hardware",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "47d2eff13be04c59d28328a1c42bad2ae2b14f8c"
+ },
+ {
+  "repo": "lnxgod/friendorfoe",
+  "ini": "esp32/scanner/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "4b960cc8eaf35bc8150f228dc871754b47198cd1"
+ },
+ {
+  "repo": "loqwai/extra-color-perception",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "91fecf9a3245b76c415989eeba55b1d8d7213693"
+ },
+ {
+  "repo": "LouisHitchcock/FPVGateC5MK",
+  "ini": "host/examples/esp32s3/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "e3deebe5ba79703c0be7e382fb3619583592aa81"
+ },
+ {
+  "repo": "louittx/Projet_RB",
+  "ini": "Code_C++/RB_Test/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "60bd33feabd6cda5aeaae96952e3cad9f07da4ec"
+ },
+ {
+  "repo": "lovyan03/ESP32_I2C_slave_example",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "4a506aa0e4d82ac0a87c369f6aa48d331c268a30"
+ },
+ {
+  "repo": "lucabelluccini/esp32-openweather-station",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "d363018a4906c8a4a294fb62a2b296b68364e040"
+ },
+ {
+  "repo": "Luciandraw/Beyblade-Dragoon-RPM",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "7702e2fb0fef0b0e273a1d67ad63b2579ed3f17e"
+ },
+ {
+  "repo": "lukaszradziak/volvo-monitor",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "5d56e0e07e7eaf8a7f89349e4a1be2eb383f1c4e"
+ },
+ {
+  "repo": "lulu-armoire/P2",
+  "ini": "P2B/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "888269b08de2fc76062f06739bbf57fb6f4baff1"
+ },
+ {
+  "repo": "M-Zohaib-Saeed/23-NTU-CS-FL-1079__M-Zohaib-Saeed__Iot-and-Embedded-system",
+  "ini": "Assignment1_23-NTU-CS-FL-1079/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "335b5885035cb8ec1a143c8b4082fefba3ce3c67"
+ },
+ {
+  "repo": "m0wmt/C3-bindicator",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "d5ec0e2e4889daf27efb675d30a74d95554cdb34"
+ },
+ {
+  "repo": "m0wmt/iBoostMonitor",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "a5e963d9673af49f13326898befbf6ad1b5a86de"
+ },
+ {
+  "repo": "m4ulikP/Aegis3D",
+  "ini": "firmware/esp32/platformio.ini",
+  "board": "esp32dev",
+  "sha": "3e8e31d283c6ab0745cc3c44cf886a58ba54a4cd"
+ },
+ {
+  "repo": "M5Fly-kanazawa/StampFly",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "461aa519487293d1d5ebb4cb336cf58dc286b126"
+ },
+ {
+  "repo": "MadRajib/DWIN_ESP32",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "2c66024a27de0c209de1b425de48a80394d9e6aa"
+ },
+ {
+  "repo": "MadsRudolph/personal-projects",
+  "ini": "Projects/BLE Digital Caliper/firmware/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "da01eb3c989f73310127650a4aaf1f8d136869df"
+ },
+ {
+  "repo": "MagicCube/lightroom-mate",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "423a9e3621248a57c65c8154e192843dc1641621"
+ },
+ {
+  "repo": "MaibornWolff/clean-air",
+  "ini": "firmware/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "e82ea6fda260927971571f9bcdbf3d75bd620ef2"
+ },
+ {
+  "repo": "MajedAbouhatab/DIY-GoPro-Wi-Fi-Remote-Using-ESP32",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "eca171d563438e514bee56880b01c2f01f8303a4"
+ },
+ {
+  "repo": "majharulislamjihad2009-a11y/DoodleSoul",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "9f9eed0fcd7de0ea410c737752b695ea2073d24f"
+ },
+ {
+  "repo": "MakeOpenStuff/hestia32",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "97d3da57cd1cb4c58378005ed843426c8d4bfd1e"
+ },
+ {
+  "repo": "MamarezaAlipour/Covid19-Capnograph",
+  "ini": "Source/platformio.ini",
+  "board": "lolin32",
+  "sha": "19adf1a68026c4ed438eeb392733e70f44dd6a44"
+ },
+ {
+  "repo": "Manuel-Br-07/Teleskopnachfuehrung",
+  "ini": "ESP32/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "a7c0058c267c8343cf47b965c798c611b6c728f4"
+ },
+ {
+  "repo": "marcboeker/esp32-ble-ios-demo",
+  "ini": "esp32/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "1f2a844d5eb1d961f594ff334b6968006a19165c"
+ },
+ {
+  "repo": "marchanero/WeatherStation",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "ca5b93af3304bea0bda9dff34e61013b6ba4386d"
+ },
+ {
+  "repo": "Marco-RL/Redes-de-sensores-electronicos.-Marco-Ruiz.-2026",
+  "ini": "Practica2/Tarea3_practica2/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "ff2e4c9424108e611b89afb7a5d3ddb1093aeea9"
+ },
+ {
+  "repo": "MarcoosDev/Monitor-de-angulo-com-Giroscopio-MPU6050",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "9df2db590f002c8fb70796a3a0c5979c65441bae"
+ },
+ {
+  "repo": "marcosgabriel-mm/esp32-prism",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "c03103d88a8e4fef416791d09048b61d9de16dde"
+ },
+ {
+  "repo": "martinbudden/Protoflight",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "317e465593257f72068a172998e44069a8031c46"
+ },
+ {
+  "repo": "Martinpebe2005/Estudio_final_embebidos",
+  "ini": "Ejercicio_final_2/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "6ae4f13256330042d88b86299a30855f2a63b75d"
+ },
+ {
+  "repo": "MartinVerges/womolin-gaslevel",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "6df275b9702c34f179d68c3a904ddce2090f0554"
+ },
+ {
+  "repo": "masch/bda-seed-incubators",
+  "ini": "seed-oven/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "7b53e017d4e3959c2b02f5fb919ed5deb8d7a14c"
+ },
+ {
+  "repo": "matan02/ESP32_pentest_toolkit",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "8951ae394d3ac06f83c3949417c8fb8f12a346ee"
+ },
+ {
+  "repo": "mathieucarbou/MycilaWebSerial",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "e8b7a75af563fd0666d36fca86d379f67325d50d"
+ },
+ {
+  "repo": "MatiPardoE/Simconex",
+  "ini": "firmware/modules/pH/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "3ae1fa2e5e8d25bd58256dc61baa68dfc1ad233f"
+ },
+ {
+  "repo": "MatixYo/ESP32-Drawing-Robot",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "b126209cdf1b68220e20e29f3bd21dc403156188"
+ },
+ {
+  "repo": "Matt-Thom/TripleT-Altimetre-v1",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "a629c17e0e27e55fec74c5a24dd65d79ad90403d"
+ },
+ {
+  "repo": "mattogodoy/open-rally-computer",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "6a93429286de7c8f79e130d65a8ed9d912641d35"
+ },
+ {
+  "repo": "mav00/LDTrainRemote",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "048de673cb3a6251eefbd630c7bdcad3df7fca16"
+ },
+ {
+  "repo": "max-titov/finger-tracker",
+  "ini": "src/FingerTracker16DOF/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "4e34ef0a872a9f8600e1cc8a2adae7f92bdfab5f"
+ },
+ {
+  "repo": "max22-/ESP32-BLE-MIDI",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "c320ce46e0642a6cedb95b0e0af2515a940292d8"
+ },
+ {
+  "repo": "maxgerhardt/rotary-encoder-over-mcp23017",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "5b328dbdd6292836d6922ad4f09f807b2b70cbdc"
+ },
+ {
+  "repo": "mazinhoandrade/esp-pix",
+  "ini": "esp-control/esp-pix/platformio.ini",
+  "board": "esp32dev",
+  "sha": "b9f639e09d776fe3deea2326a1ba86a35380bd70"
+ },
+ {
+  "repo": "mcer12/AnalogNixieClock",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "fa917ce1a3b49bcc0d4ff94b7e27d7cecb976723"
+ },
+ {
+  "repo": "MDFreak/md_lib",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "0628c7bb0556db9ade674835fdd40b7101eccf85"
+ },
+ {
+  "repo": "megnergit/AWS_IoT_ESP32_E2",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "051535df00db5eea077ab54cc0f857d828aa8b5e"
+ },
+ {
+  "repo": "melihecn/water-level-app",
+  "ini": "suprojesi/platformio.ini",
+  "board": "esp32dev",
+  "sha": "64e037368e09296a9481ebb914cace2fbf412c01"
+ },
+ {
+  "repo": "meshcore-dev/MeshCore",
+  "ini": "variants/xiao_s3_wio/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "0ec908371c9e3e6c9244edff323990cfcf794a88"
+ },
+ {
+  "repo": "MetaWu2077/Esp32_VoiceChat_LLMs",
+  "ini": "SmartAssistant/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "1a6351e6140b763fe41edc30c361b621f9fb0057"
+ },
+ {
+  "repo": "michaelkamprath/ShiftRegisterLEDMatrixLib",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "9d2303936fe85b5ef11fb2adabc6b6a3b6fc3e9c"
+ },
+ {
+  "repo": "michaelrizn/hi5stack-m5stack-papsers3-m5papers3",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "fab3675ea47b1abe714af9e9dfd6746862a8907e"
+ },
+ {
+  "repo": "michar71/midi_arm2",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "1af072db279b2321882c7cf3db9ecc16e06696d9"
+ },
+ {
+  "repo": "michelouieacompanado-prog/Internet-of-Things-with-ESP32",
+  "ini": "ch9/switch/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "33ee563c83bd13c1f996445c3d20289a8330917a"
+ },
+ {
+  "repo": "michundong3211-hub/cuckoo-pi-monitor-gateway",
+  "ini": "firmware/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "236c2c72d3e7b09e84ea4360570a76a4cf384206"
+ },
+ {
+  "repo": "MikeMitterer/cpp-helloesp32",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "0a7b0635c0c7fd31d17aeee8f99c1700d117c1ff"
+ },
+ {
+  "repo": "MikoAlt/heartratesisben",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "d2383a3bb7fdc719e7eddad674f39c9a34c472e7"
+ },
+ {
+  "repo": "minou65/NMEA2000-BatteryMonitor",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "00b8203452db3c8de3ef6d57b78086480e27ef00"
+ },
+ {
+  "repo": "minou65/NMEA2000-DS1820",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "632a7f5ef2fec51a4c7d9bb5d42da989e1ce98e7"
+ },
+ {
+  "repo": "minou65/NMEA2000-FluidLevel",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "34dcccc282d99db655688509f385ace45a7c34a6"
+ },
+ {
+  "repo": "minou65/NMEA2000-Relaybox",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "31b86ef50c40e9834658ebbfeae2b6b538220b8a"
+ },
+ {
+  "repo": "MISTERNEGATIVE21/Loadcell-clg",
+  "ini": "IOT_SCALE/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "e06dafa585ff835262a81e44584cb2e7a6cd0b58"
+ },
+ {
+  "repo": "Mita3027/SL_project2",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "c91cccc18f37d94a3c906ecc8a6c7d2601912840"
+ },
+ {
+  "repo": "mlopezpalma/procesadores-esp32",
+  "ini": "proyectos/67a-histograma-otsu/platformio.ini",
+  "board": "esp32dev",
+  "sha": "a93cf61a22a441078f1b78296f71a2bd2889a25d"
+ },
+ {
+  "repo": "mmessano/SaunaStatus",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "ab7530dc64d7ee1b46cb980f47813acf181e80b2"
+ },
+ {
+  "repo": "mo-tunn/UAL",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "84cebc95334fba804cd7d59fa58782ec058453d0"
+ },
+ {
+  "repo": "moeux/cat-printer",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "ef877aa1c40b446261d7430a38b2c5d26c6bd2b8"
+ },
+ {
+  "repo": "morcibacsi/PSAVanCanBridge",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "945742565828981eefcfdddb9dd25f831b57553d"
+ },
+ {
+  "repo": "MorozovAlexandrG/LETI_Proj",
+  "ini": "Working_version/firmware/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "89a39bcc81999ef4c9c5e600b7754fbaae559df3"
+ },
+ {
+  "repo": "mp-se/gravitymon-ble",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "8577205375337c5c4edc82db3756be84651dad65"
+ },
+ {
+  "repo": "mp-se/kegmon2",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "fde1b46fcec928df5f2bd517367580ce2d6d37fd"
+ },
+ {
+  "repo": "mp-se/victron-receiver",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "f4349fad4289a077d669e60b983eb92b7fc0f17a"
+ },
+ {
+  "repo": "mtekman/doorbell-camera",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "dc21a681f41206039824a23b40efff790c9d577c"
+ },
+ {
+  "repo": "mtojek/willy",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "8012b0117ff1d0c6d103779eeedf74e97e01628d"
+ },
+ {
+  "repo": "MwalaTimothy/LD2410_Radar_Zone-Detection",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "8c456cab2f522bdf0ca5e6c6c6622030736acd39"
+ },
+ {
+  "repo": "mwood77/winderoo",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "78e0ce8b97b6d1cff4cd2f834871b8805b4c5378"
+ },
+ {
+  "repo": "n00B17/OKame",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "5512506618f883ed38b53e4431d0dd6a69a17172"
+ },
+ {
+  "repo": "nad22/PixelBixn-FDD-Audio-Simulator",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "500d57a339ac598c0d06ac8580cd7edf071ae93b"
+ },
+ {
+  "repo": "nakhonthai/ESP32APRS_Audio",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "9a41b72f6d642713acd014157bc6e90e64239ee9"
+ },
+ {
+  "repo": "nano-micro-node/Node-Wled",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "9452db9ce1bc948c0580dd9416d99538bba611d6"
+ },
+ {
+  "repo": "narendnp/ESP32-fan-control",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "fe1a272267c6f890098554f396c678d5f5ec234b"
+ },
+ {
+  "repo": "nasonliu/papers3-weread",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "599ad6b2cc857c33c59a2ebedf9945e703c36c95"
+ },
+ {
+  "repo": "Nathan-Malheiros/PIDc",
+  "ini": "TESTEMESA/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "e912e4d220b0df585bf432a5e92eef23259ac577"
+ },
+ {
+  "repo": "NathnC/ESP32-1732S019-NERDMINER",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "c624bd328261ddda4f115b94051d42c27a688dad"
+ },
+ {
+  "repo": "nazeem2001/Bluetooth-glove-mouse",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "aca97a7b1ccc640c6c1b6bd3c3caff5e5dfd5b32"
+ },
+ {
+  "repo": "nazirlouis/OmniBot",
+  "ini": "bots/Pixel/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "e07d100070b58b95e7a4554aea0a2ade38c9909c"
+ },
+ {
+  "repo": "NCPlyn/ProtogenHelmet-ESP32",
+  "ini": "ProtoESP-Remote/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "e75b4de139e65aa7e6377174b4be05028824ca79"
+ },
+ {
+  "repo": "Nedu41/ozcan-crow-panel-7inc",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "ada2de84679d4d3fa902bba1480e79311d85a4ad"
+ },
+ {
+  "repo": "NetKit-Labs/netkit",
+  "ini": "boards/xiao-esp32c3-cnn-dw-int8/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "7f42c67203b8e80daa90b82d5cf0ac2d23f76b80"
+ },
+ {
+  "repo": "netmb/Edilkamin_BT",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "3c8c25d0900185b4baa4e1d3d40741481577da6d"
+ },
+ {
+  "repo": "netmindz/balboa_GL_ML_spa_control",
+  "ini": "sensor/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "c77a023edbad95f4df9dd72d040182726f625c11"
+ },
+ {
+  "repo": "nicnic-cc/reinkterface",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "5268e692f92470a29cee15f87c8e548ea5c65119"
+ },
+ {
+  "repo": "nikopallas/grip-and-toe-consent-interface",
+  "ini": "firmware/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "212fbea64b356e60a2cd596d5459a9b80972ab3f"
+ },
+ {
+  "repo": "NilsRo/HotWaterRecirculatingPump",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "0db04330ad1190ba3af197c601178947512f55f1"
+ },
+ {
+  "repo": "nmicic/int-llm-coordinate-permutation",
+  "ini": "source/validation/cpu/TBEAM_LX6_DET/harness/platformio.ini",
+  "board": "esp32dev",
+  "sha": "89a7bc3ed5bc418ec9e5f4e95d3c68c660802aaa"
+ },
+ {
+  "repo": "Nono0325/esp32pi-hole-T-Display-S3-ANOLED",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "de3609fca0a925853f4cad3f1a54dd06395c6524"
+ },
+ {
+  "repo": "NRollo/PowerMeter",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "90e075ec592ff4acc43def44da844be1370274b6"
+ },
+ {
+  "repo": "NureMerkulovArsenii/aquantica",
+  "ini": "aquantica-iot/platformio.ini",
+  "board": "esp32dev",
+  "sha": "604f2d030f69feeba9ff41d2528afa2b65f3053c"
+ },
+ {
+  "repo": "Nurutomo/UAS_IL",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "3cbae630de850c892097318027017d0ecec73151"
+ },
+ {
+  "repo": "nzzlinh/wenav_esp32",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "082e4044d1ec8f541310662f574d52a6da48b629"
+ },
+ {
+  "repo": "oleksiikutuzov/esp32-homekit-led-strip",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "21f2976abd659037ff0a8b5b5b72632900c0c55f"
+ },
+ {
+  "repo": "OoEthanoO/sensor-to-screen",
+  "ini": "firmware/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "3e8bcee5118aa8ca30383aaa13f510e84cc492a6"
+ },
+ {
+  "repo": "open-tags/opentag",
+  "ini": "Firmware/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "1196b5ee6e41e4ecb75c8b13e56f62fd5ab81682"
+ },
+ {
+  "repo": "opensolarproject/OSPController",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "9d36109cf0b3c733213a81996ec6b91eb10cae1a"
+ },
+ {
+  "repo": "openUC2/UC2-GIT",
+  "ini": "WORKSHOP/MAKE_LIGHT_SHEET/ESP32/GENERAL/ESP32_motor_fluo/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "afc9de36f27d5a387e6b9ef1d85ae0cf33b4d3d6"
+ },
+ {
+  "repo": "orchiddutta10-web/PRISM-Psychological-Risk-Insight-Signal-Monitoring",
+  "ini": "prism_edge/prism_pulse/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "38ead42556e072010d91f46febb3f086f62728de"
+ },
+ {
+  "repo": "ortega-jor/TFG_Autonomous_Mobile_Robot",
+  "ini": "ProjectMotors/Motores/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "0317827a07f5a45f2eae02f93ab678f3a0671b69"
+ },
+ {
+  "repo": "pabloazurduy/weather-server",
+  "ini": "arduino-reterminal/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "1d9da2d8888ab830fb9b1c0b8826447dd9035a1a"
+ },
+ {
+  "repo": "PacktPublishing/Internet-of-Things-with-ESP32",
+  "ini": "ch9/switch/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "3ada8b905e53961940511636991a839059de7cd1"
+ },
+ {
+  "repo": "PacktPublishing/Introduction-to-Object-Oriented-Programming-with-Arduino",
+  "ini": "Headlamp/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "040892554cee8fa50ea3e36d1e1ae07b60c98d8e"
+ },
+ {
+  "repo": "PacktPublishing/Node-RED-IoT-projects-with-ESP32-MQTT-and-Docker",
+  "ini": "14_IoTButton/IoTButton/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "6c60d2bd23d3e404ff32efea6a878a93762abc3a"
+ },
+ {
+  "repo": "pateruu/Ledify",
+  "ini": "LEDify/platformio.ini",
+  "board": "esp32dev",
+  "sha": "d26f52b3364d5396254b0868a2a95c2b96933bfe"
+ },
+ {
+  "repo": "pckienuit/ce224-balancing-robot",
+  "ini": "firmware/esp32_wifi_rc_c03/platformio.ini",
+  "board": "esp32dev",
+  "sha": "d3e7352a8105f3869dc93c1b3e6c38e4aab1d608"
+ },
+ {
+  "repo": "pdjong/modbus-spy-esphome",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "e4ad398453c7b177e512fd3392a178351463a20a"
+ },
+ {
+  "repo": "pe1mew/NTRIP-FreeRTOS-Client-for-ESP32",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "9a3f68bfc8f215262c3a131a335c2bebbb8e6590"
+ },
+ {
+  "repo": "Peeju/T.U.-Iasi-Racing-Module-2",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "7d7696d23da8ba117208d52ba2b48d8c11817e06"
+ },
+ {
+  "repo": "pepeangell5/RF-KILL-ESP32-DEVKIT",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "b7c662da284396d636b71b113836ab18ec992483"
+ },
+ {
+  "repo": "perryaddey/PathPulse",
+  "ini": "firmware/wristband/PathPulse/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "518ca959456d7da5ae1de6a4ff46c52dae7198b4"
+ },
+ {
+  "repo": "peteh/doorman",
+  "ini": "doorman/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "3207871ef19573434d0e614adeeec86dffa265a8"
+ },
+ {
+  "repo": "ph1p/ikea-led-obegraensad",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "be7b7631f3e139a1535be7366ad16df3c98ce3cd"
+ },
+ {
+  "repo": "phamngocty/QS-TuLamDienTu",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "e0c98800010ec58195d84e9b36abc12a24f87120"
+ },
+ {
+  "repo": "philipp323/ha_visualisierung",
+  "ini": "iotsamstag/esp32/libraries/own/MqttClient/test/Dht22/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "46838de7edd421b3341a0a9a9b389e152758ffd5"
+ },
+ {
+  "repo": "PhilippeSimier/Carte_SNIR_CIEL",
+  "ini": "05_Real_Time_Clock/platformio.ini",
+  "board": "lolin32",
+  "sha": "24fb49e8cf126a657dfc6caef5b167df3e709499"
+ },
+ {
+  "repo": "pilotak/ESP-boilerplate",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "b3669c9a0056ccc506781a22501e0a56e32fe6ed"
+ },
+ {
+  "repo": "planetdaz/twenty-four-times",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "4944e5978e6fa55951459584e78876fd72f4e968"
+ },
+ {
+  "repo": "platformio/platform-espressif32",
+  "ini": "examples/arduino-blink/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "210dcffb6f207dfd7a571b54d0f0edc5c8728f12"
+ },
+ {
+  "repo": "pluto-atom-4/esp-playground",
+  "ini": "Arduino_GFX_SSD1306/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "f31e6f00199c7ae96b1a59e81e45a48359a41c97"
+ },
+ {
+  "repo": "prampec/IotWebConf",
+  "ini": "examples/IotWebConf17JsonConfig/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "0c189125c6d0e5a57e9be333578a976d4a8f9c3a"
+ },
+ {
+  "repo": "professorThiago/Nextion_Exemplo",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "d41fcc786352e18919e2cc48b3e731bb11cf1738"
+ },
+ {
+  "repo": "proffalken/modular-end-effector",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "04de454aa73dbfa743da67576f2d61697b430317"
+ },
+ {
+  "repo": "prokrypt/headtracker",
+  "ini": "firmware/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "f0c9456965f35923b29e221d851e780f4e734f87"
+ },
+ {
+  "repo": "ptissen/esp-todoviewer-mstodo",
+  "ini": "platformio/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "51dda28d7836233bf6b6209dec0d7c8734b47b90"
+ },
+ {
+  "repo": "ptissen/esp-weatherstation",
+  "ini": "platformio/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "f37624a3aaad30c93f3a9af733690973c423ad2f"
+ },
+ {
+  "repo": "qlam1208/audiodatatrans",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "e456c8d3a23f6037c8e31e31c08354b920668b20"
+ },
+ {
+  "repo": "rafalmag/ESP32-MH-Z14A",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "6c3c5099a897fd9b2d3815397a6b35e0915d181e"
+ },
+ {
+  "repo": "ramazang0kmen/BMSMonitor",
+  "ini": "esp32/platformio.ini",
+  "board": "esp32dev",
+  "sha": "d7f624813e189497dcbf1b76427b4168ffb8e660"
+ },
+ {
+  "repo": "rancilio-pid/clevercoffee",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "23fae2ba475d571a2a035f68ebffdc8409251bfa"
+ },
+ {
+  "repo": "ratspeak/rsCardputer",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "661270040bf1ad9524527d1ecce484c194ba68cc"
+ },
+ {
+  "repo": "realnnnobody/FreeLink",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "7c0393a0b93dcc8323b13abeb53fcfa628522098"
+ },
+ {
+  "repo": "redfox4ever/IOT",
+  "ini": "workshop2_3_1/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "17ad7f4bf5a869f492e4f596c94ac25b77a468b6"
+ },
+ {
+  "repo": "remdui/IoT-BB8",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "90609a0b37198f1cbca4d6de1140eddf8eb81704"
+ },
+ {
+  "repo": "ren517/my_led",
+  "ini": "WLED-0.15.3/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "85f44b734d13769c236c14d6cd0926f432f2043b"
+ },
+ {
+  "repo": "RexLinz/Shelly2HTTP",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "b009f2016f32c6933d9bf2aa6935cc7ba48f28ab"
+ },
+ {
+  "repo": "RiadeMug/Wled",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "0536d2268580448122b218735500f30b655497d6"
+ },
+ {
+  "repo": "riquenunes/vw-steering-wheel-gamepad",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "58557c50ee276519b630f34ea85ddad657769085"
+ },
+ {
+  "repo": "rkindustriesYT/WLED-Clock-7-Seg",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "a4f1f0c829c48e31fee4773747d1f034cfc7b0d9"
+ },
+ {
+  "repo": "rl-tools/M5StampFly-firmware",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "d977ca3029086701aca6595252588fa6e50ec913"
+ },
+ {
+  "repo": "roberbike/NoiseSensorI2CSlave",
+  "ini": "examples/advanced_usage/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "b45d98fcabf9f9110547ccfd442e4af230766a01"
+ },
+ {
+  "repo": "robixxxxx/carGauge",
+  "ini": "MasterModule/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "46c325f65d8f9bbb8861ecebe6cb3ef0330bb4ae"
+ },
+ {
+  "repo": "robotdyn-dimmer/rbdimmerESP32",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "ab7307d56c3f02a766485be8e9884eef4bdffba0"
+ },
+ {
+  "repo": "RobustoFramework/robusto_platformio_espidf_demo",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "f12c115fe56aba3b23ae8e95b0909110dbbf516a"
+ },
+ {
+  "repo": "rodrigomedeirosbrazil/fly-controller",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "deced76092ce3cd241cfefbfb4e6d9b97a15257e"
+ },
+ {
+  "repo": "roleez/enkihungral",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "04101ab21e81f868f37f939c16841a53883d0c05"
+ },
+ {
+  "repo": "romkey/ESP-Diagnostic-Tool",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "58bac8ec0dbdac12d762bb8176b74af577a98171"
+ },
+ {
+  "repo": "romkey/vendo",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "bfcdd733bdc99880c62d31af7664f302648e541e"
+ },
+ {
+  "repo": "rprecigapuentes/siespro-lora",
+  "ini": "hardware/master_esp32/API_config/platformio.ini",
+  "board": "esp32dev",
+  "sha": "2098e1b8b9cd82e61205402c79383ca9ea1dfcc7"
+ },
+ {
+  "repo": "rps9/EC463_Team_03_HUD_Glasses",
+  "ini": "hardware/esp32_peripheral_firmware/platformio.ini",
+  "board": "esp32dev",
+  "sha": "05704024b8bb34f1710417d96d9c0ddc78e64a98"
+ },
+ {
+  "repo": "rpsubc8/ESP32TinyC64",
+  "ini": "esp32/TinyToyC64ttgovga32/platformio.ini",
+  "board": "lolin32",
+  "sha": "68893c37df75abf9238b2867d39b5aabbb72b2da"
+ },
+ {
+  "repo": "rpsubc8/ESP32TinyZXSpectrum",
+  "ini": "esp32/TinyZXESPectrumttgovga32/platformio.ini",
+  "board": "lolin32",
+  "sha": "9d01840327ca17c19148a60be969ce4c13b1a864"
+ },
+ {
+  "repo": "rtlopez/esp-fc",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "3bbc3271230764b01caf7b7b3413ad60f1bce810"
+ },
+ {
+  "repo": "ruben22garcia/PD_2025",
+  "ini": "P2/P2/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "71db5b7d556f312d2997fe74937abcee56ac6083"
+ },
+ {
+  "repo": "rubnium/LoboMQ",
+  "ini": "aside_testing/contained_message/contained-message-RECEIVER/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "b1a25ca68f95a9fee10cbf3fe4ade32b880ff487"
+ },
+ {
+  "repo": "ruskicoder/treklink",
+  "ini": "variants/esp32/radiomaster_900_bandit_nano/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "19265047d1b30485baefdca53461613484bb329d"
+ },
+ {
+  "repo": "S0lidStat3/dendrite",
+  "ini": "firmware/esp32-s3-wled-usermod/WLED/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "afcef40708522caa4f4f5ffa4c24292c00bcd30f"
+ },
+ {
+  "repo": "S2Ler/esp32-hum-temp-sensor",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "629fd212903584c767ebe4589fe108195fef7312"
+ },
+ {
+  "repo": "saadfaisal65/IOT_LABS",
+  "ini": "Before Mids/week 6 DLT/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "c58bd84e6fa6bcf348de03a7d8dc3d9143a463cb"
+ },
+ {
+  "repo": "Sami0468/24_NTU_CS_FL_1194",
+  "ini": "Week9.2_Wificonnecting/platformio.ini",
+  "board": "esp32dev",
+  "sha": "2093cdd2f252902d6d29fb46a1c9028527138625"
+ },
+ {
+  "repo": "SamuelMoraesF/quntis-esphome",
+  "ini": "arduino/Quntis ESP32_MQTT/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "6d1c1de36bb67b590b392256725422a7cf575ae9"
+ },
+ {
+  "repo": "sarpharaj-09/joystick",
+  "ini": "lib/ESP32-BLE-Gamepad-master/test/ci_build/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "8a0375110ab5deef8ff34358bb368e0bf9e30c46"
+ },
+ {
+  "repo": "SBajonczak/smartcharger",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "55391537f3097f5429cf7f75b454cd79e5a3a70d"
+ },
+ {
+  "repo": "sblantipodi/smart_watch_winder",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "b4305f44830e8e3099dcef4a0c24a5c6b16004fd"
+ },
+ {
+  "repo": "schmurtzm/MrDiy-Audio-Notifier",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "3bf5057a81d38835e9a081825832e65f23b1fc34"
+ },
+ {
+  "repo": "seanlim/sunboard",
+  "ini": "sunboard-controller/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "968c61728634d8d7fc5ef204012d9602c4a77d10"
+ },
+ {
+  "repo": "SeekerRobot/seeker-robot",
+  "ini": "mcu_ws/platformio/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "77d1ecfb0b8ceb9681e21fb7cb12c5ec4c5c09cc"
+ },
+ {
+  "repo": "Settis/6502",
+  "ini": "ESPconnector/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "bcda37428da46ea31038dfa87192e2985980beab"
+ },
+ {
+  "repo": "sh123/esp32_loraprs",
+  "ini": "variants/esp32dev_e22_sx1262/platformio.ini",
+  "board": "esp32dev",
+  "sha": "0207ddf845ea19355d3735635c50c0b72757e969"
+ },
+ {
+  "repo": "shapoco/xiamocon",
+  "ini": "cpp/example/filer/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "63ee953f4e81ea8014c5c80ea838b772d334e8bc"
+ },
+ {
+  "repo": "shark-minister/atlas_bey",
+  "ini": "core/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "5257688f1d7c11bb556f150b645d583f6e3b56c0"
+ },
+ {
+  "repo": "shhx/E220-lora-test",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "ed44c723f78716291617f7280eb3e14ae31536dc"
+ },
+ {
+  "repo": "shi-314/esp32-spectra-e6",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "af7e08ada41b7fa9c76ee35fa8b05418d8475b27"
+ },
+ {
+  "repo": "shirokunet/ros2_esp32car",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "f48fe43b1a490ac93e1289c628df124c33c0a352"
+ },
+ {
+  "repo": "shraiwi/simd-fast-esp32s3",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "232008ee45abe622d1f9a61943f2cf3270b33c41"
+ },
+ {
+  "repo": "shudiptosid/HUB-75-DMA-Announcer",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "f77eb6b22b65fe980eb81c0fb0b77fcd3aebd97e"
+ },
+ {
+  "repo": "Sichroteph/YACP",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "e220d3933705200cd0d6219de09443ab8e53c6ee"
+ },
+ {
+  "repo": "sijones/DiyBatteryBMS",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "336da6b2068fba483b8b067049787f2953c60a79"
+ },
+ {
+  "repo": "skelstar/Esk8.Board.Controller",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "97620500550ca1f31b44d42463abd2a3dfe6bbc5"
+ },
+ {
+  "repo": "skorokithakis/bluetooth-gamepad",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "da0fecf0b771ec0c89def351197d65884fd311f8"
+ },
+ {
+  "repo": "SmallPond/X-Knob",
+  "ini": "1.Firmware/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "05be44fc62b27c4fa941aabd2a7e9b2553f91fb9"
+ },
+ {
+  "repo": "sonocotta/esp32-audio-dock",
+  "ini": "firmware/esp32-i2s-bare/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "2334e23a59b4a494ab1851519f00c7f1ea8f5fe5"
+ },
+ {
+  "repo": "SOTAmat/SOTAcat",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "e7a114ef5afaad66e48a2cb7dcd2b93b6d5713d3"
+ },
+ {
+  "repo": "speeduino/Airbear",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "83b44e1be8a3021a0fb0f10223c5e2605b4f452e"
+ },
+ {
+  "repo": "squirmen/PaperS3Weather",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "4328cd0a64440ea79ee942f183030850ffd132ab"
+ },
+ {
+  "repo": "srounce/generic-button-plate",
+  "ini": "firmware/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "9770762f73acd382bea14f9377c763ff8cceee93"
+ },
+ {
+  "repo": "ssit-helix1302/esp32-ai",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "294b1e598a5e56f4e20610a0985996be0511d627"
+ },
+ {
+  "repo": "stangreg/Ignitron",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "f5e24dbc703bc454a344b3c24fc787ba947e5226"
+ },
+ {
+  "repo": "StarCompute/tftziku",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "18260dc9a2e06fcc3e26454886c0dd9b141bcd46"
+ },
+ {
+  "repo": "steam228/GROUU",
+  "ini": "ARDUINO/GROUU_V2/refs/basic XIAO ESP32C3/xiao_esp32c3_sketches-main/05_async_web_led/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "dba65ed4e8ed7127e8eb5c5e01fa6f1dbfd4b9b9"
+ },
+ {
+  "repo": "steevenmyla1-lgtm/coldchain",
+  "ini": "firmware/coldchain_esp32/platformio.ini",
+  "board": "esp32dev",
+  "sha": "4d979fa79c498a4963cefd8ca1fc97bc9b733842"
+ },
+ {
+  "repo": "stephentissot/NodeNet-SoC-Risc-v",
+  "ini": "src/firmwareEsp32/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "288da3277f2a6cd64cd830c2b247d3758b84c298"
+ },
+ {
+  "repo": "STR-Primavera-2024-2025/Drown",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "27580c1d9c46423a614f93a5bcaffc0bcfb8e765"
+ },
+ {
+  "repo": "Sts-simon/Ardu-Citron",
+  "ini": "Ardu-Citron-3/Code/ESP_32/platformio.ini",
+  "board": "esp32dev",
+  "sha": "09e8dae8cc6ce79c6331ecfa71df80165a83418c"
+ },
+ {
+  "repo": "SuezD/PocketReader",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "51b8b328e79dd5c782eec8d030c9dadd3f53f96c"
+ },
+ {
+  "repo": "SupperSimonMiku/SquirrelCore",
+  "ini": "firmware/meshtastic/variants/nugget_s3_lora/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "6a9db4de8adec9cbe78dfa80c7e21d4a212edd5d"
+ },
+ {
+  "repo": "susesKaninchen/Sumobot2024",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "5ae4dcdde10f0df742f4950a129b55b8ed9608d6"
+ },
+ {
+  "repo": "tadelv/meatersp32",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "d431656d11698f943f402e5ffbdb172d02ec4614"
+ },
+ {
+  "repo": "taelectronics/IOT-Toyota",
+  "ini": "IOT-Master-Toyota/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "4bd92e9c9c19f7fd02676f4fe3a338ac6519c66f"
+ },
+ {
+  "repo": "taffarel55/graduation-thesis",
+  "ini": "TensorFlow Lite for uC/2. Build on ESP32/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "4bf75c7a7b2ce6332a75e1d336bf0e3885b9657d"
+ },
+ {
+  "repo": "Tamandutech/LineFollower_SemrehV2_Code",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "11540e117c5ca52dd29cb59af0313a31ed419d25"
+ },
+ {
+  "repo": "tbbsakura/ESP32-BLE-Keyboard-for-VRChat",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "89f945bf98960825dfcbbc13eb1dcbd27a2be6cb"
+ },
+ {
+  "repo": "TcMenu/tcMenuLib",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "b6cd6c206dad7f319dd97659ceb4c95651b2cffd"
+ },
+ {
+  "repo": "techfoundrynz/Pubmote",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "c0ea293ce2795cb97d46aa96148312209d0b2bd8"
+ },
+ {
+  "repo": "temesotejam/2026_05_20_gnss_satellite_monitor_akizuki_xiao_esp32s3_sense",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "94d96414a34faa81ffaaf4a6ca48db3b365a3aaa"
+ },
+ {
+  "repo": "thankthemaker/rESCue",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "f9fd21ae79b097eaa4d9864292f0471793c6e62a"
+ },
+ {
+  "repo": "TheCutter/RoboMow2MQTT",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "a397d8796f0167a815f2cc597c6774be227253fc"
+ },
+ {
+  "repo": "thedrunkpenguin/crosspoint-reader-ble",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "03e1c4c6537b2c587ae3f7c56fde08f8084cfe09"
+ },
+ {
+  "repo": "themelisx/ESP32CarODB",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "e03cc77ae863f530d98374f8b54f6e693b58a473"
+ },
+ {
+  "repo": "TheRealKasumi/123SmartBMS-Arduino",
+  "ini": "platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "b3462804aacb173481154c2854b2c6565be47f92"
+ },
+ {
+  "repo": "tinygs/tinyGS",
+  "ini": "lib/IotWebConf2/examples/IotWebConf06MqttApp/pio/platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "0890fb1c73dd29e5a88972d1d59348e4c8c7122e"
+ },
+ {
+  "repo": "Titi-git/SMILE-Internship",
+  "ini": "Fire Detection Search/PlatformIO/Upessy_ESP32_LowPower/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "ca347726939ae295b22529daa51f1b194333a0fd"
+ },
+ {
+  "repo": "tl5915/Trimix-Analyser",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "32404ce2b48f6da5256423a1bf00331979e44deb"
+ },
+ {
+  "repo": "TMan91/esp32_beerbong",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "399a7386ed3d7c74dde8cf91a9c59f3384c658dc"
+ },
+ {
+  "repo": "Tobiasfonseca/Integrador_GR5",
+  "ini": "iGate/platformio.ini",
+  "board": "lolin32",
+  "sha": "5ebf8063d90dfd3ae5f222a0235fb6d117516877"
+ },
+ {
+  "repo": "ToBiDi0410/iPixel-ESP32",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "17db9ebbd8893629718bf84bd14ce0138ea8fc40"
+ },
+ {
+  "repo": "tomflorentin/smart-chicken-coop",
+  "ini": "poulailler/platformio.ini",
+  "board": "esp32dev",
+  "sha": "3a44ac8e0ac98138d48975761fa02d3777386d5a"
+ },
+ {
+  "repo": "Treboada/Ds1302",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "e0bc4238ccd1d66c079e869c56f35e41fd5e4855"
+ },
+ {
+  "repo": "TremeSpainNew/AlfanumericaETH",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "7bec1fd26ff0e464549d1a17c8eb2ff49b4df14a"
+ },
+ {
+  "repo": "ttarnowski/esp32-websockets",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "937d8ca6ff3c3a96d97e9ce239fc1a53f93a0709"
+ },
+ {
+  "repo": "tushar2704/Cheap-Yellow-Display-Community",
+  "ini": "projects/capacitive/10-air-hockey-touch-arena/platformio.ini",
+  "board": "esp32dev",
+  "sha": "ed32f317a3a2678b418f1775fde113ecdf4028f3"
+ },
+ {
+  "repo": "twbeatles/reterminal-korea",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "d2feae0928ca86429c4b1db7650a9bce2864668a"
+ },
+ {
+  "repo": "TwoTanawin/IoT-for-Air-Quality-Monitoring-using-Machine-Learning-on-AWS",
+  "ini": "encrypt-pms3003/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "a95627383d1a015c40d838d984b7a30dcc76ce7b"
+ },
+ {
+  "repo": "TxellVilamajo/PROJECTE_TXELL_ANA_BO",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "766cd3b773abae380cacfaa63b2a428b65da30ee"
+ },
+ {
+  "repo": "ubcuas/SUAS-Controls-2024",
+  "ini": "src/SUAS_Link_2024/platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "bb749a047d5fe2dfb91b6228cfb4ba1497e25e64"
+ },
+ {
+  "repo": "uk0/cc_hud_esp32",
+  "ini": "firmware/platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "126e3a0f9365b74a69de857cbd92d252db1771b0"
+ },
+ {
+  "repo": "unixvoid/device32",
+  "ini": "examples/pong/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "c9a0c86ce787948881efff0815fbe7cc76fdfdfb"
+ },
+ {
+  "repo": "unsoft/bitcoin-clock",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "8b8598afa8a1f744b0fdb7611f058884923b0116"
+ },
+ {
+  "repo": "UwUTastisch/LEDMatrixSign",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "8c5ef6e61b08e331689b440545521976021abd88"
+ },
+ {
+  "repo": "vailatis/mqtt_thermostat",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "07f9a48c4619134bbeb5e0a2fe2ed01c5cb267c6"
+ },
+ {
+  "repo": "vanThijs/ESP32C3_Solar_Experiment",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "fffcf601f09a8fdba5ecaa15dc2d4b2abf55d0cb"
+ },
+ {
+  "repo": "VBart/MeshCoreTel-firmware",
+  "ini": "variants/xiao_c3/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "9aec4745065bab2fcdd51a90332e441dca6b8c29"
+ },
+ {
+  "repo": "Vegethalia/Esp32MicFun",
+  "ini": "Esp32MicFun/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "5215824270ad6c5240322114572c3b6c652be7aa"
+ },
+ {
+  "repo": "vekjja/espWiFi",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "eb538063633c19dae038cda78ddf57a7e2a6dbd4"
+ },
+ {
+  "repo": "victor-chew/espclock4",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "c769acfa0c74feadba270c4a096ab2a8777f9b30"
+ },
+ {
+  "repo": "ViolinLee/NodeHexa",
+  "ini": "firmware/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "264759f991a09e7639110465c4d9f48e95298211"
+ },
+ {
+  "repo": "vit-ka/cart-display",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "8c09bb3715369f6c4cea0c76e02b7f351596e086"
+ },
+ {
+  "repo": "vkrm03/PatientMonitoringSystem",
+  "ini": "IOT/libraries/IRremoteESP8266/examples/CommonAcControl/platformio.ini",
+  "board": "esp32dev",
+  "sha": "19fb0803ece782bec6b33ef5c626b5226f620889"
+ },
+ {
+  "repo": "vnvz/Bark-Detector",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "57c1be10eefd10fc73a83efd80d7aa1252b1e8bc"
+ },
+ {
+  "repo": "vooon/elehant-to-mqtt",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "efb078b61252092e1ce09cd152a9296393643e6c"
+ },
+ {
+  "repo": "VRC-Haptics/VRCH-Firmware",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "a5b9c8b42ac489e89ffdddc7a57d04fd5d234840"
+ },
+ {
+  "repo": "vshymanskyy/TinyGSM",
+  "ini": "continuous_integration/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "89205d03d29f3498edbb6d208ccd97883b27a3e7"
+ },
+ {
+  "repo": "vuktacic/cuber",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "e206e77ebc66c32b87c81ce1611626772f4f120e"
+ },
+ {
+  "repo": "vuktacic/vdar",
+  "ini": "vcore/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "405e0d2e9ac17c13453678997c70210b0e44c634"
+ },
+ {
+  "repo": "vvdung-husc/2024-2025.2.TIN4024.004",
+  "ini": "TEAM_15/ESP32_Traffic_Light/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "681903caf73c1699154a2fb05a7f2a015c34921e"
+ },
+ {
+  "repo": "vvdung-husc/2024-2025.2.TIN4024.005",
+  "ini": "TEAM_13/THKKhanh/ESP32_DHT/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "ae36fce512a69650e73b646501c4a29dd5181e8f"
+ },
+ {
+  "repo": "vvdung-husc/2024-2025.2.TIN4024.006",
+  "ini": "TEAM_03/PhuocThinh2003/ESP32_Telegram_Bot/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "0f1600c3ff21882472b693908af52338312c660b"
+ },
+ {
+  "repo": "vvdung-husc/2025-2026.2.TIN4024.003",
+  "ini": "2025-2026.2.TIN4024.003/TEAM_02/NGUYENHONGSON/TRAFFIC_LIGHT/platformio.ini",
+  "board": "esp32dev",
+  "sha": "06f7479bddabc3483b032c4bdc4002394f5a710c"
+ },
+ {
+  "repo": "vvip-68/LedPanelWiFi",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "f3cfe263e37859871c2a430618ead602c27cacd6"
+ },
+ {
+  "repo": "Waldehyd/Blahaj_Pentagramm_Badge",
+  "ini": "Firmware/WLEDv15_v16/platformio.ini",
+  "board": "lolin_s3",
+  "sha": "3f73daa3341058fdba28108260898c509cdd3d1a"
+ },
+ {
+  "repo": "Wallensteiner0/smartMailbox",
+  "ini": "platformio.ini",
+  "board": "wemos_d1_mini32",
+  "sha": "cd87cb5c4a0cb7501ed970b9a395aaecd3880426"
+ },
+ {
+  "repo": "watersoup/Esp32BleServer",
+  "ini": "platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "d2330ae05d528b45d2de529fc4ea9aa1bc1f7ca4"
+ },
+ {
+  "repo": "weliamthe/VS_Monitor",
+  "ini": ".pio-core/platforms/espressif32/examples/arduino-blink/platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "7523c691152ebf573eee6183b94caa1a7517b692"
+ },
+ {
+  "repo": "weoleg/wled",
+  "ini": "platformio.ini",
+  "board": "lolin_s3",
+  "sha": "0536d2268580448122b218735500f30b655497d6"
+ },
+ {
+  "repo": "westqzy/eInk-calendar",
+  "ini": "platformio.ini",
+  "board": "esp32dev",
+  "sha": "40de3942dff2d55ba6b4e3705f056630261a8420"
+ },
+ {
+  "repo": "wezleysherman/ESP32-TensorFlow-Lite-Sample",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "90baede53774a35c1596385061422a30f5b0ad66"
+ },
+ {
+  "repo": "whywilson/ESP32-PN532",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "3f3c319ad2b9382e69355e6a4779a709a91f0250"
+ },
+ {
+  "repo": "wonderful123/ESP32-Flow-Meter-Pulse-Multipler",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "96a9dc7216945e88d0162c67dee0274842c6b47a"
+ },
+ {
+  "repo": "wuisabel-gif/SoundHunter",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "11dc1490b53f7bd0b69a85c6b3d91e8216463e60"
+ },
+ {
+  "repo": "wwong/OpenEspressoProfiler",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "c7540bde0ad15e634fd81b53951a14ee17156320"
+ },
+ {
+  "repo": "xaviprats/Practiques_PD_XaviPrats",
+  "ini": "Practica2_PD/Practica2_codi2/platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "31ff6fbc949fa5d2d1b35f63cb0a4762c9ac1018"
+ },
+ {
+  "repo": "xgreenrx-star/pwdongle",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "c5c065a6c97fa21ae4b24165fb62ea5345b5ff25"
+ },
+ {
+  "repo": "Xiaohai2006/All-terrain_New_Code",
+  "ini": "主要程序/New_Code/lib/Preferences/tests/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "e512c7d7ee650cb2acf50d4c3bdfe4933aa930c9"
+ },
+ {
+  "repo": "xiaoyibaba/eink_todo",
+  "ini": "firmware/platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "683855d288d3a499e8fb0877ae59619f44c7505f"
+ },
+ {
+  "repo": "xoseperez/ttgo-beam-tracker",
+  "ini": "code/platformio.ini",
+  "board": "lolin32",
+  "sha": "a7eace15e2e2e66054fb15e7341e602246e2755f"
+ },
+ {
+  "repo": "Xtalism/omnidirectional-manipulator-ros2",
+  "ini": "src/uros_platformio/platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "fa1cd6667c19431d0246777c107686c16f3d7c8e"
+ },
+ {
+  "repo": "XTorLukas/Beeper",
+  "ini": "platformio.ini",
+  "board": "lolin32",
+  "sha": "5f0bd102b193b55faa31510b248dd6f05850f6b0"
+ },
+ {
+  "repo": "xvca/autobru",
+  "ini": "platformio.ini",
+  "board": "upesy_wroom",
+  "sha": "352526275e35aad53bc3182fdf7a5abf469b523c"
+ },
+ {
+  "repo": "YakiFrog/control3WDSD",
+  "ini": "platformio.ini",
+  "board": "seeed_xiao_esp32s3",
+  "sha": "26c22cb797aeadbca8b585d975f557b55549bc38"
+ },
+ {
+  "repo": "yangosoft/dpf",
+  "ini": "platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "60e08356391be4d862cdbe53ef4862fd81cfc7e6"
+ },
+ {
+  "repo": "yelvlab/BPI-BIT",
+  "ini": "code/MPU9250/platformio.ini",
+  "board": "nodemcu-32s",
+  "sha": "379c2d74bcb8fc2b7712307f7cb81c369f96216c"
+ },
+ {
+  "repo": "younes-makhchan/esp32-phone-mouse-controller",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "e6852fcb9860ff1d1aba97d0b28c39c66e00b117"
+ },
+ {
+  "repo": "Ypsol/cloudy-weather-station-public",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "be4da2e1606e762f62f9c0a2ce8f24ee819add3d"
+ },
+ {
+  "repo": "yungfox/home-weather-monitor",
+  "ini": "weather-sensor/platformio.ini",
+  "board": "esp32dev",
+  "sha": "dc38c3dda54d47a0d0a3a20e5abb733726b35eda"
+ },
+ {
+  "repo": "yus988/hapbeat-wireless-firmware",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "1b8eb4609bcdba1e3546a21b0c65dcb17a6689e3"
+ },
+ {
+  "repo": "Zelos001/MeshCore_Power",
+  "ini": "variants/xiao_c3/platformio.ini",
+  "board": "seeed_xiao_esp32c3",
+  "sha": "c54e56072e989d6401f8dd0dc813d56133cc24f8"
+ },
+ {
+  "repo": "Zero-Make-Lab/zero-esp32",
+  "ini": "resources/Pomodoro Github Clone/platformio.ini",
+  "board": "az-delivery-devkit-v4",
+  "sha": "894a56f447a1bdf85a639988c6b5045d81d791d3"
+ },
+ {
+  "repo": "zhl27/acema-ctlr",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "e1649086e30fe9b818931190e0022ae0d7fc36fb"
+ },
+ {
+  "repo": "zhuofanyu18-tech/starbot_esp32_motion",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitm-1",
+  "sha": "900153454d983acc49e6ed02456082a32ad42a03"
+ },
+ {
+  "repo": "zivillian/heidelberg-1p3p",
+  "ini": "platformio.ini",
+  "board": "esp32doit-devkit-v1",
+  "sha": "34e28217fcdf96d09a6a47eb186e4d1c82ead7ea"
+ },
+ {
+  "repo": "ZonK256/panel-demo",
+  "ini": "platformio.ini",
+  "board": "esp32-s3-devkitc-1",
+  "sha": "8b618af872b54c0cac6bed16c826aaafc72c32d2"
+ },
+ {
+  "repo": "zRCrackiiN/DeauthKeychain",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "db0e23932121b5e18c2856eae5d523f7f0e3735a"
+ },
+ {
+  "repo": "zwy2286/ESP32-SEN66-Air-Quality-Monitor",
+  "ini": "ESP32-TEST/lib/SensorLib/platformio.ini",
+  "board": "esp32-c3-devkitm-1",
+  "sha": "df8def6496a1881c13ea58ded4378da46d925023"
+ },
+ {
+  "repo": "zzabek/vw_cdc_emulator_esp32c3_ble",
+  "ini": "platformio.ini",
+  "board": "lolin_c3_mini",
+  "sha": "f3b311890c9a0e565cea473b7d34321a19c585c4"
+ }
+]

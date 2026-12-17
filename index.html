@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiliconLint: code that compiles is not code that boots</title>
+<meta name="description" content="A datasheet-backed static checker for ESP32, ESP32-S3 and ESP32-C3 pin assignments, with a benchmark of LLM-written firmware.">
+<link rel="stylesheet" href="ui/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">Silicon<span>Lint</span></a>
+  <nav>
+    <a href="#/" data-nav="overview">Overview</a>
+    <a href="#/check" data-nav="check">Check your code</a>
+    <a href="#/llm" data-nav="llm">LLM benchmark</a>
+    <a href="#/repos" data-nav="repos">GitHub audit</a>
+    <a href="#/method" data-nav="method">Method</a>
+  </nav>
+</header>
+<main id="view" aria-live="polite"></main>
+<footer class="foot">
+  SiliconLint is a static checker. A finding is evidence to look at, not a verdict on anyone's project.
+  Rules cite Espressif datasheets and ESP-IDF docs. <a href="#/method">How it works</a>.
+</footer>
+<script type="module" src="ui/app.js"></script>
+</body>
+</html>

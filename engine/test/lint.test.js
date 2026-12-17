@@ -91,3 +91,10 @@ test('board → chip mapping', () => {
   assert.equal(chipFromBoard('esp32-s2-saola-1'), null);
   assert.equal(chipFromBoard('uno'), null);
 });
+
+test('guards: big numbers are not pins, randomSeed noise, deliberate flash handling', () => {
+  const r = run(`void a(){ tone(800, 20); randomSeed(analogRead(23)); }
+    #define GPIO_SPIWP GPIO_NUM_10
+    void sleep(){ gpio_set_direction(GPIO_SPIWP, GPIO_MODE_OUTPUT); }`);
+  assert.deepEqual(r.findings.map(f => `${f.rule}:${f.pin}:${f.severity}`).sort(), ['FLASH_PIN:10:info', 'NOT_ADC_PIN:23:info']);
+});

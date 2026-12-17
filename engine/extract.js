@@ -8,7 +8,7 @@ const INT_TYPE = '(?:unsigned\\s+|signed\\s+)?(?:int|uint8_t|uint16_t|uint32_t|i
 
 // Arduino / ESP-IDF calls whose argument at `arg` is a GPIO, and the role it plays.
 // role: out (must drive), in (read), io (bidirectional), adc, dac, touch, pwm (drive), gpio (neutral).
-const PIN_CALLS = {
+const PIN_CALLS = { __proto__: null,
   pinMode: [{ arg: 0, role: 'mode', modeArg: 1 }],
   digitalWrite: [{ arg: 0, role: 'out' }],
   digitalRead: [{ arg: 0, role: 'in' }],
@@ -40,7 +40,7 @@ const PIN_CALLS = {
 };
 
 // Constructors / declarations `Type name(args...)` with a pin argument.
-const PIN_CTORS = {
+const PIN_CTORS = { __proto__: null,
   DHT: [{ arg: 0, role: 'io' }],
   DHTesp: [],
   OneWire: [{ arg: 0, role: 'io' }],
@@ -61,14 +61,14 @@ const PIN_CTORS = {
 };
 
 // Struct fields whose value is a GPIO (ESP-IDF configs, designated initializers or member assignment).
-const PIN_FIELDS = {
+const PIN_FIELDS = { __proto__: null,
   gpio_num: 'out', sda_io_num: 'io', scl_io_num: 'io', mosi_io_num: 'out', miso_io_num: 'in',
   sclk_io_num: 'out', spics_io_num: 'out', quadwp_io_num: 'out', quadhd_io_num: 'out',
   tx_io_num: 'out', rx_io_num: 'in', bck_io_num: 'out', ws_io_num: 'out', data_out_num: 'out', data_in_num: 'in',
   mclk: 'out', bclk: 'out', ws: 'out', dout: 'out', din: 'in',
 };
 
-const MODE_ROLES = {
+const MODE_ROLES = { __proto__: null,
   OUTPUT: 'out', OUTPUT_OPEN_DRAIN: 'out', INPUT: 'in', INPUT_PULLUP: 'in_pullup', INPUT_PULLDOWN: 'in_pulldown',
   ANALOG: 'adc', OPEN_DRAIN: 'out',
   GPIO_MODE_OUTPUT: 'out', GPIO_MODE_OUTPUT_OD: 'out', GPIO_MODE_INPUT_OUTPUT: 'out', GPIO_MODE_INPUT_OUTPUT_OD: 'out',
@@ -173,7 +173,9 @@ function findCalls(f, resolveExpr, uses, objects) {
   const push = (expr, role, how, off, extra = {}) => {
     if (!expr) return;
     const r = resolveExpr(expr);
-    uses.push({ expr, role, how, file: f.path, line: f.line(off), resolved: r ? r.value : null, trace: r ? r.trace : [], ...extra });
+    // no ESP32-family part has a GPIO above 48; a bigger number is a frequency or index, not a pin
+    const ok = r && r.value >= 0 && r.value <= 63;
+    uses.push({ expr, role, how, file: f.path, line: f.line(off), resolved: ok ? r.value : null, trace: ok ? r.trace : [], ...extra });
   };
   // free functions
   for (const m of s.matchAll(/(?<![\w.>:])([A-Za-z_]\w*)\s*\(/g)) {
@@ -191,7 +193,9 @@ function findCalls(f, resolveExpr, uses, objects) {
       if (args[sp.arg] === undefined || /^(-1|UART_PIN_NO_CHANGE|GPIO_NUM_NC)$/.test(args[sp.arg])) continue;
       let role = sp.role;
       if (role === 'mode') role = MODE_ROLES[(args[sp.modeArg] || '').trim()] || 'gpio';
-      push(args[sp.arg], role, m[1], m.index);
+      // randomSeed(analogRead(x)) reads a floating pin on purpose, as noise
+      const seed = role === 'adc' && /randomSeed\s*\([^;]*$/.test(s.slice(Math.max(0, m.index - 60), m.index));
+      push(args[sp.arg], role, m[1], m.index, seed ? { seed: true } : {});
     }
   }
   // method calls on known bus objects
