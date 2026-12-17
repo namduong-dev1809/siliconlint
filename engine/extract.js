@@ -168,15 +168,33 @@ function detectFeatures(files) {
   return feats;
 }
 
-function findCalls(f, resolveExpr, uses, objects) {
+function findCalls(f, ctx) {
+  const { resolveExpr, uses, objects } = ctx;
   const s = f.clean;
-  const push = (expr, role, how, off, extra = {}) => {
+  const push = (expr, role, how, off, extra = {}, depth = 0) => {
     if (!expr) return;
+    expr = expr.trim();
+    // array element NAME[i], or the variable of a range-for over a const array
+    const am = expr.match(/^([A-Za-z_]\w*)\s*\[[^\]]*\]$/);
+    const arr = ctx.arrays.get(am ? am[1] : forAlias(f, off, expr));
+    if (arr) {
+      for (const el of arr.items) pushResolved(el, role, `${how} (${arr.name}[])`, off, extra, [{ name: `${arr.name}[]`, expr: `{${arr.items.join(', ')}}`, file: arr.file, line: arr.line }]);
+      return;
+    }
+    if (/^[A-Za-z_]\w*$/.test(expr) && !resolveExpr(expr)) {
+      const fn = enclosingFn(f, off);
+      const k = fn ? fn.params.indexOf(expr) : -1;
+      if (k >= 0 && depth < 3) { ctx.paramUses.push({ fn: fn.name, def: `${f.path}:${fn.start}`, index: k, role, how, extra, depth }); return; }
+    }
+    pushResolved(expr, role, how, off, extra, []);
+  };
+  const pushResolved = (expr, role, how, off, extra, pre) => {
     const r = resolveExpr(expr);
     // no ESP32-family part has a GPIO above 48; a bigger number is a frequency or index, not a pin
     const ok = r && r.value >= 0 && r.value <= 63;
-    uses.push({ expr, role, how, file: f.path, line: f.line(off), resolved: ok ? r.value : null, trace: ok ? r.trace : [], ...extra });
+    uses.push({ expr, role, how, file: f.path, line: f.line(off), resolved: ok ? r.value : null, trace: ok ? [...r.trace, ...pre] : [], ...extra });
   };
+  f.push = push;
   // free functions
   for (const m of s.matchAll(/(?<![\w.>:])([A-Za-z_]\w*)\s*\(/g)) {
     const specs = PIN_CALLS[m[1]];
@@ -217,7 +235,8 @@ function findCalls(f, resolveExpr, uses, objects) {
       push(args[0], 'io', `${obj}.${method} SDA`, m.index, { bus: 'i2c' });
       push(args[1], 'io', `${obj}.${method} SCL`, m.index, { bus: 'i2c' });
     } else if (kind === 'spi' && method === 'begin' && args.length >= 3) {
-      ['out', 'in', 'out', 'out'].forEach((role, k) => args[k] !== undefined && args[k] !== '-1' && push(args[k], role, `${obj}.begin ${['SCK', 'MISO', 'MOSI', 'SS'][k]}`, m.index, { bus: 'spi' }));
+      // SS/CS is a plain output that drivers toggle with digitalWrite, so it is not counted as a bus line
+      ['out', 'in', 'out', 'out'].forEach((role, k) => args[k] !== undefined && args[k] !== '-1' && push(args[k], role, `${obj}.begin ${['SCK', 'MISO', 'MOSI', 'SS'][k]}`, m.index, k < 3 ? { bus: 'spi' } : {}));
     } else if (kind === 'uart' && method === 'begin' && args.length >= 4) {
       push(args[2], 'in', `${obj}.begin RX`, m.index, { bus: 'uart' });
       push(args[3], 'out', `${obj}.begin TX`, m.index, { bus: 'uart' });
@@ -244,7 +263,7 @@ function findCalls(f, resolveExpr, uses, objects) {
     const before = s.slice(Math.max(0, m.index - 1), m.index + m[0].indexOf(m[1]));
     if (!/\.\s*$/.test(before)) continue; // only member fields
     if (/^(-1|GPIO_NUM_NC|I2S_PIN_NO_CHANGE|UART_PIN_NO_CHANGE)$/.test(m[2].trim())) continue;
-    const bus = /^(sda|scl)_/.test(m[1]) ? 'i2c' : /^(mosi|miso|sclk|spics|quadwp|quadhd)_/.test(m[1]) ? 'spi' : /^(tx|rx)_/.test(m[1]) ? 'uart' : m[1] === 'gpio_num' ? undefined : 'i2s';
+    const bus = /^(sda|scl)_/.test(m[1]) ? 'i2c' : /^(mosi|miso|sclk|quadwp|quadhd)_/.test(m[1]) ? 'spi' : /^(tx|rx)_/.test(m[1]) ? 'uart' : m[1] === 'gpio_num' ? undefined : 'i2s';
     push(m[2].trim(), PIN_FIELDS[m[1]], `.${m[1]}`, m.index, bus ? { bus } : {});
   }
   // gpio_config_t: .pin_bit_mask = (1ULL << A) | (1ULL << B), with .mode / .pull_up_en in the same initializer
@@ -261,6 +280,69 @@ function findCalls(f, resolveExpr, uses, objects) {
   // ESP-IDF legacy ADC2 by channel
   for (const m of s.matchAll(/\badc2_(?:get_raw|config_channel_atten)\s*\(\s*\(?\s*(?:adc2_channel_t\s*\)\s*)?ADC2_CHANNEL_(\d+)/g)) {
     uses.push({ expr: `ADC2_CHANNEL_${m[1]}`, role: 'adc', how: 'adc2_get_raw', file: f.path, line: f.line(m.index), resolved: null, adc2Channel: +m[1], trace: [] });
+  }
+}
+
+
+const KEYWORDS = new Set(['if', 'for', 'while', 'switch', 'catch', 'return', 'sizeof', 'else', 'do', 'defined']);
+
+// Function definitions with their parameter names and body span.
+function collectFunctions(f) {
+  const s = f.clean, fns = [];
+  for (const m of s.matchAll(/(?<![\w.])([A-Za-z_]\w*)\s*\(([^()]*)\)\s*(?:const\s*)?(?:override\s*)?\{/g)) {
+    if (KEYWORDS.has(m[1])) continue;
+    const open = m.index + m[0].length;
+    const [, end] = splitArgs(s, open, '}');
+    const params = m[2].split(',').map(p => (p.replace(/=.*$/s, '').match(/([A-Za-z_]\w*)\s*(?:\[\s*\])?\s*$/) || [])[1] || '');
+    fns.push({ name: m[1], params, start: m.index, open, end });
+  }
+  return fns;
+}
+const enclosingFn = (f, off) => f.fns.filter(fn => off > fn.open && off < fn.end).sort((a, b) => b.open - a.open)[0] || null;
+
+// Range-for loops `for (auto p : PINS)`: variable → array name inside the loop span.
+function collectForAliases(f) {
+  const out = [];
+  for (const m of f.clean.matchAll(/\bfor\s*\(\s*(?:const\s+)?[\w:]+\s*&?\s*([A-Za-z_]\w*)\s*:\s*([A-Za-z_]\w*)\s*\)/g)) {
+    out.push({ v: m[1], arr: m[2], start: m.index, end: m.index + 2000 });
+  }
+  return out;
+}
+const forAlias = (f, off, name) => (f.forAliases.find(a => a.v === name && off > a.start && off < a.end) || {}).arr;
+
+// const integer arrays: `const uint8_t PINS[] = {32, 33, LED};` (skipped if any element is ever assigned)
+function collectArrays(files) {
+  const arrays = new Map(), dup = new Set();
+  const re = new RegExp(`\\b${INT_TYPE}\\s+(?:const\\s+)?([A-Za-z_]\\w*)\\s*(?:\\[[^\\]]*\\]\\s*)+=\\s*\\{([^{}]*)\\}`, 'g');
+  for (const f of files) {
+    for (const m of f.clean.matchAll(re)) {
+      if (arrays.has(m[1])) dup.add(m[1]);
+      arrays.set(m[1], { name: m[1], items: m[2].split(',').map(x => x.trim()).filter(Boolean), file: f.path, line: f.line(m.index) });
+    }
+    for (const m of f.clean.matchAll(/\b([A-Za-z_]\w*)\s*\[[^\]]*\]\s*=(?!=)/g)) if (!/\{/.test(f.clean.slice(m.index, m.index + m[0].length + 3))) dup.add(m[1]);
+  }
+  for (const d of dup) arrays.delete(d);
+  return arrays;
+}
+
+// A pin passed into a helper function: resolve it at each call site (up to 3 levels deep).
+function expandParams(files, ctx) {
+  const done = new Set();
+  for (let round = 0; round < 4 && ctx.paramUses.length; round++) {
+    const pending = ctx.paramUses.splice(0);
+    for (const pu of pending) {
+      for (const f of files) {
+        for (const m of f.clean.matchAll(new RegExp(`(?<![\\w])${pu.fn}\\s*\\(`, 'g'))) {
+          if (`${f.path}:${m.index}` === pu.def) continue;
+          const [args, end] = splitArgs(f.clean, m.index + m[0].length);
+          if (!args || /^\s*(const\s*)?\{/.test(f.clean.slice(end, end + 12))) continue; // a definition, not a call
+          const key = `${pu.fn}|${pu.index}|${pu.how}|${f.path}:${m.index}`;
+          if (done.has(key) || args[pu.index] === undefined) continue;
+          done.add(key);
+          f.push(args[pu.index], pu.role, `${pu.how} in ${pu.fn}()`, m.index, pu.extra, pu.depth + 1);
+        }
+      }
+    }
   }
 }
 
@@ -286,9 +368,11 @@ export function extract(files, chip) {
   });
   const { defs, assignCounts } = collectConstants(prepared);
   const resolveExpr = makeResolver(defs, assignCounts, chip ? chip.aliases : {});
-  const objects = collectObjects(prepared);
-  const uses = [];
-  for (const f of prepared) findCalls(f, resolveExpr, uses, objects);
+  for (const f of prepared) { f.fns = collectFunctions(f); f.forAliases = collectForAliases(f); }
+  const ctx = { resolveExpr, uses: [], objects: collectObjects(prepared), arrays: collectArrays(prepared), paramUses: [] };
+  const uses = ctx.uses;
+  for (const f of prepared) findCalls(f, ctx);
+  expandParams(prepared, ctx);
   if (chip) for (const u of uses) if (u.adc2Channel !== undefined) u.resolved = chip.adc2Channels[u.adc2Channel] ?? null;
   return { uses, features: detectFeatures(prepared), constants: defs.size };
 }

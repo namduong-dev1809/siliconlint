@@ -94,3 +94,6 @@ textarea.code:focus { outline: none; }
 .steps { counter-reset: s; list-style: none; padding: 0; }
 .steps li { counter-increment: s; padding-left: 2.4rem; position: relative; margin: .8rem 0; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--ink); color: #fff; font: 700 .9rem/1.7rem var(--sans); text-align: center; }
+
+.mapbox { max-width: 460px; margin: 1rem auto 0; }
+textarea.code { overflow: hidden; }

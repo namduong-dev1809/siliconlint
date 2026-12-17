@@ -98,3 +98,19 @@ test('guards: big numbers are not pins, randomSeed noise, deliberate flash handl
     void sleep(){ gpio_set_direction(GPIO_SPIWP, GPIO_MODE_OUTPUT); }`);
   assert.deepEqual(r.findings.map(f => `${f.rule}:${f.pin}:${f.severity}`).sort(), ['FLASH_PIN:10:info', 'NOT_ADC_PIN:23:info']);
 });
+
+test('arrays, range-for and helper-function parameters are followed', () => {
+  const r = run(`#include <WiFi.h>
+    const uint8_t SOIL_PINS[] = {32, 26, 33};
+    const int RELAYS[3] = {16, 34, 17};
+    int readMv(int pin) { return analogReadMilliVolts(pin); }
+    void drive(uint8_t p, bool on) { digitalWrite(p, on); }
+    void setup(){ WiFi.begin(a,b); for (auto r : RELAYS) pinMode(r, OUTPUT); }
+    void loop(){ for (int i=0;i<3;i++) analogRead(SOIL_PINS[i]); readMv(25); drive(35, true); }`);
+  assert.deepEqual(rules(r), ['ADC2_WITH_WIFI:25', 'ADC2_WITH_WIFI:26', 'INPUT_ONLY_DRIVEN:34', 'INPUT_ONLY_DRIVEN:35', 'PSRAM_PIN:16', 'PSRAM_PIN:17']);
+});
+
+test('SPI chip-select toggled by digitalWrite is not a conflict', () => {
+  const r = run('void s(){ pinMode(27, OUTPUT); digitalWrite(27, HIGH); SPI.begin(18, 19, 23, 27); }');
+  assert.deepEqual(rules(r), []);
+});

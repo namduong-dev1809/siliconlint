@@ -97,11 +97,11 @@ async function checker(id) {
       <div class="editor"><div class="gutter" id="gutter"></div><textarea class="code" id="code" spellcheck="false" aria-label="Source code"></textarea></div>
       <div id="fixout"></div>
     </div>
-    <div><div id="verdict"></div><div id="map"></div><div id="findings"></div></div>
+    <div><div id="verdict"></div><div id="findings"></div><div id="map" class="mapbox"></div></div>
   </div>`;
   const ta = document.getElementById('code');
   ta.value = current.code;
-  const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+  const fit = () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; ta.style.width = '100%'; ta.style.width = Math.max(ta.parentElement.clientWidth - 48, ta.scrollWidth) + 'px'; };
   ta.addEventListener('input', () => { current.code = ta.value; fit(); gutter(); });
   document.getElementById('ex').onchange = e => { location.hash = `#/check/${e.target.value}`; };
   document.getElementById('chip').onchange = e => { current.chip = e.target.value; check(); };
