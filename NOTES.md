@@ -39,3 +39,7 @@
 - Claude Sonnet 5.5 via agy hit the 5-hour quota, then the weekly one (reset after the deadline). Final coverage: 32/40 scratch, 19/20 edit, e19 repair missing. Missing answers are excluded, not counted clean; the LLM page says so.
 - Totals: scratch 0/112 critical; add-wifi 12/41 (Hydrogen 8/14, Sonnet 4/13, Neon 0/14), 11/11 repaired clean; port 0/18.
 - History was rewritten before publishing (author set to the GitHub noreply address, internal planning notes removed); the rule-freeze commit is now 239f859, same content.
+
+## Submitted (18/12/2026)
+- Devpost: https://devpost.com/software/siliconlint (FRONTIER//26, SHIP prize category). Editable until 25/12/2026 11:45 GMT+7.
+- Demo https://namduong-dev1809.github.io/siliconlint/ · Repo https://github.com/namduong-dev1809/siliconlint · Video https://youtu.be/HNyC0Ya7UtQ
