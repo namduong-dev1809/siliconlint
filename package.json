@@ -2,5 +2,10 @@
   "name": "siliconlint",
   "private": true,
   "type": "module",
-  "scripts": { "test": "node --test engine/test/*.test.js" }
+  "scripts": {
+    "test": "node --test engine/test/*.test.js"
+  },
+  "bin": {
+    "siliconlint": "cli/siliconlint.mjs"
+  }
 }

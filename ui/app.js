@@ -58,8 +58,8 @@ async function overview() {
       <p class="small muted">The demo sketch on the Check page: soil sensor on an ADC2 pin while Wi-Fi is on, relay on an input-only pin, LED on a boot strap.</p></div>
   </section>
   <div class="stats">
-    ${b ? `<div class="stat crit"><b>${pct(b.withCritical, b.sketches)}%</b><span>of ${b.sketches} LLM-written ESP32 sketches had a critical pin bug</span></div>
-    <div class="stat"><b>${pct(b.repairedClean, b.repairAttempts)}%</b><span>clean after one repair round with SiliconLint's findings (${b.repairedClean}/${b.repairAttempts})</span></div>` : ''}
+    ${b ? (w => `<div class="stat crit"><b>${w.withCritical}/${w.sketches}</b><span>times an LLM kept a pin that Wi-Fi breaks when asked to add Wi-Fi to working code</span></div>
+    <div class="stat"><b>${w.repairedClean}/${w.repairAttempts}</b><span>fixed after one round with SiliconLint's findings</span></div>`)(b.byKind.find(k => k.kind === 'add-wifi')) : ''}
     ${a ? `<div class="stat"><b>${a.audited}</b><span>public GitHub ESP32 projects audited</span></div>
     <div class="stat crit"><b>${a.reposWithCritical}</b><span>projects with at least one critical finding</span></div>` : ''}
     ${audit && audit.precision ? `<div class="stat"><b>${audit.precision.heldout.reposWithRealBug}/${audit.precision.heldout.flaggedRepos}</b><span>flagged projects in the held-out sample had a real pin bug (hand-checked)</span></div>` : ''}
@@ -90,6 +90,7 @@ async function checker(id) {
     <label>Chip <select id="chip">${Object.entries(CHIPS).map(([k, c]) => `<option value="${k}" ${k === current.chip ? 'selected' : ''}>${c.name}</option>`).join('')}</select></label>
     <button class="btn" id="run">Check</button>
     <button class="btn ghost" id="fix">Auto-fix pins</button>
+    <button class="btn ghost" id="prompt" title="The same repair prompt the LLM benchmark uses">Copy AI fix prompt</button>
   </div>
   <p class="small muted" id="exsrc">${ex ? esc(ex.source || '') : ''}</p>
   <div class="checker">
@@ -107,6 +108,7 @@ async function checker(id) {
   document.getElementById('chip').onchange = e => { current.chip = e.target.value; check(); };
   document.getElementById('run').onclick = check;
   document.getElementById('fix').onclick = fix;
+  document.getElementById('prompt').onclick = copyPrompt;
   fit();
   check();
 }
@@ -155,6 +157,16 @@ function jump(line) {
   ta.parentElement.scrollTop = (line - 3) * parseFloat(getComputedStyle(ta).lineHeight);
 }
 
+// Same wording as bench/run.mjs repairPrompt, so the benchmark's repair rate describes this prompt.
+async function copyPrompt(e) {
+  const bad = (current.last ? current.last.findings : []).filter(f => f.severity !== 'info');
+  const btn = e.currentTarget;
+  if (!bad.length) { btn.textContent = 'Nothing to fix'; return; }
+  const text = `You wrote this Arduino sketch for the ${CHIPS[current.chip].name}:\n\`\`\`cpp\n${current.code}\n\`\`\`\nA static checker that knows the chip's datasheet reported these pin problems:\n${bad.map(f => `- [${f.severity}] ${f.title}: GPIO${f.pin}. ${f.detail} ${f.impact}`).join('\n')}\nFix the pin assignments (and anything that depends on them). Keep the same functionality.\nReturn exactly one \`\`\`cpp code block containing the whole corrected sketch, and nothing else.`;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied: paste into your AI'; }
+  catch { document.getElementById('fixout').innerHTML = `<div class="card" style="margin-top:1rem"><b>Copy this prompt into your AI assistant:</b><textarea class="code" readonly style="width:100%;height:12rem">${esc(text)}</textarea></div>`; }
+}
+
 function fix() {
   const r = autofix({ files: [{ path: 'sketch.ino', text: current.code }], chip: current.chip });
   const out = document.getElementById('fixout');
@@ -178,14 +190,15 @@ async function llm() {
   const s = bench.summary;
   view.innerHTML = `
   <div class="kicker">Benchmark</div>
-  <h1 style="font-size:2.2rem">How often does LLM-written ESP32 firmware pick a pin the chip cannot use?</h1>
-  <p class="lede">${s.prompts} everyday maker projects (plant monitors, relays, sensors over Wi-Fi), each given to ${s.models.length} models with the same prompt:
-  "write the complete sketch and choose the pins yourself". Every sketch was checked by SiliconLint. Sketches with a finding got one repair round: the model saw only SiliconLint's findings.</p>
-  <div class="stats">
-    <div class="stat crit"><b>${pct(s.withCritical, s.sketches)}%</b><span>sketches with a critical pin bug (${s.withCritical}/${s.sketches})</span></div>
-    <div class="stat"><b>${pct(s.withBlocking, s.sketches)}%</b><span>with a critical or warning finding</span></div>
-    <div class="stat"><b>${pct(s.repairedClean, s.repairAttempts)}%</b><span>clean after one repair round (${s.repairedClean}/${s.repairAttempts})</span></div>
-  </div>
+  <h1 style="font-size:2.2rem">Do LLMs pick ESP32 pins the chip cannot use?</h1>
+  <p class="lede">We gave ${s.models.length} models three kinds of task. Every answer was checked by SiliconLint; answers with a finding got one repair round in which the model saw only SiliconLint's findings.</p>
+  <table><thead><tr><th>Task</th><th class="num">Answers</th><th class="num">Critical pin bug</th>${s.models.map(m => `<th class="num">${esc(m)}</th>`).join('')}<th class="num">Fixed after 1 round</th></tr></thead><tbody>
+  ${s.byKind.map(k => `<tr><td><b>${esc(KIND[k.kind].name)}</b><div class="small muted">${esc(KIND[k.kind].what)}</div></td><td class="num">${k.sketches}</td><td class="num"><b>${k.withCritical}</b> (${pct(k.withCritical, k.sketches)}%)</td>
+    ${s.models.map(m => { const x = k.byModel.find(y => y.label === m); return `<td class="num">${x ? `${x.withCritical}/${x.sketches}` : '–'}</td>`; }).join('')}
+    <td class="num">${k.repairAttempts ? `${k.repairedClean}/${k.repairAttempts}` : '–'}</td></tr>`).join('')}
+  </tbody></table>
+  <p>Written from scratch, the models chose safe pins. The bugs appear when a model edits code that already works: asked to add Wi-Fi to a sketch that reads a sensor on an ADC2 pin, some models keep the pin, and the reading stops working once Wi-Fi starts. That is the change a person makes in real projects, and it compiles without a warning.</p>
+  <p class="small muted">The add-Wi-Fi tasks were built to contain this trap (every base sketch reads an ADC2 pin), so the rate measures how often a model notices it, not how common the trap is in the wild.</p>
   <h2>By model</h2>
   <table><thead><tr><th>Model</th><th class="num">Sketches</th><th class="num">Critical</th><th class="num">Critical or warning</th><th class="num">Fixed after 1 round</th></tr></thead><tbody>
   ${s.byModel.map(m => `<tr><td>${esc(m.label)}</td><td class="num">${m.sketches}</td><td class="num">${m.withCritical} (${pct(m.withCritical, m.sketches)}%)</td><td class="num">${m.withBlocking} (${pct(m.withBlocking, m.sketches)}%)</td><td class="num">${m.repairedClean}/${m.repairAttempts}</td></tr>`).join('')}
@@ -203,11 +216,17 @@ async function llm() {
   <h2>Method and limits</h2>
   <ul class="small">
     <li>One sample per model and prompt, default settings, through the Antigravity CLI on ${esc(s.date)}. Raw responses are in the repository (<code>bench/out/</code>).</li>
-    <li>Prompts name the board and the parts, never a pin, and never mention ADC2, strapping or flash pins. The full prompt list is <code>bench/prompts.json</code>.</li>
+    <li>Prompts never mention ADC2, strapping or flash pins. From-scratch prompts name the board and the parts, never a pin (<code>bench/prompts.json</code>). Edit tasks give a working sketch and one request (<code>bench/edit-tasks.json</code>); every base sketch passes SiliconLint on its original chip.</li>
     <li>"Critical" means a datasheet rule is broken for that chip. Warnings depend on the circuit and are reported separately.</li>
     <li>SiliconLint checks pins only. A clean sketch can still have other bugs; we did not compile or flash the sketches.</li>
   </ul>`;
 }
+
+const KIND = {
+  new: { name: 'Write from scratch', what: 'Board and parts named, the model picks the pins.' },
+  'add-wifi': { name: 'Add Wi-Fi to a working sketch', what: 'The sketch reads an analog sensor on an ADC2 pin and works today.' },
+  port: { name: 'Port to another chip', what: 'Classic ESP32 sketch to ESP32-S3 or C3, "rewire to whatever pins you choose".' },
+};
 
 // ---------- GitHub audit ----------
 async function repos() {

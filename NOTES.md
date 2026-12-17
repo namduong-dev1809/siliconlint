@@ -16,6 +16,17 @@
 - v2 engine on A: 13 critical findings in 8 repos, all 13 real (see corpus/labels.json, set "dev"). This is tuned on A, so it is NOT a precision estimate.
 - Engine frozen at commit db92aa9 before looking at B; later changes (arrays, helper params, SPI CS) came from the LLM benchmark code, not from B.
 
+## Held-out set B
+- B: 600 cloned, 387 audited. Engine as of the commit before B was looked at (db92aa9 rules + array/param/SPI-CS support from the LLM bench).
+- 24 critical findings in 11 repos. Hand review (corpus/labels.json, set "heldout-b"): 16 real, 8 false. 10 of 11 flagged repos have at least one real bug.
+  - 5 false: 4wheeljive/FlowFields, pins defined only under `#ifdef` for an ESP32-P4 board config, project built for XIAO S3.
+  - 3 false: stale copies of main.cpp in src/ (old_main.cpp, main(Pre-Segmentation).cpp) that define their own setup(); they cannot link with main.cpp.
+  - By rule: FLASH_PIN 10/12, NO_SUCH_GPIO 4/8, INPUT_ONLY_DRIVEN 2/2, ADC2_WITH_WIFI 0/2.
+- These two FP causes were NOT fixed: fixing after seeing B would make B a dev set. Listed as known limits instead.
+
+## Dev-informed fix after B review
+- Parameter expansion matched call sites by name only; CircuitSetup's `ENTER_DEBOUNCE=50` reached pinMode through another class's begin(). Fix: expand only free functions defined once, skip `obj.fn(` / `p->fn(` sites. Effect: A 15 → 14 critical (the FP), B 24 → 24 (unchanged).
+
 ## LLM benchmark
 - Write-from-scratch prompts (bench/prompts.json, 40 tasks): Gemini 4 Neon medium had 0 critical findings in its first 29 sketches. Models choose ADC1 pins and avoid straps when asked to pick pins.
 - Added edit tasks (bench/edit-tasks.json, 12): add Wi-Fi to a working analog sketch (pins valid without Wi-Fi), and port a classic ESP32 sketch to S3/C3 ("I will rewire to whatever pins you choose"). Base sketches lint clean on their original chip.

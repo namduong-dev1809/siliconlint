@@ -6,6 +6,7 @@ import { lint, CHIPS } from '../engine/lint.js';
 import { loadProject } from './project.mjs';
 
 const args = process.argv.slice(2);
+if (args.includes('-h') || args.includes('--help')) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').slice(1, 3).join('\n').replace(/^\/\/ /gm, '')); process.exit(0); }
 const opt = name => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : undefined; };
 const flag = name => { const i = args.indexOf(name); return i >= 0 ? (args.splice(i, 1), true) : false; };
 const chipArg = opt('--chip');
@@ -15,6 +16,8 @@ if (chipArg && !CHIPS[chipArg]) { console.error(`unknown chip "${chipArg}" (use 
 const targets = args.length ? args : ['.'];
 
 let input;
+const missing = targets.find(t => { try { statSync(t); return false; } catch { return true; } });
+if (missing) { console.error(`siliconlint: no such file or directory: ${missing}`); process.exit(2); }
 if (targets.length === 1 && statSync(targets[0]).isDirectory()) {
   input = loadProject(targets[0], { chip: chipArg });
   if (input.error) { console.error(`siliconlint: ${input.error}. Pass --chip.`); process.exit(2); }

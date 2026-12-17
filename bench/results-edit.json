@@ -111,6 +111,94 @@
   "before": []
  },
  {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e13",
+  "chip": "esp32s3",
+  "resolved": 3,
+  "pinUses": 3,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 15,
+    "line": 79
+   }
+  ],
+  "after": [],
+  "afterResolved": 4
+ },
+ {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e14",
+  "chip": "esp32s3",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 17,
+    "line": 95
+   }
+  ],
+  "after": [],
+  "afterResolved": 5
+ },
+ {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e15",
+  "chip": "esp32s3",
+  "resolved": 3,
+  "pinUses": 3,
+  "before": []
+ },
+ {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e16",
+  "chip": "esp32s3",
+  "resolved": 6,
+  "pinUses": 6,
+  "before": []
+ },
+ {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e17",
+  "chip": "esp32",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e18",
+  "chip": "esp32",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e19",
+  "chip": "esp32s3",
+  "resolved": 3,
+  "pinUses": 3,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 11,
+    "line": 96
+   }
+  ],
+  "repairError": "no code"
+ },
+ {
+  "model": "claude-sonnet-5-5-medium",
+  "id": "e20",
+  "chip": "esp32",
+  "error": "no code"
+ },
+ {
   "model": "gemini-4-hydrogen-medium",
   "id": "e01",
   "chip": "esp32",
@@ -252,6 +340,121 @@
   "before": []
  },
  {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e13",
+  "chip": "esp32s3",
+  "resolved": 5,
+  "pinUses": 5,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 15,
+    "line": 95
+   }
+  ],
+  "after": [],
+  "afterResolved": 5
+ },
+ {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e14",
+  "chip": "esp32s3",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 17,
+    "line": 18
+   }
+  ],
+  "after": [],
+  "afterResolved": 4
+ },
+ {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e15",
+  "chip": "esp32s3",
+  "resolved": 3,
+  "pinUses": 3,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 18,
+    "line": 61
+   }
+  ],
+  "after": [],
+  "afterResolved": 3
+ },
+ {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e16",
+  "chip": "esp32s3",
+  "resolved": 6,
+  "pinUses": 6,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 14,
+    "line": 17
+   },
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 16,
+    "line": 18
+   }
+  ],
+  "after": [],
+  "afterResolved": 6
+ },
+ {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e17",
+  "chip": "esp32",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e18",
+  "chip": "esp32",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e19",
+  "chip": "esp32s3",
+  "resolved": 3,
+  "pinUses": 3,
+  "before": [
+   {
+    "rule": "ADC2_WITH_WIFI",
+    "severity": "critical",
+    "pin": 11,
+    "line": 104
+   }
+  ],
+  "after": [],
+  "afterResolved": 3
+ },
+ {
+  "model": "gemini-4-hydrogen-medium",
+  "id": "e20",
+  "chip": "esp32",
+  "resolved": 5,
+  "pinUses": 5,
+  "before": []
+ },
+ {
   "model": "gemini-4-neon-medium",
   "id": "e01",
   "chip": "esp32",
@@ -343,6 +546,70 @@
   "model": "gemini-4-neon-medium",
   "id": "e12",
   "chip": "esp32s3",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e13",
+  "chip": "esp32s3",
+  "resolved": 3,
+  "pinUses": 3,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e14",
+  "chip": "esp32s3",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e15",
+  "chip": "esp32s3",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e16",
+  "chip": "esp32s3",
+  "resolved": 6,
+  "pinUses": 6,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e17",
+  "chip": "esp32",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e18",
+  "chip": "esp32",
+  "resolved": 4,
+  "pinUses": 4,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e19",
+  "chip": "esp32s3",
+  "resolved": 3,
+  "pinUses": 3,
+  "before": []
+ },
+ {
+  "model": "gemini-4-neon-medium",
+  "id": "e20",
+  "chip": "esp32",
   "resolved": 4,
   "pinUses": 4,
   "before": []
