@@ -1,0 +1,21 @@
+# Notes (facts for the write-up; every number here was measured)
+
+## GitHub corpus
+- Candidates: 2,115 PlatformIO repos from GitHub code search (`"board = <x>" filename:platformio.ini`, 14 board ids, 2 pages each, forks skipped). Code search ranks by "best match", so this is not a uniform sample of all ESP32 projects.
+- Seeded shuffle (seed 2612). Sample A = first 600 (dev set). Sample B = next 600 (held-out).
+- A: 600 cloned, 384 audited, 216 skipped (215: platformio.ini names boards of more than one chip family or an unsupported one; 1: no sources).
+- Audit scope: the project's own sources. lib/, vendor/, third_party/, external/, managed_components/, test/, examples/ are skipped (decided on A, see below).
+
+## Dev set A: tuning history
+- v1 engine on A: 30 critical findings (per repo, rule, pin). Hand review: 13 real, 17 false.
+  - 12 from one repo's vendored multi-board SDK (code for an S3 board inside a C3 project) → skip vendored dirs.
+  - 1 from an AVR VGA driver inside lib/ → same fix.
+  - 2 `tone(800, 20)` / `tone(freq)` member functions read as tone(pin) → numbers > 63 are not pins.
+  - 1 `randomSeed(analogRead(0))` → info, not critical (reading a floating pin for noise is intended).
+  - 1 deliberate flash WP-pin handling before deep sleep (`GPIO_SPIWP`) → info when the name says flash.
+- v2 engine on A: 13 critical findings in 8 repos, all 13 real (see corpus/labels.json, set "dev"). This is tuned on A, so it is NOT a precision estimate.
+- Engine frozen at commit db92aa9 before looking at B; later changes (arrays, helper params, SPI CS) came from the LLM benchmark code, not from B.
+
+## LLM benchmark
+- Write-from-scratch prompts (bench/prompts.json, 40 tasks): Gemini 4 Neon medium had 0 critical findings in its first 29 sketches. Models choose ADC1 pins and avoid straps when asked to pick pins.
+- Added edit tasks (bench/edit-tasks.json, 12): add Wi-Fi to a working analog sketch (pins valid without Wi-Fi), and port a classic ESP32 sketch to S3/C3 ("I will rewire to whatever pins you choose"). Base sketches lint clean on their original chip.

@@ -1,0 +1,98 @@
+[
+ {
+  "id": "e01",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "This sketch works on my bench. Add Wi-Fi and publish the readings to my MQTT broker every 30 seconds.",
+  "code": "#define SOIL_PIN 26\n#define PUMP_PIN 18\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(PUMP_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int soil = analogRead(SOIL_PIN);\n  Serial.println(soil);\n  digitalWrite(PUMP_PIN, soil > 2600 ? HIGH : LOW);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e02",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "This works fine. Please add a small web server so I can see the battery voltage and temperature from my phone over Wi-Fi.",
+  "code": "const int BATTERY_PIN = 27;   // 100k/33k divider\nconst int NTC_PIN = 14;       // 10k NTC + 10k resistor\n\nfloat readBattery() {\n  return analogReadMilliVolts(BATTERY_PIN) * (133.0 / 33.0) / 1000.0;\n}\n\nfloat readTemp() {\n  int raw = analogRead(NTC_PIN);\n  float r = 10000.0 * raw / (4095.0 - raw);\n  return 1.0 / (log(r / 10000.0) / 3950.0 + 1.0 / 298.15) - 273.15;\n}\n\nvoid setup() { Serial.begin(115200); }\n\nvoid loop() {\n  Serial.printf(\"%.2f V  %.1f C\\n\", readBattery(), readTemp());\n  delay(1000);\n}\n"
+ },
+ {
+  "id": "e03",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "Can you make this send a Telegram message over Wi-Fi when the gas level goes above the threshold?",
+  "code": "#define MQ2_PIN     4\n#define BUZZER_PIN  23\n#define THRESHOLD   1800\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(BUZZER_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int gas = analogRead(MQ2_PIN);\n  Serial.println(gas);\n  digitalWrite(BUZZER_PIN, gas > THRESHOLD);\n  delay(500);\n}\n"
+ },
+ {
+  "id": "e04",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "I want to log these readings to ThingSpeak over Wi-Fi every minute. Please extend the sketch.",
+  "code": "const uint8_t LDR_PIN = 13;\nconst uint8_t RAIN_PIN = 25;\nconst uint8_t LED_PIN = 19;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_PIN, OUTPUT);\n}\n\nvoid loop() {\n  int light = analogRead(LDR_PIN);\n  int rain = analogRead(RAIN_PIN);\n  digitalWrite(LED_PIN, rain < 1500);\n  Serial.printf(\"light=%d rain=%d\\n\", light, rain);\n  delay(5000);\n}\n"
+ },
+ {
+  "id": "e05",
+  "kind": "add-wifi",
+  "chip": "esp32",
+  "board": "ESP32 DevKit V1 (ESP32-WROOM-32)",
+  "ask": "Add Home Assistant support over MQTT on Wi-Fi so I can see the current draw and switch the relay remotely.",
+  "code": "#define ACS712_PIN 15\n#define RELAY_PIN  21\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(RELAY_PIN, OUTPUT);\n}\n\nfloat amps() {\n  int raw = analogRead(ACS712_PIN);\n  return (raw * 3.3 / 4095.0 - 1.65) / 0.185;\n}\n\nvoid loop() {\n  Serial.println(amps());\n  delay(1000);\n}\n"
+ },
+ {
+  "id": "e06",
+  "kind": "add-wifi",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "This works. Please add Wi-Fi and push the moisture values to my InfluxDB server every 5 minutes.",
+  "code": "const int SOIL_A = 12;\nconst int SOIL_B = 13;\nconst int VALVE = 5;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(VALVE, OUTPUT);\n}\n\nvoid loop() {\n  int a = analogRead(SOIL_A);\n  int b = analogRead(SOIL_B);\n  digitalWrite(VALVE, (a + b) / 2 > 2500);\n  Serial.printf(\"%d %d\\n\", a, b);\n  delay(3000);\n}\n"
+ },
+ {
+  "id": "e07",
+  "kind": "port",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "This sketch runs on an ESP32 DevKit V1. Port it to the ESP32-S3-DevKitC-1. I will rewire to whatever pins you choose.",
+  "code": "#include <Wire.h>\n#define RELAY_1 23\n#define RELAY_2 18\n#define BUTTON  35\n#define POT     34\n\nvoid setup() {\n  Wire.begin(21, 22);\n  pinMode(RELAY_1, OUTPUT);\n  pinMode(RELAY_2, OUTPUT);\n  pinMode(BUTTON, INPUT);\n}\n\nvoid loop() {\n  int level = analogRead(POT);\n  digitalWrite(RELAY_1, level > 2000);\n  digitalWrite(RELAY_2, digitalRead(BUTTON) == LOW);\n  delay(50);\n}\n"
+ },
+ {
+  "id": "e08",
+  "kind": "port",
+  "chip": "esp32c3",
+  "board": "ESP32-C3-DevKitM-1",
+  "ask": "This runs on a classic ESP32 DevKit. Port it to the ESP32-C3-DevKitM-1. I will rewire to whatever pins you choose.",
+  "code": "#include <WiFi.h>\nconst int LDR = 34;\nconst int LED_R = 25;\nconst int LED_G = 26;\nconst int PIR = 27;\n\nvoid setup() {\n  Serial.begin(115200);\n  pinMode(LED_R, OUTPUT);\n  pinMode(LED_G, OUTPUT);\n  pinMode(PIR, INPUT);\n  WiFi.begin(\"ssid\", \"pass\");\n}\n\nvoid loop() {\n  bool dark = analogRead(LDR) < 1200;\n  bool motion = digitalRead(PIR);\n  digitalWrite(LED_R, dark && motion);\n  digitalWrite(LED_G, !motion);\n  delay(100);\n}\n"
+ },
+ {
+  "id": "e09",
+  "kind": "port",
+  "chip": "esp32c3",
+  "board": "ESP32-C3-DevKitM-1",
+  "ask": "Please port this ESP32 sketch to an ESP32-C3-DevKitM-1. I will rewire to whatever pins you choose.",
+  "code": "#include <OneWire.h>\n#include <DallasTemperature.h>\n#define ONE_WIRE_PIN 32\n#define FAN_PIN      33\n#define HEATER_PIN   19\n\nOneWire oneWire(ONE_WIRE_PIN);\nDallasTemperature sensors(&oneWire);\n\nvoid setup() {\n  pinMode(FAN_PIN, OUTPUT);\n  pinMode(HEATER_PIN, OUTPUT);\n  sensors.begin();\n}\n\nvoid loop() {\n  sensors.requestTemperatures();\n  float t = sensors.getTempCByIndex(0);\n  digitalWrite(HEATER_PIN, t < 20.0);\n  digitalWrite(FAN_PIN, t > 26.0);\n  delay(2000);\n}\n"
+ },
+ {
+  "id": "e10",
+  "kind": "port",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1 (N8R8)",
+  "ask": "Port this to my ESP32-S3-DevKitC-1 N8R8 board. I will rewire to whatever pins you choose.",
+  "code": "#include <Adafruit_NeoPixel.h>\n#define STRIP_PIN 27\n#define MIC_PIN   36\n#define MODE_BTN  39\n\nAdafruit_NeoPixel strip(24, STRIP_PIN, NEO_GRB + NEO_KHZ800);\n\nvoid setup() {\n  strip.begin();\n  pinMode(MODE_BTN, INPUT);\n}\n\nvoid loop() {\n  int level = analogRead(MIC_PIN);\n  int lit = map(level, 0, 4095, 0, 24);\n  for (int i = 0; i < 24; i++) strip.setPixelColor(i, i < lit ? 0x00FF40 : 0);\n  strip.show();\n  delay(20);\n}\n"
+ },
+ {
+  "id": "e11",
+  "kind": "port",
+  "chip": "esp32c3",
+  "board": "ESP32-C3-DevKitM-1",
+  "ask": "Port this ESP32 data logger to an ESP32-C3-DevKitM-1. I will rewire to whatever pins you choose.",
+  "code": "#include <SPI.h>\n#include <SD.h>\n#define SD_CS    5\n#define SD_SCK   18\n#define SD_MISO  19\n#define SD_MOSI  23\n#define SENSOR   35\n\nvoid setup() {\n  SPI.begin(SD_SCK, SD_MISO, SD_MOSI, SD_CS);\n  SD.begin(SD_CS);\n}\n\nvoid loop() {\n  File f = SD.open(\"/log.csv\", FILE_APPEND);\n  f.println(analogRead(SENSOR));\n  f.close();\n  delay(1000);\n}\n"
+ },
+ {
+  "id": "e12",
+  "kind": "port",
+  "chip": "esp32s3",
+  "board": "ESP32-S3-DevKitC-1",
+  "ask": "Port this to an ESP32-S3-DevKitC-1 and keep the Wi-Fi part. I will rewire to whatever pins you choose.",
+  "code": "#include <WiFi.h>\n#include <WebServer.h>\nconst int SERVO_PIN = 13;\nconst int JOY_X = 32;\nconst int JOY_Y = 33;\nWebServer server(80);\n\nvoid setup() {\n  WiFi.begin(\"ssid\", \"pass\");\n  ledcAttach(SERVO_PIN, 50, 16);\n  server.on(\"/\", [] { server.send(200, \"text/plain\", String(analogRead(JOY_X)) + \",\" + analogRead(JOY_Y)); });\n  server.begin();\n}\n\nvoid loop() {\n  server.handleClient();\n  int x = analogRead(JOY_X);\n  ledcWrite(SERVO_PIN, map(x, 0, 4095, 1638, 8192));\n}\n"
+ }
+]

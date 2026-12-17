@@ -1,0 +1,314 @@
+[
+ {
+  "set": "dev",
+  "repo": "alexdmejias/eink-SAT-words",
+  "rule": "INPUT_ONLY_DRIVEN",
+  "pin": 35,
+  "verdict": "TP",
+  "note": "EPD_DIN=35 passed as SPI MOSI to hspi.begin on a LOLIN32 Lite (ESP32): GPIO35 cannot drive."
+ },
+ {
+  "set": "dev",
+  "repo": "alexdmejias/eink-SAT-words",
+  "rule": "INPUT_ONLY_DRIVEN",
+  "pin": 36,
+  "verdict": "TP",
+  "note": "EPD_CLK=36 as SPI SCK: input-only pin."
+ },
+ {
+  "set": "dev",
+  "repo": "alexdmejias/eink-SAT-words",
+  "rule": "INPUT_ONLY_DRIVEN",
+  "pin": 37,
+  "verdict": "TP",
+  "note": "EPD_CS=37 as SPI SS: input-only pin."
+ },
+ {
+  "set": "dev",
+  "repo": "dianventer/OpenAmpMeter",
+  "rule": "FLASH_PIN",
+  "pin": 12,
+  "verdict": "TP",
+  "note": "BUTTON_PIN=GPIO_NUM_12 on ESP32-C3-DevKitM-1; GPIO12-17 are the SPI flash lines."
+ },
+ {
+  "set": "dev",
+  "repo": "flash62au/WiTcontroller",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 41,
+  "verdict": "TP",
+  "note": "Default GUEST_MODE_PIN_1=41 in static.h; ESP32 has no GPIO41. Dormant: guest mode is off by default."
+ },
+ {
+  "set": "dev",
+  "repo": "flash62au/WiTcontroller",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 42,
+  "verdict": "TP",
+  "note": "Default GUEST_MODE_PIN_2=42; ESP32 has no GPIO42. Dormant by default."
+ },
+ {
+  "set": "dev",
+  "repo": "JoanGallardo99/JoanGallardo_PD",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 23,
+  "verdict": "TP",
+  "note": "LED on GPIO23 with board = esp32-s3-devkitm-1; the S3 has no GPIO22-25."
+ },
+ {
+  "set": "dev",
+  "repo": "koosoli/AirCom",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 25,
+  "verdict": "TP",
+  "note": "I2S LRC on GPIO25, board esp32-s3-devkitc-1: no such GPIO on the S3."
+ },
+ {
+  "set": "dev",
+  "repo": "koosoli/AirCom",
+  "rule": "FLASH_PIN",
+  "pin": 26,
+  "verdict": "TP",
+  "note": "I2S BCLK on GPIO26: S3 SPI flash line."
+ },
+ {
+  "set": "dev",
+  "repo": "koosoli/AirCom",
+  "rule": "FLASH_PIN",
+  "pin": 32,
+  "verdict": "TP",
+  "note": "I2S DOUT on GPIO32: S3 SPI flash line."
+ },
+ {
+  "set": "dev",
+  "repo": "MakeOpenStuff/hestia32",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 24,
+  "verdict": "TP",
+  "note": "RELAY_GPIO_5=24 on nodemcu-32s (ESP32): GPIO24 does not exist."
+ },
+ {
+  "set": "dev",
+  "repo": "mattogodoy/open-rally-computer",
+  "rule": "ADC2_WITH_WIFI",
+  "pin": 15,
+  "verdict": "TP",
+  "note": "Thermistor read on GPIO15 (ADC2); WiFi.begin in ota.cpp. Conflict while the OTA Wi-Fi mode runs."
+ },
+ {
+  "set": "dev",
+  "repo": "openUC2/UC2-GIT",
+  "rule": "FLASH_PIN",
+  "pin": 11,
+  "verdict": "TP",
+  "note": "#define LED_BUILTIN 11 then pinMode(LED_BUILTIN, OUTPUT) on esp32dev: GPIO11 is a flash line."
+ },
+ {
+  "set": "dev",
+  "repo": "CircuitSetup/Time-Circuits-Display",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 50,
+  "verdict": "FP",
+  "note": "ENTER_DEBOUNCE=50 reached pinMode through a begin() parameter match: begin() of another class. Engine bug."
+ },
+ {
+  "set": "dev",
+  "repo": "koosoli/AirCom",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 23,
+  "verdict": "TP",
+  "note": "PIN_BUTTON_BACK=23 in button_pins[] on esp32-s3-devkitc-1: no GPIO23 on the S3."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "AFS-pt/PROMETHEUS-1",
+  "rule": "FLASH_PIN",
+  "pin": 6,
+  "verdict": "TP",
+  "note": "#define pinp 6, pinMode(pinp, INPUT) and pulseIn on upesy_wroom: GPIO6 is the flash clock."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "DanielMorera23/P5",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 22,
+  "verdict": "TP",
+  "note": "Wire.begin(21, 22) with board esp32-s3-devkitm-1: no GPIO22 on the S3."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "druckgott/bambulab_ams_diy_esp32",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 40,
+  "verdict": "TP",
+  "note": "ADC1_CH4_PIN 40 in pins.h on esp32dev: GPIO40 does not exist (ADC1_CH4 is GPIO32). Code path currently simulated."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ericmassol/BEI_N7_2024_2025",
+  "rule": "FLASH_PIN",
+  "pin": 6,
+  "verdict": "TP",
+  "note": "PIN_LED_ARMENT 6, pinMode OUTPUT on lolin32_lite: flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ericmassol/BEI_N7_2024_2025",
+  "rule": "FLASH_PIN",
+  "pin": 8,
+  "verdict": "TP",
+  "note": "PIN_LED_OPERATEUR 8: flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ericmassol/BEI_N7_2024_2025",
+  "rule": "FLASH_PIN",
+  "pin": 7,
+  "verdict": "FP",
+  "note": "Only in old_main.cpp, a stale copy that also defines setup()/loop(); cannot be in the same build as main.cpp."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ESP6109/ESP32Toy",
+  "rule": "FLASH_PIN",
+  "pin": 8,
+  "verdict": "TP",
+  "note": "#define LED 8 used in GPS.cpp on nodemcu-32s: flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ESP6109/ESP32Toy",
+  "rule": "FLASH_PIN",
+  "pin": 9,
+  "verdict": "TP",
+  "note": "#define BUTTON 9 read in BuSw.cpp: flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ESP6109/ESP32Toy",
+  "rule": "FLASH_PIN",
+  "pin": 10,
+  "verdict": "TP",
+  "note": "#define BGL 10 analogWrite in Backlight.cpp: flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ESP6109/ESP32Toy",
+  "rule": "ADC2_WITH_WIFI",
+  "pin": 14,
+  "verdict": "FP",
+  "note": "Only in main(Pre-Segmentation).cpp, a stale copy that also defines setup()/loop()."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ESP6109/ESP32Toy",
+  "rule": "ADC2_WITH_WIFI",
+  "pin": 26,
+  "verdict": "FP",
+  "note": "Same stale file."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "jozala/ESP32_W5500_MQTT",
+  "rule": "FLASH_PIN",
+  "pin": 11,
+  "verdict": "TP",
+  "note": "ETHERNET_RESET_PIN 11 (MasterConfig.h) passed to ethernetWizReset() \u2192 pinMode OUTPUT on esp32doit-devkit-v1: flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ManaStuDent/esp32_weather",
+  "rule": "FLASH_PIN",
+  "pin": 12,
+  "verdict": "TP",
+  "note": "pinMode(12, OUTPUT) on esp32-c3-devkitm-1: SPI flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "ManaStuDent/esp32_weather",
+  "rule": "FLASH_PIN",
+  "pin": 13,
+  "verdict": "TP",
+  "note": "pinMode(13, OUTPUT) on esp32-c3-devkitm-1: SPI flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "mortara/ESP32radio",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 22,
+  "verdict": "TP",
+  "note": "I2C_1.begin(21, 22) on lolin_s3: no GPIO22 on the S3."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "mortara/ESP32radio",
+  "rule": "FLASH_PIN",
+  "pin": 32,
+  "verdict": "TP",
+  "note": "I2C_2.begin(33, 32) on lolin_s3: GPIO32 is an S3 flash line."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "smart-life-tech/meater",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 28,
+  "verdict": "TP",
+  "note": "OVEN_DOOR_PIN = 28 with INPUT_PULLUP on esp32dev: GPIO28 does not exist."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "SqrtMz/z-scan-microcontroller",
+  "rule": "INPUT_ONLY_DRIVEN",
+  "pin": 34,
+  "verdict": "TP",
+  "note": "ENAN_PIN 34 pinMode OUTPUT on nodemcu-32s: input-only."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "SqrtMz/z-scan-microcontroller",
+  "rule": "INPUT_ONLY_DRIVEN",
+  "pin": 35,
+  "verdict": "TP",
+  "note": "ENAP_PIN 35 pinMode OUTPUT: input-only."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "4wheeljive/FlowFields",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 22,
+  "verdict": "FP",
+  "note": "PIN7 defined only inside #ifdef P4_64x48_12PIN (an ESP32-P4 board config), not built for the XIAO S3."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "4wheeljive/FlowFields",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 23,
+  "verdict": "FP",
+  "note": "Same #ifdef block."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "4wheeljive/FlowFields",
+  "rule": "FLASH_PIN",
+  "pin": 26,
+  "verdict": "FP",
+  "note": "Same #ifdef block."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "4wheeljive/FlowFields",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 49,
+  "verdict": "FP",
+  "note": "Same #ifdef block."
+ },
+ {
+  "set": "heldout-b",
+  "repo": "4wheeljive/FlowFields",
+  "rule": "NO_SUCH_GPIO",
+  "pin": 50,
+  "verdict": "FP",
+  "note": "Same #ifdef block."
+ }
+]

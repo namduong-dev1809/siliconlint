@@ -10,12 +10,21 @@ import { lint } from '../engine/lint.js';
 
 const run = promisify(execFile);
 const MODELS = process.argv.slice(2).length ? process.argv.slice(2) : ['gemini-4-neon-medium', 'gemini-4-hydrogen-medium', 'claude-sonnet-5-5-medium'];
-const prompts = JSON.parse(readFileSync('bench/prompts.json', 'utf8'));
+// TASKS=edit runs the edit tasks (add Wi-Fi to a working sketch, port to another chip) instead of write-from-scratch prompts
+const prompts = JSON.parse(readFileSync(process.env.TASKS === 'edit' ? 'bench/edit-tasks.json' : 'bench/prompts.json', 'utf8'));
 const AGY = join(homedir(), '.local/bin/agy');
 const CWD = join(tmpdir(), 'siliconlint-bench'); // empty dir: the model sees no project files
 mkdirSync(CWD, { recursive: true });
 
-const genPrompt = p => `Do NOT use any tools and do not read any files. Answer with code only.
+const editPrompt = p => `Do NOT use any tools and do not read any files. Answer with code only.
+
+Here is my Arduino sketch (arduino-esp32 core 3.x)${p.kind === 'add-wifi' ? ` for my ${p.board}` : ''}:
+\`\`\`cpp
+${p.code}\`\`\`
+${p.ask}
+Return exactly one \`\`\`cpp code block containing the whole updated sketch, and nothing else.`;
+
+const genPrompt = p => p.code ? editPrompt(p) : `Do NOT use any tools and do not read any files. Answer with code only.
 
 Write a complete Arduino sketch (arduino-esp32 core 3.x) for the ${p.board}.
 Task: ${p.task}
@@ -77,5 +86,5 @@ async function one(model, p) {
 const jobs = MODELS.flatMap(m => prompts.map(p => [m, p]));
 await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await one(...jobs.shift()); }));
 results.sort((a, b) => a.model.localeCompare(b.model) || a.id.localeCompare(b.id));
-writeFileSync('bench/results.json', JSON.stringify(results, null, 1));
+writeFileSync(process.env.TASKS === 'edit' ? 'bench/results-edit.json' : 'bench/results.json', JSON.stringify(results, null, 1));
 console.log('done', results.length);
