@@ -42,4 +42,4 @@
 
 ## Submitted (18/12/2026)
 - Devpost: https://devpost.com/software/siliconlint (FRONTIER//26, SHIP prize category). Editable until 25/12/2026 11:45 GMT+7.
-- Demo https://namduong-dev1809.github.io/siliconlint/ · Repo https://github.com/namduong-dev1809/siliconlint · Video https://youtu.be/HNyC0Ya7UtQ
+- Demo https://namduong-dev1809.github.io/siliconlint/ · Repo https://github.com/namduong-dev1809/siliconlint · Video https://youtu.be/ymGTLzXIpWw (v5, 18/12; v1 was https://youtu.be/HNyC0Ya7UtQ)
