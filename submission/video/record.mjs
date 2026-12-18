@@ -17,7 +17,8 @@ const chrome = spawn('google-chrome', ['--ozone-platform=x11', '--kiosk', '--hid
   `--remote-debugging-port=${PORT}`, '--user-data-dir=/tmp/claude-1000/s/883265340515/scratchpad/kiosk', '--no-first-run',
   '--no-default-browser-check', '--disable-infobars', '--hide-crash-restore-bubble', '--password-store=basic',
   '--disable-features=Translate', 'about:blank'], { stdio: 'ignore', env: { ...Object.fromEntries(Object.entries(process.env).filter(([k]) => k !== 'WAYLAND_DISPLAY')), DISPLAY } });
-const stop = () => { chrome.kill(); xvfb.kill(); };
+let ff = null;
+const stop = () => { ff?.kill(); chrome.kill(); xvfb.kill(); };
 process.on('exit', stop);
 
 let targets;
@@ -180,7 +181,7 @@ for (const [n, scene] of Object.entries(SCENES)) {
   await scene.setup();
   await moveTo(W / 2 / DSF + 200, H / 2 / DSF + 150, 50);
   events = [];
-  const ff = spawn('ffmpeg', ['-hide_banner', '-y', '-f', 'x11grab', '-draw_mouse', '0', '-video_size', `${W}x${H}`, '-framerate', '30',
+  ff = spawn('ffmpeg', ['-hide_banner', '-y', '-f', 'x11grab', '-draw_mouse', '0', '-video_size', `${W}x${H}`, '-framerate', '30',
     '-i', DISPLAY, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', `${REC}scene-${n}.mp4`],
   { stdio: ['pipe', 'ignore', 'pipe'] });
   let log = '';

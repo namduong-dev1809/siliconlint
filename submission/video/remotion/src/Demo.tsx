@@ -72,14 +72,16 @@ const Cursor: React.FC<{ events: Ev[]; t: number; v: ReturnType<typeof view> }> 
   );
 };
 
-// 2-4 word chunks, split at punctuation in the narration.
+// 2-4 word chunks. WordBoundary text has no punctuation, so a pause before the next word marks a sentence or clause end.
 const chunks = (words: Word[]) => {
   const out: Word[][] = [];
   let cur: Word[] = [];
-  for (const w of words) {
+  words.forEach((w, i) => {
     cur.push(w);
-    if (cur.length >= 4 || (cur.length >= 2 && /[.,:;?!]$/.test(w.w))) { out.push(cur); cur = []; }
-  }
+    const next = words[i + 1];
+    const pause = next ? next.t - (w.t + w.d) > 0.12 : true;
+    if (cur.length >= 4 || pause) { out.push(cur); cur = []; }
+  });
   if (cur.length) out.push(cur);
   return out;
 };
@@ -90,7 +92,7 @@ const Caption: React.FC<{ words: Word[]; t: number }> = ({ words, t }) => {
   return (
     <div style={{ position: "absolute", bottom: 70, width: "100%", textAlign: "center" }}>
       <span style={{ fontFamily, fontWeight: 800, fontSize: 54, color: "#fff", background: "rgba(17,17,17,.82)", padding: "10px 26px", borderRadius: 14 }}>
-        {c.map((w) => w.w).join(" ").replace(/[,;:]$/, "")}
+        {c.map((w) => w.w).join(" ")}
       </span>
     </div>
   );
