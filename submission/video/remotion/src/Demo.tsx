@@ -2,7 +2,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { Arrow, Cells, Chip, Count, Dots, Foot, Node, Terminal, Title } from "./graphics";
-import { Box, C, Caption, FPS, LiveStage, PartCtx, PartData, Pill, Seg, VData, mono, prog, sans, serif, toScreen, useW, usePart } from "./kit";
+import { Box, C, Caption, FPS, LiveStage, PartCtx, PartData, Pill, Seg, VData, mono, prog, sans, serif, useW, usePart } from "./kit";
 
 export { FPS };
 export const OUTRO = 4.5;
@@ -14,29 +14,30 @@ const sevColor = (s: string) => (s === "critical" ? C.crit : C.warn);
 
 // ---------- 1 · overview: LIVE hook (code compiles, then the real check flags the pins), then the AI number ----------
 const P1: React.FC = () => {
-  const { t, part, data } = usePart();
+  const { part, data } = usePart();
   const w = useW();
   const f = data.demo.findings;
   const check = part.live!.clicks.find((c) => c.name === "check-run")!.t;
   const lineBoxes = (i: number, t0: number, t1: number): Box[] =>
     f[i].lines.filter((n) => part.live!.marks[`line${n}`]).map((n) => ({ rect: `line${n}`, t0, t1, color: sevColor(f[i].severity) }));
-  const card = (i: number, t0: number, t1: number): Box[] => [{ rect: `card${i}`, t0, t1, color: sevColor(f[i].severity), label: pinLabel(f[i].pin) }, ...lineBoxes(i, t0, t1)];
+  const card = (i: number, t0: number, t1: number): Box[] => [{ rect: `card${i}`, t0, t1, color: sevColor(f[i].severity), label: pinLabel(f[i].pin), labelIn: true }, ...lineBoxes(i, t0, t1)];
   const tEnd = w("AI-written") - 0.05;
-  const badge = toScreen(1358 + 418, 430);
   const wifi = data.bench.wifi;
   return (
     <>
       <Seg from={0} to={tEnd} fade={false}>
-        <LiveStage clip="live-1.mp4" boxes={[
+        <LiveStage clip="live-1.mp4" moves={[
+          { t: 0, rect: ["editor", "card0"], z: 1.38, yMin: 200 },
+          { t: w("relay") - 0.1, rect: ["line13", "line22", "card1"], z: 1.45, yMin: 200 },
+          { t: w("Read") - 0.1, rect: ["line20", "card0"], z: 1.45, yMin: 200 },
+          { t: w("compiler") - 0.1, rect: ["card0", "card2"], z: 1.3, yMin: 200 },
+        ]} pins={[{ x: 1776, y: 470, t0: 0.3, t1: check + 0.1, node: (
+          <div style={{ width: 560, textAlign: "center", padding: "14px 0", borderRadius: 16, border: `4px solid ${C.good}`, background: C.goodBg, color: C.good, fontFamily: sans, fontWeight: 800, fontSize: 44 }}>Compiles · 0 warnings</div>
+        ) }]} boxes={[
           ...card(1, w("relay") - 0.1, w("Read") - 0.1),
           ...card(0, w("Read") - 0.1, w("compiler") - 0.1),
           ...card(1, w("compiler") - 0.1, tEnd), ...card(0, w("compiler") - 0.1, tEnd), ...card(2, w("compiler") - 0.1, tEnd),
         ]} />
-        {t > 0.3 && t < check + 0.1 && (
-          <div style={{ position: "absolute", left: badge.x - 300, top: badge.y, width: 600, textAlign: "center", opacity: prog(t, 0.3, 0.4), padding: "14px 0", borderRadius: 16, border: `4px solid ${C.good}`, background: C.goodBg, color: C.good, fontFamily: sans, fontWeight: 800, fontSize: 44 }}>
-            Compiles · 0 warnings
-          </div>
-        )}
       </Seg>
       <Seg from={tEnd}>
         <Title text="AI-written code hits it too" t0={tEnd + 0.1} y={110} size={84} />
@@ -62,7 +63,7 @@ const P2: React.FC = () => {
   return (
     <>
       <Seg from={0} to={tB} fade={false}>
-        <LiveStage clip="live-2.mp4" boxes={[
+        <LiveStage clip="live-2.mp4" moves={[{ t: 0, rect: ["chip", "editor", "card0"], z: 1.3 }]} boxes={[
           { rect: "chip", t0: w("ESP32") - 0.1, t1: tB },
           { rect: "chip-s3", t0: w("S3"), t1: w("C3") - 0.1, label: names.esp32s3 },
           { rect: "chip-c3", t0: w("C3") - 0.1, t1: tB, label: names.esp32c3 },
@@ -95,10 +96,15 @@ const P3: React.FC = () => {
   const f = data.demo.findings;
   const m = part.live!.marks;
   const lines = (i: number, t0: number, t1: number): Box[] => f[i].lines.filter((n) => m[`line${n}`]).map((n) => ({ rect: `line${n}`, t0, t1, color: sevColor(f[i].severity) }));
-  const card = (i: number, t0: number, t1: number): Box[] => [{ rect: `card${i}`, t0, t1, color: sevColor(f[i].severity), label: pinLabel(f[i].pin) }, ...lines(i, t0, t1)];
-  const tIn = w("trace") - 0.6, tOut = w("Here") - 0.1;
+  const card = (i: number, t0: number, t1: number): Box[] => [{ rect: `card${i}`, t0, t1, color: sevColor(f[i].severity), label: pinLabel(f[i].pin), labelIn: true }, ...lines(i, t0, t1)];
+  const tOut = w("Here") - 0.1;
   return (
-    <LiveStage clip="live-3.mp4" moves={[{ t: tIn, mark: "card0" }, { t: tOut }]} boxes={[
+    <LiveStage clip="live-3.mp4" moves={[
+      { t: 0, rect: "card0", z: 1.8, yMin: 200 },
+      { t: tOut, rect: ["line20", "card0"], z: 1.45, yMin: 200 },
+      { t: w("relay") - 0.1, rect: ["line13", "line22", "card1"], z: 1.45, yMin: 200 },
+      { t: w("boot") - 0.2, rect: ["line14", "card2"], z: 1.45, yMin: 200 },
+    ]} boxes={[
       { rect: "trace0", t0: w("trace") - 0.1, t1: w("cites") - 0.1, label: "trace" },
       { rect: "src0", t0: w("cites") - 0.1, t1: tOut, label: "source" },
       ...card(0, w("ADC2") - 0.1, w("relay") - 0.1),
@@ -117,13 +123,17 @@ const P4: React.FC = () => {
   const lbl = (i: number) => `${pinLabel(mv[i].from)} → ${pinLabel(mv[i].to)}`;
   const all = mv.flatMap((_, i) => [`del${i}`, `add${i}`]);
   return (
-    <LiveStage clip="live-4.mp4" moves={[{ t: click("fix") + 0.9, mark: "fixcard" }, { t: click("apply") - 0.3 }]} boxes={[
-      { rect: "fixbtn", t0: 0.05, t1: click("fix") + 0.3 },
+    <LiveStage clip="live-4.mp4" moves={[
+      { t: 0, rect: ["fixbtn", "editor0", "card0"], z: 1.3 },
+      { t: part.live!.marks.fixcard.t - 0.2, rect: "fixcard" },
+      { t: part.live!.marks.verdict.t - 0.2, rect: ["editor", "verdict"], z: 1.38, yMin: 200 },
+    ]} boxes={[
+      { rect: "fixbtn", t0: 0.05, t1: part.live!.marks.fixcard.t - 0.2 },
       { rect: ["del1", "add1"], t0: w("ADC1") - 0.1, t1: w("output-capable") - 0.1, label: lbl(1) },
       { rect: ["del2", "add2"], t0: w("output-capable") - 0.1, t1: w("It") - 0.1, label: lbl(2) },
       { rect: all, t0: w("rewrites") - 0.1, t1: w("then") - 0.1, label: "rewritten" },
       { rect: "fixnote", t0: w("runs") - 0.1, t1: click("apply") - 0.1, label: "re-check" },
-      { rect: "verdict", t0: click("apply") + 0.7, t1: 99, color: C.good, label: "clean" },
+      { rect: "verdict", t0: part.live!.marks.verdict.t - 0.1, t1: 99, color: C.good, label: "clean", labelIn: true },
     ]} />
   );
 };
@@ -205,7 +215,8 @@ const P6: React.FC = () => {
   return (
     <>
       <Seg from={0} to={tB}>
-        <Count value={a.audited} t0={w("771") - 0.2} t1={w("771") + 1.0} x={260} y={250} size={360} label="public ESP32 projects from GitHub, audited" w={1500} />
+        <Title text="GitHub audit" t0={0} y={110} size={80} />
+        <Count value={a.audited} t0={w("771") - 0.3} t1={w("771") + 0.3} x={260} y={250} size={360} label="public ESP32 projects from GitHub, audited" w={1500} />
       </Seg>
       <Seg from={tB} to={tC}>
         <Node x={X(0)} y={y} w={nw} h={h} title="Sample A" sub="tune the rules" t0={tN[0]} />

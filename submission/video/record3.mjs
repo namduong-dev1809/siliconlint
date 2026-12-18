@@ -92,7 +92,7 @@ const SCENES = {
   2: {
     setup: async () => { await open('#/check'); await jump($('.toolbar'), 72); },
     run: async () => {
-      await mark('chip', $('#chip')); await mark('verdict', $('#verdict'));
+      await mark('chip', $('#chip')); await mark('verdict', $('#verdict')); await mark('editor', $('.editor')); await mark('card0', card(0));
       const pick = async (v, name) => { await js(`(()=>{const s=${$('#chip')};s.value='${v}';s.dispatchEvent(new Event('change'))})()`); await sleep(200); clicks.push({ t: now(), x: 0, y: 0, name }); await mark(name, $('#verdict')); };
       await at('S3', 0, 0.3); await pick('esp32s3', 'chip-s3');
       await at('C3', 0, 0.3); await pick('esp32c3', 'chip-c3');
@@ -116,8 +116,8 @@ const SCENES = {
   4: {
     setup: async () => { await open('#/check'); await jump($('.toolbar'), 72); },
     run: async () => {
-      await mark('fixbtn', $('#fix'));
-      await at('Auto-fix', 0, -0.1); await click('fix', $('#fix'));
+      await mark('fixbtn', $('#fix')); await mark('editor0', $('.editor')); await mark('card0', card(0));
+      await sleep(1350); await click('fix', $('#fix'));
       await sleep(300); await js(`document.getElementById('findings').style.display='none'`); await jump($('#fixout'), 76); await sleep(200);
       await mark('fixcard', `${$('#fixout')}.firstElementChild`);
       const n = await js(`document.querySelectorAll('#fixout .add').length`);

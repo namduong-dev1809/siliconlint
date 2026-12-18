@@ -1,0 +1,18 @@
+# Compile check: exact demo sketch (ui/app.js DEMO) as src/main.ino
+# PlatformIO espressif32@9.0.0, board esp32dev, framework arduino, adafruit/DHT sensor library, build_flags = -Wall -Wextra
+# warnings anywhere in the log: 0
+[env:esp32dev]
+platform = espressif32
+board = esp32dev
+framework = arduino
+lib_deps = adafruit/DHT sensor library, adafruit/Adafruit Unified Sensor
+build_flags = -Wall -Wextra
+----
+xtensa-esp32-elf-g++ -o "/tmp/claude-1000/s/373429925655/scratchpad/compile-check/src/main.ino.cpp" -x c++ -fpreprocessed -dD -E "/tmp/tmpqgl68m0m"
+xtensa-esp32-elf-g++ -o .pio/build/esp32dev/src/main.ino.cpp.o -c -Wno-frame-address -mlongcalls -fno-builtin-memcpy -fno-builtin-memset -fno-builtin-bzero -mdisable-hardware-atomics -mfix-esp32-psram-cache-issue -mfix-esp32-psram-cache-strategy=memw -fno-rtti -ffunction-sections -fdata-sections -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-error=dep
+xtensa-esp32-elf-g++ -o .pio/build/esp32dev/FrameworkArduino/main.cpp.o -c -Wno-frame-address -mlongcalls -fno-builtin-memcpy -fno-builtin-memset -fno-builtin-bzero -mdisable-hardware-atomics -mfix-esp32-psram-cache-issue -mfix-esp32-psram-cache-strategy=memw -fno-rtti -ffunction-sections -fdata-sections -Wno-error=unused-function -Wno-error=unused-variable -Wno-error=unused-but-set-variable -Wno-
+xtensa-esp32-elf-gcc-ar rc .pio/build/esp32dev/libFrameworkArduino.a .pio/build/esp32dev/FrameworkArduino/BTAddress.cpp.o .pio/build/esp32dev/FrameworkArduino/BTStatus.cpp.o .pio/build/esp32dev/FrameworkArduino/ColorFormat.c.o .pio/build/esp32dev/FrameworkArduino/Esp.cpp.o .pio/build/esp32dev/FrameworkArduino/FirmwareMSC.cpp.o .pio/build/esp32dev/FrameworkArduino/FunctionalInterrupt.cpp.o .pio/bui
+xtensa-esp32-elf-g++ -o .pio/build/esp32dev/firmware.elf -Wl,--wrap=esp_panic_handler -Wl,--wrap=esp_bt_mem_release -Wl,--wrap=esp_bt_controller_mem_release -Wl,--wrap=_Z21esp_matter_mem_callocjj -Wl,--wrap=_Z22esp_matter_mem_reallocPvj -Wl,--wrap=_Z19esp_matter_mem_freePv -Wl,--Map /tmp/claude-1000/s/373429925655/scratchpad/compile-check/.pio/build/esp32dev/firmware.map -Wno-frame-address -mlongc
+RAM:   [=         ]  14.9% (used 48728 bytes from 327680 bytes)
+Flash: [=======   ]  72.2% (used 946569 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 17.96 seconds =========================

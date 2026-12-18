@@ -10,7 +10,7 @@ const load = async (n: number): Promise<PartData> => {
   const lag = live?.lag ?? 0;
   const end = words[words.length - 1].t + words[words.length - 1].d;
   const shifted = words.map((w) => ({ ...w, t: w.t + lag }));
-  return { n, lag, words: shifted, live, frames: Math.ceil((end + lag + TAIL) * FPS) };
+  return { n, lag, words: shifted, live, frames: Math.ceil((end + lag + TAIL + (n === 5 ? 0.7 : 0)) * FPS) };
 };
 
 export const Root: React.FC = () => (

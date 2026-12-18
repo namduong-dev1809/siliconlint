@@ -88,37 +88,42 @@ export const Caption: React.FC = () => {
 // ---------- LIVE stage ----------
 export const SRC_W = 2560, SRC_H = 1344;
 const FX = 110, FY = 40, FW = 1700, FH = Math.round((SRC_H * FW) / SRC_W);
-const MOVE = 0.6, MAX_ZOOM = 1.8;
+const MAX_ZOOM = 1.8;
 type Cam = { x: number; y: number; z: number };
 const FULL: Cam = { x: 0, y: 0, z: 1 };
-export type CamMove = { t: number; mark?: string }; // mark = name of a recorded element rect: zoom to the whole element; no mark = back to full view
-
-const camFor = (rect: Rect): Cam => {
-  const [rx, ry, rw, rh] = rect;
-  const z = Math.max(1, Math.min(MAX_ZOOM, 0.9 * Math.min(SRC_W / rw, SRC_H / rh)));
-  const vw = SRC_W / z, vh = SRC_H / z;
-  return { z, x: Math.max(0, Math.min(SRC_W - vw, rx + rw / 2 - vw / 2)), y: Math.max(0, Math.min(SRC_H - vh, ry + rh / 2 - vh / 2)) };
+// Hard cuts between framings (no easing, no pans). rect = recorded element name(s); z = fixed zoom, else fit the element (max 1.8x).
+export type CamMove = { t: number; rect?: string | string[]; z?: number; yMin?: number };
+const unionR = (rs: Rect[]): Rect => {
+  const x0 = Math.min(...rs.map((r) => r[0])), y0 = Math.min(...rs.map((r) => r[1]));
+  const x1 = Math.max(...rs.map((r) => r[0] + r[2])), y1 = Math.max(...rs.map((r) => r[1] + r[3]));
+  return [x0, y0, x1 - x0, y1 - y0];
 };
-const mixCam = (a: Cam, b: Cam, p: number): Cam => ({ x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p, z: a.z + (b.z - a.z) * p });
+const camFor = (rect: Rect, zFixed?: number, yMin = 0): Cam => {
+  const [rx, ry, rw, rh] = rect;
+  const z = zFixed ?? Math.max(1, Math.min(MAX_ZOOM, 0.9 * Math.min(SRC_W / rw, SRC_H / rh)));
+  const vw = SRC_W / z, vh = SRC_H / z;
+  return { z, x: Math.max(0, Math.min(SRC_W - vw, rx + rw / 2 - vw / 2)), y: Math.max(yMin, Math.min(SRC_H - vh, ry + rh / 2 - vh / 2)) };
+};
 const camAt = (moves: CamMove[], live: LiveData, t: number): Cam => {
-  let from = FULL, to = FULL, start = -1e9;
+  let cur = FULL;
   for (const m of moves) {
     if (m.t > t) break;
-    from = mixCam(from, to, Easing.inOut(Easing.cubic)(clamp01((m.t - start) / MOVE)));
-    to = m.mark ? camFor(live.marks[m.mark].rect) : FULL;
-    start = m.t;
+    if (!m.rect) { cur = FULL; continue; }
+    const names = Array.isArray(m.rect) ? m.rect : [m.rect];
+    cur = camFor(unionR(names.map((k) => live.marks[k].rect)), m.z, m.yMin);
   }
-  return mixCam(from, to, Easing.inOut(Easing.cubic)(clamp01((t - start) / MOVE)));
+  return cur;
 };
 
-export type Box = { rect: string | Rect | string[]; t0: number; t1: number; color?: string; label?: string };
+export type Box = { rect: string | Rect | string[]; t0: number; t1: number; color?: string; label?: string; labelIn?: boolean };
 const union = (rs: Rect[]): Rect => {
   const x0 = Math.min(...rs.map((r) => r[0])), y0 = Math.min(...rs.map((r) => r[1]));
   const x1 = Math.max(...rs.map((r) => r[0] + r[2])), y1 = Math.max(...rs.map((r) => r[1] + r[3]));
   return [x0, y0, x1 - x0, y1 - y0];
 };
 
-export const LiveStage: React.FC<{ clip: string; moves?: CamMove[]; boxes?: Box[] }> = ({ clip, moves = [], boxes = [] }) => {
+export type Pin = { x: number; y: number; t0: number; t1: number; node: React.ReactNode }; // x,y = centre in clip px
+export const LiveStage: React.FC<{ clip: string; moves?: CamMove[]; boxes?: Box[]; pins?: Pin[] }> = ({ clip, moves = [], boxes = [], pins = [] }) => {
   const { t, part } = usePart();
   const live = part.live!;
   const cam = camAt(moves, live, t);
@@ -143,13 +148,16 @@ export const LiveStage: React.FC<{ clip: string; moves?: CamMove[]; boxes?: Box[
           return (
             <div key={i} style={{ position: "absolute", left: x, top: y, width: w, height: h, border: `5px solid ${col}`, borderRadius: 8, background: `${col}14`, opacity: o }}>
               {b.label && (
-                <span style={{ position: "absolute", right: 14, top: y < 40 ? h - 6 : -26, padding: "2px 14px", fontFamily: sans, fontWeight: 800, fontSize: 32, lineHeight: "40px", color: "#fff", background: col, borderRadius: 10, whiteSpace: "nowrap" }}>
+                <span style={{ position: "absolute", right: 14, top: b.labelIn ? 8 : y < 60 ? h + 6 : -58, padding: "2px 14px", fontFamily: sans, fontWeight: 800, fontSize: 32, lineHeight: "40px", color: "#fff", background: col, borderRadius: 10, whiteSpace: "nowrap" }}>
                   {b.label}
                 </span>
               )}
             </div>
           );
         })}
+        {pins.map((p, i) => t >= p.t0 && t < p.t1 && (
+          <div key={`p${i}`} style={{ position: "absolute", left: X(p.x), top: Y(p.y), transform: "translate(-50%,-50%)", opacity: prog(t, p.t0, 0.4) }}>{p.node}</div>
+        ))}
         {mv && (
           <>
             {click && <div style={{ position: "absolute", left: X(click.x) - 36 * cp - 8, top: Y(click.y) - 36 * cp - 8, width: 16 + 72 * cp, height: 16 + 72 * cp, borderRadius: "50%", border: `4px solid ${C.crit}`, opacity: 1 - cp }} />}

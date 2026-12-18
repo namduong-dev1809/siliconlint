@@ -5,9 +5,9 @@ import { C, clamp01, mono, prog, sans, serif, usePart } from "./kit";
 // Everything lives in the safe area y 70..900 (captions sit at 920..1000).
 export const Count: React.FC<{ value: number; t0: number; t1: number; of?: number; color?: string; size?: number; label: string; x: number; y: number; w?: number }> = ({ value, t0, t1, of, color = C.ink, size = 280, label, x, y, w = 900 }) => {
   const { t } = usePart();
-  const p = clamp01((t - t0) / (t1 - t0));
+  const p = clamp01((t - t0) / Math.min(0.6, t1 - t0)); // count-up never takes longer than 0.6 s
   const shown = Math.round(value * p);
-  const o = prog(t, t0 - 0.2, 0.3);
+  const o = 1; // label and 0 are on screen from the first frame
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, opacity: o }}>
       <div style={{ fontFamily: serif, fontWeight: 800, fontSize: size, lineHeight: 1, color, letterSpacing: -4 }}>
@@ -95,15 +95,15 @@ export const Dots: React.FC<{ n: number; on: number; x: number; y: number; t0: n
 
 // Real CLI output, typed on. `lines` come from the actual run (prep.mjs).
 export const Terminal: React.FC<{ cmd: string; lines: string[]; t0: number; tLines: number; x: number; y: number; w: number }> = ({ cmd, lines, t0, tLines, x, y, w }) => {
-  const { t } = usePart();
-  const typed = cmd.slice(0, Math.round(Math.max(0, Math.min(1, (t - t0) / 1.2)) * cmd.length));
-  const shown = Math.max(0, Math.min(lines.length, Math.floor((t - tLines) / 0.35) + 1));
-  const o = prog(t, t0 - 0.2, 0.3);
+  const typed = cmd; // whole command and output on screen from the first frame
+  const shown = lines.length;
+  const o = 1;
+  void t0; void tLines;
   const col = (l: string) => (/ critical /.test(l) ? "#ff8a7a" : / warning /.test(l) ? "#f0b45a" : "#ece6da");
   return (
     <div style={{ position: "absolute", left: x, top: y, width: w, opacity: o, background: C.ink, borderRadius: 16, padding: "26px 32px", fontFamily: mono, fontWeight: 500, fontSize: 30, color: "#ece6da", boxShadow: "0 10px 0 rgba(28,26,23,.12)" }}>
       <div><span style={{ color: "#8fd19e" }}>$ </span>{typed}</div>
-      {t >= tLines && lines.slice(0, shown).map((l, i) => (
+      {lines.slice(0, shown).map((l, i) => (
         <div key={i} style={{ color: col(l), whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", marginTop: 8 }}>{l}</div>
       ))}
     </div>
