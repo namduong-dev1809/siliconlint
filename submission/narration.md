@@ -1,9 +1,9 @@
-# Video narration (target under 3:00, voice en-US-AndrewNeural)
+# Video narration (target under 2:40, voice en-US-AndrewNeural)
 
 Numbers marked {like this} come from data/*.json and are filled in by build.py, so the script cannot drift from the site.
 
 ## 1 · overview
-An ESP32 sketch can compile with zero warnings and still never work. Put a relay on GPIO 34 and it never switches, because that pin has no output driver. Read a sensor on GPIO 26 and it works on your desk, until you turn on Wi-Fi. The compiler can't see any of this. The datasheet can.
+An ESP32 sketch can compile with zero warnings and still never work. Put a relay on GPIO 34 and it never switches, because that pin has no output driver. Read a sensor on GPIO 26 and it works on your desk, until you turn on Wi-Fi. The compiler can't see any of this. The datasheet can. AI-written code hits it too: {wifi_crit} of {wifi_n} answers that added Wi-Fi to a working sketch kept a pin that Wi-Fi breaks.
 
 ## 2 · check
 SiliconLint is a static checker for ESP32, S3 and C3 firmware. Paste a sketch and it follows every define, const, enum and build flag down to the real GPIO number, then checks each pin use against fourteen rules taken from Espressif's datasheets.
