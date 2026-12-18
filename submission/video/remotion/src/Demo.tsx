@@ -41,7 +41,7 @@ const P1: React.FC = () => {
       </Seg>
       <Seg from={tEnd}>
         <Title text="AI-written code hits it too" t0={tEnd + 0.1} y={110} size={84} />
-        <Count value={wifi.crit} of={wifi.n} t0={w("12") - 0.8} t1={w("12") + 0.3} x={150} y={300} size={300} color={C.crit} label="answers that added Wi-Fi to a working sketch kept a pin that Wi-Fi breaks" w={900} />
+        <Count value={wifi.crit} of={wifi.n} t0={tEnd + 0.1} x={150} y={300} size={300} color={C.crit} label="answers that added Wi-Fi to a working sketch kept a pin that Wi-Fi breaks" w={900} />
         <Cells n={wifi.n} red={wifi.crit} cols={7} cell={64} gap={12} x={1180} y={290} t0={tEnd + 0.4} dur={1.2} tr={w("12") - 0.3} />
       </Seg>
     </>
@@ -160,13 +160,13 @@ const P5: React.FC = () => {
       </Seg>
       <Seg from={t1} to={t2}>
         <Title text="Write from scratch" t0={t1 + 0.1} y={110} size={80} />
-        <Count value={b.scratch.crit} of={b.scratch.n} t0={w("0") - 0.7} t1={w("0") + 0.2} x={150} y={280} size={300} color={C.good} label="sketches with a critical pin bug" w={900} />
+        <Count value={b.scratch.crit} of={b.scratch.n} t0={t1 + 0.1} x={150} y={280} size={300} color={C.good} label="sketches with a critical pin bug" w={900} />
         <Cells n={b.scratch.n} red={b.scratch.crit} cols={16} cell={30} gap={8} x={1180} y={330} t0={t1 + 0.4} dur={1.6} tr={99} />
         <Foot2 t0={t1 + 0.6} />
       </Seg>
       <Seg from={t2} to={t3}>
         <Title text="Add Wi-Fi to a working sketch" t0={t2 + 0.1} y={110} size={80} />
-        <Count value={b.wifi.crit} of={b.wifi.n} t0={w("12") - 0.8} t1={w("12") + 0.3} x={150} y={280} size={300} color={C.crit} label="answers kept a pin that Wi-Fi breaks" w={900} />
+        <Count value={b.wifi.crit} of={b.wifi.n} t0={t2 + 0.1} x={150} y={280} size={300} color={C.crit} label="answers kept a pin that Wi-Fi breaks" w={900} />
         <Chip x={150} y={660} text="works on an ADC2 pin, until Wi-Fi" t0={w("already")} font={mono} size={32} color={C.crit} />
         <Cells n={b.wifi.n} red={b.wifi.crit} cols={7} cell={64} gap={12} x={1180} y={290} t0={t2 + 0.4} dur={1.2} tr={w("12") - 0.3} />
         <Foot2 t0={t2 + 0.6} />
@@ -182,7 +182,7 @@ const P5: React.FC = () => {
         <Node x={X(3)} y={y} w={nw} h={h} title="LLM repairs" sub="one round" t0={tN[3]} />
         {/* loop back: repaired code is checked again */}
         <LoopBack x1={X(3) + nw / 2} x2={X(1) + nw / 2} y1={y + h} y2={y + h + 70} t0={tBack} />
-        <Count value={b.wifi.fixed} of={b.wifi.tries} t0={w("11") - 0.8} t1={w("11") + 0.3} x={560} y={540} size={210} color={C.good} label="repaired clean after one round" w={900} />
+        <Count value={b.wifi.fixed} of={b.wifi.tries} t0={w("11") - 0.3} x={560} y={540} size={210} color={C.good} label="repaired clean after one round" w={900} />
       </Seg>
     </>
   );
@@ -216,7 +216,7 @@ const P6: React.FC = () => {
     <>
       <Seg from={0} to={tB}>
         <Title text="GitHub audit" t0={0} y={110} size={80} />
-        <Count value={a.audited} t0={w("771") - 0.3} t1={w("771") + 0.3} x={260} y={250} size={360} label="public ESP32 projects from GitHub, audited" w={1500} />
+        <Count value={a.audited} t0={0.1} x={260} y={250} size={360} label="public ESP32 projects from GitHub, audited" w={1500} />
       </Seg>
       <Seg from={tB} to={tC}>
         <Node x={X(0)} y={y} w={nw} h={h} title="Sample A" sub="tune the rules" t0={tN[0]} />
@@ -228,7 +228,7 @@ const P6: React.FC = () => {
         <Node x={X(3)} y={y} w={nw} h={h} title="Check by hand" sub="every critical finding" t0={tN[3]} accent={C.good} />
       </Seg>
       <Seg from={tC}>
-        <Count value={ho.realRepos} of={ho.flagged} t0={w("10") - 0.6} t1={w("10") + 0.4} x={130} y={150} size={300} color={C.good} label="flagged projects had a real bug" w={820} />
+        <Count value={ho.realRepos} of={ho.flagged} t0={tC + 0.1} x={130} y={150} size={300} color={C.good} label="flagged projects had a real bug" w={820} />
         <Dots n={ho.flagged} on={ho.realRepos} x={130} y={700} t0={w("10")} size={52} />
         {chips.map(([word, text, rule], i) => <Node key={rule} x={1010} y={190 + i * 190} w={800} h={150} title={text} sub={rule} t0={w(word) - 0.3} />)}
       </Seg>
@@ -243,7 +243,7 @@ const P7: React.FC = () => {
   const ho = data.audit.heldout;
   const tB = w("same") - 0.1;
   const fp = ho.checked - ho.tp;
-  const bar = prog(t, 0.5, 0.9);
+  const bar = 1;
   const real = (ho.tp / ho.checked) * 1600;
   return (
     <>
@@ -253,11 +253,11 @@ const P7: React.FC = () => {
           <div style={{ width: real * bar, background: C.good }} />
           <div style={{ width: (1600 - real) * bar, background: C.crit }} />
         </div>
-        <div style={{ position: "absolute", left: 160, top: 400, opacity: prog(t, 1.0, 0.4) }}>
+        <div style={{ position: "absolute", left: 160, top: 400, opacity: prog(t, 0.1, 0.2) }}>
           <div style={{ fontFamily: serif, fontWeight: 800, fontSize: 150, lineHeight: 1, color: C.good }}>{ho.tp}</div>
           <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 38 }}>real bugs, checked by hand</div>
         </div>
-        <div style={{ position: "absolute", left: 1010, top: 400, opacity: prog(t, 1.2, 0.4) }}>
+        <div style={{ position: "absolute", left: 1010, top: 400, opacity: prog(t, 0.1, 0.2) }}>
           <div style={{ fontFamily: serif, fontWeight: 800, fontSize: 150, lineHeight: 1, color: C.crit }}>{fp}</div>
           <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 38 }}>false alarms, with causes</div>
         </div>

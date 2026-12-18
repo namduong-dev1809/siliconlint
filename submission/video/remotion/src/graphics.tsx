@@ -1,17 +1,16 @@
 // Remotion-native GRAPHIC and DIAGRAM building blocks. All numbers come from vdata.json (prep.mjs, from data/*.json and the engine).
 import React from "react";
-import { C, clamp01, mono, prog, sans, serif, usePart } from "./kit";
+import { C, mono, prog, sans, serif, usePart } from "./kit";
 
 // Everything lives in the safe area y 70..900 (captions sit at 920..1000).
-export const Count: React.FC<{ value: number; t0: number; t1: number; of?: number; color?: string; size?: number; label: string; x: number; y: number; w?: number }> = ({ value, t0, t1, of, color = C.ink, size = 280, label, x, y, w = 900 }) => {
+// Final value from its first frame (no count-up): 200 ms fade + scale-in at t0. t1 is unused, kept so call sites read the same.
+export const Count: React.FC<{ value: number; t0: number; t1?: number; of?: number; color?: string; size?: number; label: string; x: number; y: number; w?: number }> = ({ value, t0, of, color = C.ink, size = 280, label, x, y, w = 900 }) => {
   const { t } = usePart();
-  const p = clamp01((t - t0) / Math.min(0.6, t1 - t0)); // count-up never takes longer than 0.6 s
-  const shown = Math.round(value * p);
-  const o = 1; // label and 0 are on screen from the first frame
+  const p = prog(t, t0, 0.2);
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w, opacity: o }}>
+    <div style={{ position: "absolute", left: x, top: y, width: w, opacity: p, transform: `scale(${0.92 + 0.08 * p})`, transformOrigin: "0 0" }}>
       <div style={{ fontFamily: serif, fontWeight: 800, fontSize: size, lineHeight: 1, color, letterSpacing: -4 }}>
-        {shown}{of !== undefined && <span style={{ fontSize: size * 0.5, color: C.mute, fontWeight: 700 }}> / {of}</span>}
+        {value}{of !== undefined && <span style={{ fontSize: size * 0.5, color: C.mute, fontWeight: 700 }}> / {of}</span>}
       </div>
       <div style={{ fontFamily: sans, fontWeight: 600, fontSize: 38, lineHeight: 1.25, color: C.ink, marginTop: 14 }}>{label}</div>
     </div>
